@@ -220,3 +220,7 @@ TR.targetR : TargetR
 'RamseyGoldbach.rpow_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.sum_rpow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.sum_gcd_rpow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.ind_le_fej' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.sum_cop_eAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.sum_fej_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.count_le_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]

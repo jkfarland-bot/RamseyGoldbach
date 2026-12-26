@@ -180,3 +180,7 @@ Hölder step of (iv).
 Step (ii)'s `q`-sum is also proved: `sum_gcd_rpow_le`: `∑_{q≤X} q^{δ−1} gcd(q, t) ≤ δ⁻¹ X^δ d_X(t)` for `0 < δ ≤ 1`
 (with `sum_rpow_le`: `∑_{k≤K} k^{δ−1} ≤ K^δ/δ`, by Bernoulli). Left for `GTSmallQ`: step (i) (Fejér majorant and
 the expansion in `t`), the `t = 0` term (iii), and the Hölder step joining Parseval to `dX_moment_le`.
+Step (i) is proved too: `count_le_fourier`: for one `q`, `∑_{b,b'∈B} #{a ∈ (ℤ/q)^* : ‖(b−b')/N + a/q‖ ≤ 1/(6N)} ≤
+(4/N²) ∑_{j,j'<N} |∑_{b∈B} e((j−j')b/N)|² |c_q(|j−j'|)|` (Fejér majorant `ind_le_fej`, identity `sum_fej_eq`). Left for
+`GTSmallQ`: grouping `j − j'` into `t`, the `t = 0` term and the Hölder step (Parseval × `dX_moment_le`), with the
+size bookkeeping `|B| ≤ N^{3/10+o(1)}`.

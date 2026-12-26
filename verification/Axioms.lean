@@ -226,3 +226,7 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.rpow_step
 #print axioms RamseyGoldbach.sum_rpow_le
 #print axioms RamseyGoldbach.sum_gcd_rpow_le
+#print axioms RamseyGoldbach.ind_le_fej
+#print axioms RamseyGoldbach.sum_cop_eAdd
+#print axioms RamseyGoldbach.sum_fej_eq
+#print axioms RamseyGoldbach.count_le_fourier

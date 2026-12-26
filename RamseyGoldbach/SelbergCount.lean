@@ -204,4 +204,121 @@ theorem abs_ramC_le {q : ℕ} (hq : 1 ≤ q) (n : ℕ) :
         gcongr
         exact filter_subset _ _
 
+theorem fej_int_shift (K : ℕ) (x : ℝ) (m : ℤ) : fej K (x - m) = fej K x := by
+  have h : ∀ j : ℕ, eAdd ((j : ℝ) * (x - m)) = eAdd ((j : ℝ) * x) := fun j => by
+    rw [show (j : ℝ) * (x - m) = j * x + ((-(j * m) : ℤ) : ℝ) by push_cast; ring, eAdd_add, eAdd_int, mul_one]
+  simp only [fej, h]
+
+open Classical in
+/-- `1[‖θ‖ ≤ 1/(6N)] ≤ (4/N) F_N(θ)`. -/
+theorem ind_le_fej {N : ℕ} (hN : 0 < N) (θ : ℝ) :
+    (if ∃ m : ℤ, |θ - m| ≤ 1 / (6 * N) then (1 : ℝ) else 0) ≤ (4 / N) * fej N θ := by
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast hN
+  split_ifs with h
+  · obtain ⟨m, hm⟩ := h
+    rw [← fej_int_shift N θ m]
+    have := fej_ge (K := N) (x := θ - m) (by
+      calc (N : ℝ) * |θ - m| ≤ N * (1 / (6 * N)) := mul_le_mul_of_nonneg_left hm hN0.le
+        _ = 1 / 6 := by field_simp)
+    rw [div_mul_eq_mul_div, le_div_iff₀ hN0]; linarith
+  · exact mul_nonneg (by positivity) (fej_nonneg _ _)
+
+/-- `∑_{a ∈ (ℤ/q)^*} e((j − j') a / q) = c_q(|j − j'|)`. -/
+theorem sum_cop_eAdd {q : ℕ} (hq : 0 < q) (j j' : ℕ) :
+    ∑ a ∈ (range q).filter (fun a => Nat.Coprime a q), eAdd (((j : ℝ) - j') * a / q) =
+      ((ramC q (Int.natAbs ((j : ℤ) - j')) : ℝ) : ℂ) := by
+  rcases le_total j' j with h | h
+  · have hn : Int.natAbs ((j : ℤ) - j') = j - j' := by omega
+    rw [hn, ramC_eq_sum_eAdd hq]
+    refine sum_congr rfl fun a _ => ?_
+    congr 1; rw [Nat.cast_sub h]; ring
+  · have hn : Int.natAbs ((j : ℤ) - j') = j' - j := by omega
+    rw [hn]
+    have hreal : (starRingEnd ℂ) ((ramC q (j' - j) : ℝ) : ℂ) = ((ramC q (j' - j) : ℝ) : ℂ) :=
+      Complex.conj_ofReal _
+    rw [← hreal, ramC_eq_sum_eAdd hq, map_sum]
+    refine sum_congr rfl fun a _ => ?_
+    rw [conj_eAdd]; congr 1; rw [Nat.cast_sub h]; ring
+
+/-- `∑_{b, b' ∈ B} e(d (b − b')/N) = |∑_{b ∈ B} e(d b / N)|²`. -/
+theorem sum_pairs_eAdd (B : Finset ℕ) (N : ℕ) (d : ℝ) :
+    ∑ b ∈ B, ∑ b' ∈ B, eAdd (d * ((b : ℝ) - b') / N) =
+      ((‖∑ b ∈ B, eAdd (d * b / N)‖ ^ 2 : ℝ) : ℂ) := by
+  rw [Complex.ofReal_pow, ← Complex.mul_conj', map_sum, sum_mul_sum]
+  refine sum_congr rfl fun b _ => sum_congr rfl fun b' _ => ?_
+  rw [conj_eAdd, ← eAdd_add]; congr 1; ring
+
+theorem sum_swap5 {M : Type*} [AddCommMonoid M] (B A J : Finset ℕ) (F : ℕ → ℕ → ℕ → ℕ → ℕ → M) :
+    ∑ b ∈ B, ∑ b' ∈ B, ∑ a ∈ A, ∑ j ∈ J, ∑ j' ∈ J, F b b' a j j' =
+      ∑ j ∈ J, ∑ j' ∈ J, ∑ b ∈ B, ∑ b' ∈ B, ∑ a ∈ A, F b b' a j j' := by
+  calc _ = ∑ b ∈ B, ∑ b' ∈ B, ∑ j ∈ J, ∑ j' ∈ J, ∑ a ∈ A, F b b' a j j' :=
+        sum_congr rfl fun b _ => sum_congr rfl fun b' _ =>
+          sum_comm.trans (sum_congr rfl fun j _ => sum_comm)
+    _ = ∑ b ∈ B, ∑ j ∈ J, ∑ j' ∈ J, ∑ b' ∈ B, ∑ a ∈ A, F b b' a j j' :=
+        sum_congr rfl fun b _ => sum_comm.trans (sum_congr rfl fun j _ => sum_comm)
+    _ = _ := sum_comm.trans (sum_congr rfl fun j _ => sum_comm)
+
+/-- The Fejér identity behind step (i). -/
+theorem sum_fej_eq {N q : ℕ} (hq : 0 < q) (B : Finset ℕ) :
+    ∑ b ∈ B, ∑ b' ∈ B, ∑ a ∈ (range q).filter (fun a => Nat.Coprime a q),
+      fej N (((b : ℝ) - b') / N + a / q) =
+      (1 / (N : ℝ)) * ∑ j ∈ range N, ∑ j' ∈ range N,
+        ‖∑ b ∈ B, eAdd (((j : ℝ) - j') * b / N)‖ ^ 2 * ramC q (Int.natAbs ((j : ℤ) - j')) := by
+  apply Complex.ofReal_injective
+  set A := (range q).filter (fun a => Nat.Coprime a q)
+  calc ((∑ b ∈ B, ∑ b' ∈ B, ∑ a ∈ A, fej N (((b : ℝ) - b') / N + a / q) : ℝ) : ℂ)
+      = ∑ b ∈ B, ∑ b' ∈ B, ∑ a ∈ A, (1 / (N : ℂ)) * ∑ j ∈ range N, ∑ j' ∈ range N,
+          eAdd (((j : ℝ) - j') * ((b : ℝ) - b') / N) * eAdd (((j : ℝ) - j') * a / q) := by
+        push_cast
+        refine sum_congr rfl fun b _ => sum_congr rfl fun b' _ => sum_congr rfl fun a _ => ?_
+        rw [fej_expand]
+        congr 1
+        refine sum_congr rfl fun j _ => sum_congr rfl fun j' _ => ?_
+        rw [← eAdd_add]; congr 1; ring
+    _ = (1 / (N : ℂ)) * ∑ b ∈ B, ∑ b' ∈ B, ∑ a ∈ A, ∑ j ∈ range N, ∑ j' ∈ range N,
+          eAdd (((j : ℝ) - j') * ((b : ℝ) - b') / N) * eAdd (((j : ℝ) - j') * a / q) := by
+        simp only [mul_sum]
+    _ = (1 / (N : ℂ)) * ∑ j ∈ range N, ∑ j' ∈ range N, ∑ b ∈ B, ∑ b' ∈ B, ∑ a ∈ A,
+          eAdd (((j : ℝ) - j') * ((b : ℝ) - b') / N) * eAdd (((j : ℝ) - j') * a / q) := by
+        rw [sum_swap5]
+    _ = (1 / (N : ℂ)) * ∑ j ∈ range N, ∑ j' ∈ range N,
+          (∑ b ∈ B, ∑ b' ∈ B, eAdd (((j : ℝ) - j') * ((b : ℝ) - b') / N)) *
+            (∑ a ∈ A, eAdd (((j : ℝ) - j') * a / q)) := by
+        congr 1
+        refine sum_congr rfl fun j _ => sum_congr rfl fun j' _ => ?_
+        rw [sum_mul]
+        refine sum_congr rfl fun b _ => ?_
+        rw [sum_mul]
+        refine sum_congr rfl fun b' _ => ?_
+        rw [mul_sum]
+    _ = (1 / (N : ℂ)) * ∑ j ∈ range N, ∑ j' ∈ range N,
+          ((‖∑ b ∈ B, eAdd (((j : ℝ) - j') * b / N)‖ ^ 2 : ℝ) : ℂ) *
+            ((ramC q (Int.natAbs ((j : ℤ) - j')) : ℝ) : ℂ) := by
+        congr 1
+        refine sum_congr rfl fun j _ => sum_congr rfl fun j' _ => ?_
+        rw [sum_pairs_eAdd, sum_cop_eAdd hq]
+    _ = _ := by push_cast; rfl
+
+open Classical in
+/-- **Step (i)**: the count for one `q` is at most `(4/N²) ∑_{j, j' < N} |Σ_B(j − j')|² |c_q(|j − j'|)|`. -/
+theorem count_le_fourier {N q : ℕ} (hN : 0 < N) (hq : 0 < q) (B : Finset ℕ) :
+    ∑ b ∈ B, ∑ b' ∈ B, ∑ a ∈ (range q).filter (fun a => Nat.Coprime a q),
+      (if ∃ m : ℤ, |((b : ℝ) - b') / N + a / q - m| ≤ 1 / (6 * N) then (1 : ℝ) else 0) ≤
+    (4 / (N : ℝ) ^ 2) * ∑ j ∈ range N, ∑ j' ∈ range N,
+      ‖∑ b ∈ B, eAdd (((j : ℝ) - j') * b / N)‖ ^ 2 * |ramC q (Int.natAbs ((j : ℤ) - j'))| := by
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast hN
+  calc _ ≤ ∑ b ∈ B, ∑ b' ∈ B, ∑ a ∈ (range q).filter (fun a => Nat.Coprime a q),
+        (4 / N) * fej N (((b : ℝ) - b') / N + a / q) :=
+        sum_le_sum fun b _ => sum_le_sum fun b' _ => sum_le_sum fun a _ => ind_le_fej hN _
+    _ = (4 / N) * ∑ b ∈ B, ∑ b' ∈ B, ∑ a ∈ (range q).filter (fun a => Nat.Coprime a q),
+        fej N (((b : ℝ) - b') / N + a / q) := by simp only [mul_sum]
+    _ = (4 / N) * ((1 / (N : ℝ)) * ∑ j ∈ range N, ∑ j' ∈ range N,
+        ‖∑ b ∈ B, eAdd (((j : ℝ) - j') * b / N)‖ ^ 2 * ramC q (Int.natAbs ((j : ℤ) - j'))) := by
+        rw [sum_fej_eq hq]
+    _ ≤ (4 / N) * ((1 / (N : ℝ)) * ∑ j ∈ range N, ∑ j' ∈ range N,
+        ‖∑ b ∈ B, eAdd (((j : ℝ) - j') * b / N)‖ ^ 2 * |ramC q (Int.natAbs ((j : ℤ) - j'))|) := by
+        gcongr with j _ j' _
+        exact le_abs_self _
+    _ = _ := by field_simp
+
 end RamseyGoldbach
