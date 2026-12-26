@@ -19,3 +19,8 @@
 'RamseyGoldbach.unitEnergy_primePow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.energyRatio_eq_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.energyRatio_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.Sparse.mean_nu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.Sparse.mean_nconv_nu_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.Sparse.mean_sq_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.Sparse.measure_nconv_gt_two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.Sparse.mean_abs_sub_one_le' depends on axioms: [propext, Classical.choice, Quot.sound]
