@@ -195,3 +195,8 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.dyadic_step
 #print axioms RamseyGoldbach.gtProp41_of_42set
 #print axioms RamseyGoldbach.targetR_of_GT42set_minor
+#print axioms RamseyGoldbach.sum_eAdd_Icc
+#print axioms RamseyGoldbach.sum_norm_trN_sq
+#print axioms RamseyGoldbach.qfN_le_of_le
+#print axioms RamseyGoldbach.gtProp42set_of_small
+#print axioms RamseyGoldbach.targetR_of_GT42small_minor

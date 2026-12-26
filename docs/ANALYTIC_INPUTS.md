@@ -106,3 +106,12 @@ Minkowski inequality `√Q(∑F_j) ≤ ∑√Q(F_j)`; the series is geometric wi
 `targetR_of_GT42set_minor : GTProp42set → LemmaPMinor → MainTheorem gammaR`: Green–Tao's set estimate (4.2) and
 the minor-arc part of Lemma P. What is left of (R) is the analytic core of (4.2): smooth cutoff, Poisson
 summation, the counting (4.4)–(4.5) and divisor moments.
+
+**Update (SelbergLarge.lean).** The large-set case of (4.2) is proved, as at the start of Green–Tao's proof:
+Parseval on `[1, N]` (`sum_norm_trN_sq`, from the orthogonality `sum_eAdd_Icc`) and `β_R(n) ≤ R τ(n)²` give
+`Q(f) ≤ R T_N² ∑|f|²` with `T_N = max_{n≤N} τ(n)` (`qfN_le_of_le`), which is `≤ |B|^{7/6}` once `|B| > (R T_N²)⁶`.
+So `gtProp42set_of_small : GTProp42small → GTProp42set`, where `GTProp42small` is (4.2) only for supports of size
+`≤ (R T_N²)⁶`, and `targetR_of_GT42small_minor : GTProp42small → LemmaPMinor → MainTheorem gammaR`.
+(Green–Tao use `β_R ≪ R^ε` here; we use the cruder `R τ²`, so the small-set range is `|B| ≤ N^{3/10+o(1)}`
+rather than `|B| ≤ R^{ε}`. Their small-set argument, smooth cutoff, Poisson and the count (4.4)–(4.6), does not
+use the size of `|B|` beyond `|B| ≤ N^{1/2}`-type bounds, so this is the statement it proves.)
