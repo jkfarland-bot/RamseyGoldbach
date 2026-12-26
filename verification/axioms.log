@@ -151,3 +151,6 @@ TR.targetR : TargetR
 'RamseyGoldbach.gyNu_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.restrictionR_of_GY' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.targetR_of_GY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.sum_LambdaL_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.lemmaP_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.lemmaP_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

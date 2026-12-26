@@ -42,8 +42,11 @@ Lemma P asks, for fixed `L` and `W = W_L`, that `∑_{m≤M} (λ_b(m) − 1) e(m
 approximation `ξ ≈ a/q`:
 
 * **`q ≤ Q(L)` (bounded):** reduces to the prime number theorem in progressions modulo `qW`, a fixed
-  modulus, plus partial summation in `ξ − a/q`. **Now available in Mathlib.** The case `ξ = 0` is the
-  first piece and is the next Lean step.
+  modulus, plus partial summation in `ξ − a/q`. **Now available in Mathlib.** The case `ξ = 0` is
+  proved: `LemmaPZero.lean`, `lemmaP_zero` (any `ε` in place of `2/L`) and `lemmaP_at_zero` (the body
+  of `LemmaP` at `ξ = 0`, verbatim). For `q ≤ L` the main term vanishes because every prime factor of
+  `q` divides `W`; for `q` with a prime factor `> L` it is about `Y/L`, which is where the `2/L` in
+  Lemma P comes from.
 * **`q ≥ (log X)^B`:** Vinogradov's bound via Vaughan's identity and Type I/II sums. Elementary, not
   in Mathlib, long.
 * **`Q(L) < q < (log X)^B`:** Vinogradov's bound `X (log X)⁴ / √q` is too weak here, and the

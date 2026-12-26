@@ -60,3 +60,4 @@ import RamseyGoldbach.TRMain
 import RamseyGoldbach.KColours
 import RamseyGoldbach.SingleClassPos
 import RamseyGoldbach.RestrictionGY
+import RamseyGoldbach.LemmaPZero

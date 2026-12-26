@@ -257,3 +257,5 @@ Note on elaboration: `attribute [local irreducible] PiL L1` in `TRMain.lean` sto
 | `RestrictionGY` | Green 2005 §4–6, Green–Tao 2006 | `∃ C, ∀ X ≥ 16, ∀ f` supported on `[1, X]` with `‖f‖ ≤ gyNu ⌊X^{1/4}⌋`, `∫₀¹ |f̂|³ ≤ C X²`. A hypothesis, **not proved**. Not vacuous (`f = 0` allowed; nonzero `f` exist). If it were false the reduction would be empty, so its form should be checked against the papers |
 | `gyNu_prime (hR : 1 ≤ R)` | | `ν_R(p) = log R` for primes `p > R` |
 | `restrictionR_of_GY`, `targetR_of_GY` | | `C₃ = max(32 + 2048C, 128)` |
+| `sum_LambdaL_eq (hbX : b ≤ X)` | | `∑_{m ≤ (X−b)/W} Λ'(Wm+b) = ∑_{p ≤ X, p ≡ b} log p`; uses that primes `≤ L` divide `W` (`lt_of_prime_modEq`) |
+| `lemmaP_zero L hε`, `lemmaP_at_zero L hL` | Lemma P at `ξ = 0` | the latter is the body of `LemmaP` with `ξ` fixed to `0` (same sum, same `eAdd`, same bound `(2/L) X/W`); from `Chebyshev.tendsto_sum_log_prime_modEq_div_atTop`, uniformly over the finitely many `b` |
