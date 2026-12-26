@@ -38,3 +38,11 @@ No `sorry`, `admit`, `axiom` or `native_decide` in the sources.
 | `mean_sq_sub_one : 𝔼(ν⋆ν-1)² = energyRatio N - 1` | (F1) `𝔼(ν⋆ν-1)² = η` | `energyRatio N = ∏(1+(p-1)⁻³)` by `energyRatio_eq_prod`; `N=2`: `η = 1` (`ν⋆ν` = 0 or 2 on `ZMod 2`) |
 | `measure_nconv_gt_two_le` | `μ{ν⋆ν > 2} ≤ η` | Chebyshev, strict `>` as in the note |
 | `mean_abs_sub_one_le` | `𝔼|ν⋆ν-1| ≤ √η` | Cauchy–Schwarz |
+
+## CubeSum.lean (explicit S₃ bound)
+
+| Lean | Paper | Check |
+|---|---|---|
+| `s3Bound L = (1/8)(1/k₀³ + 1/(2k₀²))`, `k₀ = (L+1)/2` (ℕ division) | `(1/8)(k₀⁻³ + k₀⁻²/2)`, `k₀ = ⌈L/2⌉` | `(L+1)/2 = ⌈L/2⌉` for natural `L` |
+| `s3_le (hL : 2 ≤ L) T (hT : ∀ l ∈ T, l.Prime ∧ L < l)` | `S₃ ≤ …` for `T` a set of primes `> L` | hypothesis `L ≥ 2` is needed and implicit in the note: at `L = 1`, `T = {2}` gives `S₃ = 1 > 3/16`. Non-vacuous: `L = 2`, `T = {3,5,7}` gives `0.1453 ≤ 0.1875` |
+| `energyRatio_le_exp_s3Bound` | `1 + η ≤ exp(S₃) ≤ exp((1/8)(k₀⁻³+k₀⁻²/2))` | `energyRatio N = 1 + η` (PR 5, PR 6); hypothesis = every prime factor of `N` exceeds `L`, exponents arbitrary |

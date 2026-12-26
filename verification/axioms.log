@@ -24,3 +24,6 @@
 'RamseyGoldbach.Sparse.mean_sq_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.Sparse.measure_nconv_gt_two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.Sparse.mean_abs_sub_one_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.sum_cube_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.s3_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.energyRatio_le_exp_s3Bound' depends on axioms: [propext, Classical.choice, Quot.sound]

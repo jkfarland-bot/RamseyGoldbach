@@ -25,6 +25,7 @@ The baseline is `1/3`, the truth is at most `1/2`, and the statement fails for a
 | Energy of the units: `E(ZMod N) = Σ_z J(z)²` multiplicative (CRT), exact at prime powers | `SparseEnergy.lean` | **proved** |
 | `𝔼(ν⋆ν)² = N·E/φ(N)⁴ = ∏_{p∣N}(1+(p-1)⁻³) = 1+η` and `1+η ≤ exp(S₃)` | `EnergyFormula.lean` | **proved** |
 | (F1): `𝔼ν = 1`, `𝔼(ν⋆ν-1)² = η`, `μ{ν⋆ν>2} ≤ η`, `𝔼|ν⋆ν-1| ≤ √η` for `ν = 1_U·N/φ(N)` | `SparseWeight.lean` | **proved** |
+| `S₃ = ∑_{l∈T}(l-1)⁻³ ≤ (1/8)(k₀⁻³+k₀⁻²/2)`, `k₀=⌈L/2⌉`, primes `> L ≥ 2`; so `1+η ≤ exp(that)` | `CubeSum.lean` | **proved** |
 | Theorem T (prime-free core: `inf_M m₃(M) > 1/3`) | — | in progress (roadmap below) |
 | `Target`: (R) ∧ Lemma P ⇒ Main Theorem | — | roadmap below |
 
