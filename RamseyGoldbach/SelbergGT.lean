@@ -123,4 +123,80 @@ paper without `L`-functions) and the minor-arc part of Lemma P. -/
 theorem targetR_of_GT_minor (hGT : GTProp42) (hmin : LemmaPMinor) : MainTheorem gammaR :=
   targetR_of_Sel_minor (restrictionSel_of_GT hGT) hmin
 
+/-- **Green–Tao, Proposition 4.2, (4.7)** at `p = 3`, `R = ⌊N^{1/20}⌋`, `F(n) = n`: the discrete extension estimate
+`∑_{b ∈ ℤ_N} |E_{n≤N} a_n β_R(n) e_N(−bn)|³ ≪ (E_{n≤N} |a_n|² β_R(n))^{3/2}`. -/
+def GTProp47 : Prop :=
+  ∃ C : ℝ, ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ a : ℕ → ℂ,
+    ∑ b ∈ range N, ‖(1 / (N : ℂ)) * ∑ n ∈ Icc 1 N,
+        a n * (selBeta ⌊(N : ℝ) ^ ((1 : ℝ) / 20)⌋₊ n : ℂ) * eAdd (-((b : ℝ) * n) / N)‖ ^ 3 ≤
+      C * Real.sqrt ((1 / N) * ∑ n ∈ Icc 1 N, ‖a n‖ ^ 2 * selBeta ⌊(N : ℝ) ^ ((1 : ℝ) / 20)⌋₊ n) ^ 3
+
+/-- **(4.7) implies (4.8)** (Green–Tao's own deduction): apply (4.7) to `a_n e(nθ)` and integrate in `θ`. -/
+theorem gtProp42_of_47 (h : GTProp47) : GTProp42 := by
+  obtain ⟨C, N₀, hC⟩ := h
+  refine ⟨C, max N₀ 1, fun N hN a => ?_⟩
+  have hN1 : 1 ≤ N := (le_max_right _ _).trans hN
+  have hNr : (0 : ℝ) < N := by exact_mod_cast hN1
+  set R := ⌊(N : ℝ) ^ ((1 : ℝ) / 20)⌋₊ with hRdef
+  set E := Real.sqrt ((1 / N) * ∑ n ∈ Icc 1 N, ‖a n‖ ^ 2 * selBeta R n) ^ 3 with hE
+  set F : ℝ → ℂ := fun θ => ∑ n ∈ Icc 1 N, a n * (selBeta R n : ℂ) * eAdd (n * θ) with hF
+  have hFc : Continuous F := by simp only [hF]; unfold eAdd; fun_prop
+  have hGc : Continuous fun θ => ‖F θ‖ ^ 3 := hFc.norm.pow 3
+  have hFper : ∀ θ, F (θ + 1) = F θ := by
+    intro θ
+    simp only [hF]
+    refine sum_congr rfl fun n _ => ?_
+    have hn : eAdd (n : ℝ) = 1 := by have := eAdd_int (n : ℤ); simpa using this
+    rw [mul_add, mul_one, eAdd_add, hn, mul_one]
+  have hper : Function.Periodic (fun θ => ‖F θ‖ ^ 3) 1 := fun θ => by
+    simp only [hFper θ]
+  -- pointwise bound from (4.7)
+  have hpt : ∀ θ : ℝ, ∑ b ∈ range N, ‖F (θ - b / N)‖ ^ 3 ≤ (N : ℝ) ^ 3 * (C * E) := by
+    intro θ
+    have h1 := hC N ((le_max_left _ _).trans hN) (fun n => a n * eAdd (n * θ))
+    rw [← hRdef] at h1
+    have hnorm : ∀ n, ‖a n * eAdd (n * θ)‖ = ‖a n‖ := fun n => by rw [norm_mul, norm_eAdd, mul_one]
+    simp only [hnorm] at h1
+    have hterm : ∀ b ∈ range N, ‖(1 / (N : ℂ)) * ∑ n ∈ Icc 1 N,
+        a n * eAdd (n * θ) * (selBeta R n : ℂ) * eAdd (-((b : ℝ) * n) / N)‖ ^ 3 =
+        ‖F (θ - b / N)‖ ^ 3 / (N : ℝ) ^ 3 := by
+      intro b _
+      have hsum : ∑ n ∈ Icc 1 N, a n * eAdd (n * θ) * (selBeta R n : ℂ) * eAdd (-((b : ℝ) * n) / N) =
+          F (θ - b / N) := by
+        simp only [hF]
+        refine sum_congr rfl fun n _ => ?_
+        have he : eAdd ((n : ℝ) * (θ - b / N)) = eAdd (n * θ) * eAdd (-((b : ℝ) * n) / N) := by
+          rw [← eAdd_add]; congr 1; ring
+        rw [he]; ring
+      rw [hsum, norm_mul, mul_pow, norm_div, norm_one, Complex.norm_natCast, div_pow, one_pow,
+        one_div_mul_eq_div]
+    rw [sum_congr rfl hterm, ← sum_div, div_le_iff₀ (by positivity)] at h1
+    linarith
+  -- integrate
+  have hshift : ∀ c : ℝ, ∫ θ in (0 : ℝ)..1, ‖F (θ - c)‖ ^ 3 = ∫ θ in (0 : ℝ)..1, ‖F θ‖ ^ 3 := by
+    intro c
+    rw [intervalIntegral.integral_comp_sub_right (fun θ => ‖F θ‖ ^ 3) c, zero_sub,
+      show (1 : ℝ) - c = -c + 1 by ring, hper.intervalIntegral_add_eq (-c) 0, zero_add]
+  have hint : ∫ θ in (0 : ℝ)..1, ∑ b ∈ range N, ‖F (θ - b / N)‖ ^ 3 ≤
+      ∫ θ in (0 : ℝ)..1, (N : ℝ) ^ 3 * (C * E) :=
+    intervalIntegral.integral_mono_on (by norm_num)
+      ((continuous_finsetSum _ fun b _ => hGc.comp (continuous_id.sub continuous_const)).intervalIntegrable 0 1)
+      intervalIntegrable_const (fun θ _ => hpt θ)
+  have hci : ∀ b : ℕ, Continuous fun θ => ‖F (θ - b / N)‖ ^ 3 := fun b =>
+    hGc.comp (continuous_id.sub continuous_const)
+  rw [intervalIntegral.integral_finsetSum (f := fun (b : ℕ) (θ : ℝ) => ‖F (θ - b / N)‖ ^ 3)
+    (fun b _ => (hci b).intervalIntegrable 0 1)] at hint
+  simp only [hshift, sum_const, card_range, nsmul_eq_mul, intervalIntegral.integral_const, sub_zero,
+    smul_eq_mul, one_mul] at hint
+  have : (N : ℝ) * ∫ θ in (0 : ℝ)..1, ‖F θ‖ ^ 3 ≤ (N : ℝ) * ((N : ℝ) ^ 2 * (C * E)) := by
+    calc _ ≤ (N : ℝ) ^ 3 * (C * E) := hint
+      _ = _ := by ring
+  have h2 := le_of_mul_le_mul_left this hNr
+  calc ∫ θ in (0 : ℝ)..1, ‖F θ‖ ^ 3 ≤ (N : ℝ) ^ 2 * (C * E) := h2
+    _ = C * (N : ℝ) ^ 2 * E := by ring
+
+/-- The whole theorem from the discrete form (4.7) of Green–Tao's Proposition 4.2 and the minor arcs. -/
+theorem targetR_of_GT47_minor (hGT : GTProp47) (hmin : LemmaPMinor) : MainTheorem gammaR :=
+  targetR_of_GT_minor (gtProp42_of_47 hGT) hmin
+
 end RamseyGoldbach

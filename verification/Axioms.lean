@@ -185,3 +185,5 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.restrictionSel_of_GT
 #print axioms RamseyGoldbach.selBeta_le
 #print axioms RamseyGoldbach.targetR_of_GT_minor
+#print axioms RamseyGoldbach.gtProp42_of_47
+#print axioms RamseyGoldbach.targetR_of_GT47_minor

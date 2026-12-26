@@ -85,3 +85,7 @@ Of Green–Tao's proof of Proposition 4.2, the arithmetic inputs are now in Lean
 the coefficient bound (3.4) as `|w(q)| ≤ τ(q)³/φ(q)`. What is not yet in Lean is the analytic argument of their
 §4: the dyadic reduction (4.2) ⇒ (4.1), the smooth cutoff with nonnegative Fourier transform and Poisson
 summation, the counting (4.4)–(4.5) with the divisor bound, and the duality from (4.1) to (4.7)–(4.8).
+
+`gtProp42_of_47 : GTProp47 → GTProp42` does Green–Tao's own step from the discrete estimate (4.7) to (4.8)
+(shift by `θ`, integrate, periodicity), so the remaining hypothesis can be taken to be (4.7):
+`targetR_of_GT47_minor : GTProp47 → LemmaPMinor → MainTheorem gammaR`.

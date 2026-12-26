@@ -179,3 +179,5 @@ TR.targetR : TargetR
 'RamseyGoldbach.restrictionSel_of_GT' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.selBeta_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.targetR_of_GT_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.gtProp42_of_47' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.targetR_of_GT47_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
