@@ -19,7 +19,9 @@ The baseline is `1/3`, the truth is at most `1/2`, and the statement fails for a
 | `m₃(12) = 1/2` (exhaustive kernel check) | `SmallModuli.lean` | **proved** |
 | Main Theorem ⇒ union form; non-vacuity bounds `γ ≤ 1/6`, `c ≤ 1/6` | `Statements.lean` | **proved** |
 | Main Theorem, union form, Theorem T, the analytic inputs (R) and Lemma P | `Statements.lean` | **stated** |
-| Theorem T (prime-free core: `inf_M m₃(M) > 1/3`) | — | roadmap below |
+| Fourier toolkit on `ZMod N` (convolution theorem, Parseval, additive energy) | `Fourier.lean` | **proved** |
+| Lemma R-pop (reflection inequality, any finite abelian group) | `Reflection.lean` | **proved** |
+| Theorem T (prime-free core: `inf_M m₃(M) > 1/3`) | — | in progress (roadmap below) |
 | `Target`: (R) ∧ Lemma P ⇒ Main Theorem | — | roadmap below |
 
 All proved results use only the standard axioms (`verification/axioms.log`). See `docs/STATEMENT_AUDIT.md`.
@@ -37,9 +39,9 @@ states them as named hypotheses and does not assume anything else:
 ## Roadmap
 
 **Phase 2: Theorem T (prime-free, no hypotheses).** In order:
-1. Fourier analysis on `ZMod n`: Plancherel, convolution, the fourth-moment facts (F1)–(F3).
-2. The weight `ν = 1_U |G|/|U|` on a sparse group (all prime factors `> L`): `η = ∏(1 + u_l³) - 1` and its bound.
-3. Lemma E-pop and the reflection inequality Lemma R-pop (exact algebra).
+1. Fourier analysis on `ZMod n`: Plancherel, convolution, additive energy (**done**); the fourth-moment facts (F1)–(F3).
+2. The weight `ν = 1_U |G|/|U|` on a sparse group (all prime factors `> L`): Ramanujan sums `c_N(k) = μ(q)φ(N)/φ(q)` (not in Mathlib), then `η = ∏(1 + u_l³) - 1` and its bound.
+3. Lemma E-pop and the reflection inequality Lemma R-pop (R-pop **done**).
 4. Lemma V (variance of the three-weight average).
 5. Theorem W, the weak sparse Kneser theorem `μ(C_{K₀}(A)) ≥ m + c'` for `L ≥ L₀`.
 6. Lemma M (box mixture for the smooth part) and Proposition 3.6 (robust popular form).
