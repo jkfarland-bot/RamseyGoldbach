@@ -113,5 +113,7 @@ Parseval on `[1, N]` (`sum_norm_trN_sq`, from the orthogonality `sum_eAdd_Icc`) 
 So `gtProp42set_of_small : GTProp42small → GTProp42set`, where `GTProp42small` is (4.2) only for supports of size
 `≤ (R T_N²)⁶`, and `targetR_of_GT42small_minor : GTProp42small → LemmaPMinor → MainTheorem gammaR`.
 (Green–Tao use `β_R ≪ R^ε` here; we use the cruder `R τ²`, so the small-set range is `|B| ≤ N^{3/10+o(1)}`
-rather than `|B| ≤ R^{ε}`. Their small-set argument, smooth cutoff, Poisson and the count (4.4)–(4.6), does not
-use the size of `|B|` beyond `|B| ≤ N^{1/2}`-type bounds, so this is the statement it proves.)
+rather than `|B| ≤ R^{ε}`. Their small-set argument (smooth cutoff, Poisson, the count (4.4)–(4.6) and moments
+of the restricted divisor function `d_{|B|}`) uses the size of `B` only to bound the `n = 0` term `N⁻¹|B|³` by
+`|B|`, i.e. it needs `|B|² ≤ N`. Our range meets this for large `N` because `τ(n) = N^{o(1)}`; that divisor
+bound is not yet in Lean.)
