@@ -64,3 +64,11 @@ open RamseyGoldbach
 #print axioms Box.two_point_gain
 #print axioms Box.box_bound
 #print axioms Box.mono_bound
+#print axioms Box.BoxSys.prod
+#print axioms Box.BoxSys.transport
+#print axioms Box.rho_pair
+#print axioms Box.margin_pair
+#print axioms Box.oddSys
+#print axioms Box.twoSys
+#print axioms Box.lemmaM_odd
+#print axioms Box.lemmaM

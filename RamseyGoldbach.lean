@@ -19,3 +19,6 @@ import RamseyGoldbach.WReflection
 import RamseyGoldbach.KneserEnergy
 import RamseyGoldbach.TheoremW
 import RamseyGoldbach.BoxMixture
+import RamseyGoldbach.BoxSys
+import RamseyGoldbach.LocalGen
+import RamseyGoldbach.LemmaM
