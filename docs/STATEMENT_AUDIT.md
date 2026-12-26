@@ -178,3 +178,18 @@ No `sorry`, `admit`, `axiom` or `native_decide` in the sources.
 | `sum_bad_betaK_le` | (d) | bound `2e^{-Aρ²}(2+4T)²/(∑w)²` for `S' ⊆ S`, `T' ≥ 2T` (the square costs `ρ → ρ/2` and a second factor `∑w`). Lemma TR will choose `A` so that this is `≤ ρ` |
 | `one_sub_hatK_le`, `one_sub_hatK_add_le` | (d) "hence" and the Lipschitz step of TR Step 2 | `1-β̂(θ) ≤ 2(πρ + mass off the Bohr set)`; `1-β̂(ξ+η) ≤ 2(1-β̂(ξ)) + 4π(|η|/M)∑β|t|` |
 | `sum_betaK_absZ_le`, `sum_betaK_exp_sub_one_le`, `sum_tail_betaK_le` | (e) and Step 3 (3) | explicit constants: `4T(2+4T)/∑w`, `8T(2+8T)(2+4T)/(T'(∑w)²)`, `2e^{-V/(4T)}(2+4T)/∑w` |
+
+### PR 19: Lemma TR, Steps 1 and 2 (`RestrictionGrid.lean`, `TRSetup.lean`, `TRMajorant.lean`, `TRSpectrum.lean`)
+
+| Lean | Note (s.4.2) | Check |
+|---|---|---|
+| `restriction_grid (hR : RestrictionR)`: `∑_{k<N'} ‖S_f(k/N')‖³ ≤ C N' X²` for `X² ≤ N'`, `C = 4 max C₃ 0 + 16384` | (R) used on a discrete set of frequencies | **new step** (the note works on `ℝ/ℤ`). Proof: `S_f` is `4πX²`-Lipschitz (`∑_{p≤X} log p ≤ 2X` from `primorial_le_four_pow`), so each grid value is controlled by the integral over its cell plus a Lipschitz error `≤ 4Λ³/N'²`. Only consumes the stated integral (R) |
+| `iota t = W·t`, `proj : ZMod (W M') → ZMod M'`, `ch_iota_mul` | the progression `b + Wℤ` and the frequency `ξ/W` | `ch(ι t · ξ) = ch(t · proj ξ)` is the identity behind `(sm β f)^ = f̂ · β̂∘proj` (`ft_sm`) |
+| `sm β f x = ∑_t β(t) f(x − ι t)` | `f ⋆ β_W` (smoothing along `Wℤ`) | matches; `sum_sm`, `sm_shift_le/ge` (log-Lipschitz with `ω` from Lemma K), `sum_mul_sm` (symmetry for even `β`) |
+| `lamG L X n = Λ'(n.val)·1[n.val ≤ X]`, `varpi W = W/φ(W)` | `Λ'` on `[1, X]`, `ϖ` | matches; since `X < W M'` there is no wrap-around (`val_add_iota`) |
+| `FibreUniform W L X B`: for `1 ≤ b < W` coprime and every real `ξ`, `‖∑_{m ≤ (X−b)/W} (ϖ⁻¹Λ'(Wm+b) − 1) e(mξ)‖ ≤ B` | Lemma P | **same shape as `LemmaP`** at `W = W_L`, `B = (2/L)(X/W)` (the bridge `LemmaP → FibreUniform` is one line and comes with the assembly). `ft_gb` shows the fibre transform on `ZMod M'` is this sum at `ξ = −ξ'.val/M'` |
+| `sm_lamG_le`: `sm β Λ' ≤ ϖ(1 + β(0)B)` (hyps: primes of `W` are `≤ L`, `2 ≤ W ≤ X < W M'`, `B ≥ 0`) | Step 1, upper majorant | matches; non-coprime fibres are `0` because `Λ'` vanishes there |
+| `sm_lamG_ge`: on a coprime fibre, away from the ends (`V ≤ n/W`, `n/W + V ≤ (X−b)/W`), `ϖ(1 − ∑_{|t|>V} β − β(0)B) ≤ sm β Λ'` | Step 1, lower bound | matches; the hypothesis `hVM` is not needed by the proof (harmless extra assumption, will be dropped) |
+| `sum_norm_ft_cube_le`: `∑_ξ ‖f̂(ξ)‖³ ≤ C N X²` on `ZMod N` for `F` on primes `≤ X`, `|F| ≤ log`, `X² ≤ N`, `2 ≤ X` | (R) on the group | via `ft_liftG` (`f̂(ξ) = S_F((−ξ).val/N)`) and `restriction_grid` |
+| `norm_ft_sub_le`: `‖f̂(ξ) − f̂(ξ')‖ ≤ 2πX(|ξ−ξ'|/N)∑|F|` | Step 2 Lipschitz | matches |
+| `exists_net`, `net_card_le`: a maximal `2r`-separated subset of `Spec_κ` covers it at distance `2r`; with `r = ⌊κN/(8πX)⌋`, `∑|f_j| ≤ 2X`, (R) for each of the 3 functions: `|Net| ≤ 192πC/κ⁴` | Step 2: `|Spec net| ≪ C/κ⁴` | matches, explicit constant (the plan had `384π`; the disjoint-ball count gives `192π`). `0 < κ ≤ 1`, `1 ≤ X` |

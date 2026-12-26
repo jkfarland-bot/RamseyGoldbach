@@ -29,3 +29,7 @@ import RamseyGoldbach.TheoremT
 import RamseyGoldbach.RobustAssembly
 import RamseyGoldbach.Prop36
 import RamseyGoldbach.Kernel
+import RamseyGoldbach.RestrictionGrid
+import RamseyGoldbach.TRSetup
+import RamseyGoldbach.TRMajorant
+import RamseyGoldbach.TRSpectrum

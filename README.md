@@ -41,7 +41,8 @@ The baseline is `1/3`, the truth is at most `1/2`, and the statement fails for a
 | **Theorem T**: `theoremT : TheoremT gammaNote` (every 3-colouring of the units mod `M`, `4 ∣ M`, covers `≥ (1/3 + Π(L₁)c'/4)|E_M|` even classes) | `TheoremT.lean` | **proved**, unconditional |
 | **Proposition 3.6** (`T^{pop-rob}`): `prop36 : Prop36`. Units deleted up to share `ε₀`, popularity threshold `τ(D) r_Q(c)`, gain `γ = Π(L₁)c'/4` | `RobustAssembly.lean`, `Prop36.lean` | **proved** (no fill step: Theorem W is used down to `m ≥ 0.333`) |
 | **Lemma K** (kernels on `ZMod M`): `β = w⋆w/(∑w)²` with `w(t) = exp(-|t|/T - A∑_{θ∈S} sin²(πθt/M))`. (a) `β > 0`, even, `∑β = 1`; (b) `β̂ = ŵ²/(∑w)² ∈ [0,1]`, `∑_ξ β̂ = M β(0) ≤ M/∑w`, `∑w ≥ T n^{-|S|} e^{-1-A|S|π²/n²}`; (c) `e^{-ω(k)}β(t) ≤ β(t+k) ≤ e^{ω(k)}β(t)`; (d) mass off the Bohr set `≤ 2e^{-Aρ²}(2+4T)²/(∑w)²`, `1-β̂(θ) ≤ 2(πρ + mass off)`; (e) moments and tails | `Kernel.lean` | **proved** |
-| `Target`: (R) ∧ Lemma P ⇒ Main Theorem | — | in progress: Lemma TR, assembly |
+| **Lemma TR, Steps 1–2** (on `G = ZMod (W·M')`, fibres `ZMod M'`): (R) on a grid `∑_{k<N'} |S(k/N')|³ ≤ C N' X²` for `N' ≥ X²`; smoothing `sm β f(x) = ∑_t β(t) f(x − Wt)` with `(sm β f)^ = f̂·β̂`; majorant `sm β Λ' ≤ ϖ(1 + β(0)B)` and the matching lower bound from the Lemma P-shaped fibre bound; large spectrum: a maximal separated net has `≤ 192πC/κ⁴` points | `RestrictionGrid.lean`, `TRSetup.lean`, `TRMajorant.lean`, `TRSpectrum.lean` | **proved** |
+| `Target`: (R) ∧ Lemma P ⇒ Main Theorem | — | in progress: Lemma TR Steps 3–7, assembly |
 
 All proved results use only the standard axioms (`verification/axioms.log`). See `docs/STATEMENT_AUDIT.md`.
 
