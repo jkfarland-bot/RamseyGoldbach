@@ -193,3 +193,25 @@ No `sorry`, `admit`, `axiom` or `native_decide` in the sources.
 | `sum_norm_ft_cube_le`: `∑_ξ ‖f̂(ξ)‖³ ≤ C N X²` on `ZMod N` for `F` on primes `≤ X`, `|F| ≤ log`, `X² ≤ N`, `2 ≤ X` | (R) on the group | via `ft_liftG` (`f̂(ξ) = S_F((−ξ).val/N)`) and `restriction_grid` |
 | `norm_ft_sub_le`: `‖f̂(ξ) − f̂(ξ')‖ ≤ 2πX(|ξ−ξ'|/N)∑|F|` | Step 2 Lipschitz | matches |
 | `exists_net`, `net_card_le`: a maximal `2r`-separated subset of `Spec_κ` covers it at distance `2r`; with `r = ⌊κN/(8πX)⌋`, `∑|f_j| ≤ 2X`, (R) for each of the 3 functions: `|Net| ≤ 192πC/κ⁴` | Step 2: `|Spec net| ≪ C/κ⁴` | matches, explicit constant (the plan had `384π`; the disjoint-ball count gives `192π`). `0 < κ ≤ 1`, `1 ≤ X` |
+
+### PR 20: Lemma TR Steps 3–7, the constants, and `target : Target`
+
+The analytic inputs enter only through the two named hypotheses of `Target` (`RestrictionR`, `LemmaP`, audited in PR 1). `#check (target : Target)` and `#print axioms target` (propext, Classical.choice, Quot.sound) are in `verification/axioms.log`.
+
+| Lean | Note (s.4.2–s.5) | Check |
+|---|---|---|
+| `energy_step`, `Zbound`, `Zbound_mu` | Step 3: `‖g − s‖² ≤ ‖g‖² − ‖s‖² + 2Z⟨s,f⟩` | matches; `Z` is bounded with the level constants of `TRLevel` (`μ ≤ Z_w/T`, `muL d A n = e^{-1-Adπ²/n²}/n^d`) |
+| `claimU`, `claimU_level` | Claim U: `|f̂(ξ)|(1 − β̂'(ξ)) ≤ 2κX` | matches, explicit constant |
+| `Sseq`, `exists_level` | the iteration `S_{i+1} = S_i ∪ proj(Net_i)` and the energy pigeonhole | some `i < I` has `∑_j‖s_{i+1,j} − s_{i,j}‖² ≤ (4/I + 8ζ)ϖX` |
+| `dirichlet`, `bohr_card`, `exists_k₀_B` | Step 4: `k₀ ≤ n^{|S|}`, Bohr set `B`, `|B| ≥ (H+1)/n^{|S|}` | matches |
+| `stab_shift` | (‡): `e^{-ε_S} s(x) ≤ s(x + Qm)` on the local Bohr set | `ε_S = 1/1000` fixed |
+| `GoodAt`, `card_badP_small`, `card_good_ge` | Step 5: all but `δX` of the `P₀` have `≥ (1−ε₀)φ(Q)` good units | `ε_G = 10⁻⁶` fixed; uses `ϖ(W)φ(Wk₀) = Wk₀` when the primes of `k₀` divide `W` (`varpi_mul_totient`) |
+| `tr1_level` | Step 6 (TR1): `τ r_Q(N) ≤ monoCount` ⇒ `τhX/(24Q₀) ≤ ∑_j s⋆s(N)` | colour of a unit `u` = first `j` with `s_j(p_u) ≥ (1−2δ)ϖ/3` (`colourOf`); margin `(e^{-ε_S}·0.98/3)² − 4√ε_G − ε_G ≥ 1/12` (`margin_ge`); `r_Q(2y)ϖ² ≥ Q/2` (`rQ_mul_varpi_sq_ge`) |
+| `tr2_level` | Step 7 (TR2) | at most `δX` points with `|f⋆f − s⋆s| > c*X` |
+| `tr_fixed` | Lemma TR at scale `X` | conclusion: `∃ i < I, θ((1−3δ)X − 1)(1 − 2/W) − δX ≤ #{N < 2X even : c*_i X ≤ ∑_j f_j⋆f_j(N)}`. The prime-free core enters as the hypothesis `hcore` (density `θ` of even classes mod `W k₀` with `τ_f(Q₀) r_Q ≤ monoCount`), discharged in `target` by `hcore_of_prop36`. All hypotheses on `X` are explicit size conditions |
+| `TRPar`, `exists_TRPar` | the choice of constants | every inequality used is a field; `exists_TRPar` builds them level by level (`ldseq`), the only non-explicit choice being `(A, n_B)` from `exists_A_n` (`e^{-Aρ²}/μ² ≤ ε` via `x^k/k! ≤ e^x`) |
+| `hcore_of_prop36` | Prop 3.6 applied at `Q = W_L k₀` | `Q = (W_{L₁} s)(R r)` with `k₀ = s r` split at `L₁` and `W_L = W_{L₁} R` (`WL_split`); `D = W_{L₁}(K+1)`, so `τ = tauD D` depends only on the level |
+| `fcol`, `colourParts_fcol`, `sum_rconv_fcol_le` | `f_j = Λ'·1[col = j]` and `∑_j f_j⋆f_j(N) ≤ log²N · r_mono(N)` | on `ZMod (W M')` with `2X < W M'`, so `a + b ≡ N` forces `a + b = N` |
+| `target : Target` | Main Theorem from (R) and Lemma P | `δ = δ'/10`, `M' = X²`, `X = ⌊Z/2⌋`, `L` large in terms of the constants and `4/δ'`, `c = min_{i<I} c*_i / 2`. `c` and `Z₀` do not depend on the colouring. Uses Lemma P at the single `L` chosen |
+
+Note on elaboration: `attribute [local irreducible] PiL L1` in `TRMain.lean` stops Lean from trying to evaluate `Π(L₁)` (a product over the primes up to `1.86·10²³`) during some definitional checks on strict inequalities. It changes no statement.

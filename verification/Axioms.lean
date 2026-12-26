@@ -128,3 +128,17 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.TR.exists_net
 #print axioms RamseyGoldbach.TR.card_mul_le_sum
 #print axioms RamseyGoldbach.TR.net_card_le
+#print axioms RamseyGoldbach.TR.energy_step
+#print axioms RamseyGoldbach.TR.claimU_level
+#print axioms RamseyGoldbach.TR.exists_level
+#print axioms RamseyGoldbach.TR.exists_k₀_B
+#print axioms RamseyGoldbach.TR.stab_shift
+#print axioms RamseyGoldbach.TR.card_badP_small
+#print axioms RamseyGoldbach.TR.tr1_level
+#print axioms RamseyGoldbach.TR.tr2_level
+#print axioms RamseyGoldbach.TR.tr_fixed
+#print axioms RamseyGoldbach.TR.exists_TRPar
+#print axioms RamseyGoldbach.TR.hcore_of_prop36
+#print axioms RamseyGoldbach.TR.sum_rconv_fcol_le
+#print axioms RamseyGoldbach.TR.target
+#check (RamseyGoldbach.TR.target : RamseyGoldbach.Target)
