@@ -259,3 +259,4 @@ Note on elaboration: `attribute [local irreducible] PiL L1` in `TRMain.lean` sto
 | `restrictionR_of_GY`, `targetR_of_GY` | | `C₃ = max(32 + 2048C, 128)` |
 | `sum_LambdaL_eq (hbX : b ≤ X)` | | `∑_{m ≤ (X−b)/W} Λ'(Wm+b) = ∑_{p ≤ X, p ≡ b} log p`; uses that primes `≤ L` divide `W` (`lt_of_prime_modEq`) |
 | `lemmaP_zero L hε`, `lemmaP_at_zero L hL` | Lemma P at `ξ = 0` | the latter is the body of `LemmaP` with `ξ` fixed to `0` (same sum, same `eAdd`, same bound `(2/L) X/W`); from `Chebyshev.tendsto_sum_log_prime_modEq_div_atTop`, uniformly over the finitely many `b` |
+| `sum_mul_eAdd_eq`, `norm_sum_mul_eAdd_le`, `lemmaP_near_zero L hε hD` | major arc at `0` | for `|ξ|·X/W ≤ D`: `‖∑ (λ_b − 1) e(mξ)‖ ≤ ε X/W` for `X ≥ X_P(L, ε, D)`, uniformly in `b` |

@@ -17,7 +17,8 @@ with any `ε` in place of `2/L`:
   `≡ b`);
 * `lemmaP_zero`: for every `ε > 0` there is `X_P` with `|∑_{m ≤ M} (λ_b(m) − 1)| ≤ ε X/W` for all `X ≥ X_P` and all
   reduced `b ∈ [1, W]`;
-* `lemmaP_at_zero`: the body of `LemmaP` at `ξ = 0`, exactly as stated there.
+* `lemmaP_at_zero`: the body of `LemmaP` at `ξ = 0`, exactly as stated there;
+* `lemmaP_near_zero`: by partial summation, the same bound `ε X/W` for every `|ξ| ≤ D/(X/W)`, any fixed `D`.
 
 This is the bounded-denominator part of Lemma P at its simplest point; see `docs/ANALYTIC_INPUTS.md` for the
 rest.
@@ -177,5 +178,165 @@ theorem lemmaP_at_zero (L : ℕ) (hL : 3 ≤ L) :
   simp only [mul_zero, h0, mul_one]
   rw [← Complex.ofReal_sum, Complex.norm_real, Real.norm_eq_abs]
   exact hXP X hX b hb1 hbW hcop
+
+/-! ## Small frequencies, by partial summation -/
+
+/-- Summation by parts. -/
+theorem sum_mul_eAdd_eq (a : ℕ → ℂ) (ξ : ℝ) (n : ℕ) :
+    ∑ m ∈ range n, a m * eAdd (m * ξ) =
+      (∑ m ∈ range n, a m) * eAdd (n * ξ) -
+        ∑ m ∈ range n, (∑ j ∈ range (m + 1), a j) * (eAdd ((m + 1 : ℕ) * ξ) - eAdd (m * ξ)) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [sum_range_succ, ih, sum_range_succ (fun m => (∑ j ∈ range (m + 1), a j) * _), sum_range_succ a n]
+    ring
+
+/-- **Partial summation bound.** If every partial sum `∑_{m<k} a_m`, `k ≤ n`, has norm `≤ B`, then
+`‖∑_{m<n} a_m e(mξ)‖ ≤ B (1 + 2π|ξ| n)`. -/
+theorem norm_sum_mul_eAdd_le (a : ℕ → ℂ) (ξ : ℝ) (n : ℕ) {B : ℝ}
+    (hB : ∀ k ≤ n, ‖∑ m ∈ range k, a m‖ ≤ B) :
+    ‖∑ m ∈ range n, a m * eAdd (m * ξ)‖ ≤ B * (1 + 2 * π * |ξ| * n) := by
+  rw [sum_mul_eAdd_eq]
+  have hB0 : 0 ≤ B := (norm_nonneg _).trans (hB 0 (Nat.zero_le _))
+  have h1 : ‖(∑ m ∈ range n, a m) * eAdd (n * ξ)‖ ≤ B := by
+    rw [norm_mul, norm_eAdd, mul_one]; exact hB n le_rfl
+  have h2 : ‖∑ m ∈ range n, (∑ j ∈ range (m + 1), a j) * (eAdd ((m + 1 : ℕ) * ξ) - eAdd (m * ξ))‖ ≤
+      n * (B * (2 * π * |ξ|)) := by
+    refine (norm_sum_le _ _).trans ?_
+    have : ∀ m ∈ range n, ‖(∑ j ∈ range (m + 1), a j) * (eAdd ((m + 1 : ℕ) * ξ) - eAdd (m * ξ))‖ ≤
+        B * (2 * π * |ξ|) := by
+      intro m hm
+      rw [norm_mul]
+      have hd := norm_eAdd_sub_le ((m + 1 : ℕ) * ξ) (m * ξ)
+      have : |((m + 1 : ℕ) : ℝ) * ξ - m * ξ| = |ξ| := by push_cast; ring_nf
+      rw [this] at hd
+      exact mul_le_mul (hB _ (by simp at hm; omega)) hd (norm_nonneg _) hB0
+    refine (sum_le_sum this).trans (le_of_eq ?_)
+    rw [sum_const, card_range, nsmul_eq_mul]
+  calc _ ≤ ‖(∑ m ∈ range n, a m) * eAdd (n * ξ)‖ +
+        ‖∑ m ∈ range n, (∑ j ∈ range (m + 1), a j) * (eAdd ((m + 1 : ℕ) * ξ) - eAdd (m * ξ))‖ := norm_sub_le _ _
+    _ ≤ B + n * (B * (2 * π * |ξ|)) := add_le_add h1 h2
+    _ = B * (1 + 2 * π * |ξ| * n) := by ring
+
+theorem LambdaL_nonneg (L n : ℕ) : 0 ≤ LambdaL L n := by
+  unfold LambdaL; split_ifs
+  · exact Real.log_natCast_nonneg n
+  · exact le_rfl
+
+theorem LambdaL_le (L n : ℕ) : LambdaL L n ≤ n := by
+  unfold LambdaL; split_ifs
+  · exact (Real.log_le_sub_one_of_pos (by exact_mod_cast (‹n.Prime ∧ L < n›).1.pos)).trans (by linarith)
+  · exact Nat.cast_nonneg n
+
+/-- **Lemma P near `ξ = 0`**: for `|ξ| ≤ D/Y`, `Y = X/W`, the bound `ε Y` holds once `X` is large. -/
+theorem lemmaP_near_zero (L : ℕ) {ε D : ℝ} (hε : 0 < ε) (hD : 0 ≤ D) :
+    ∃ XP : ℕ, ∀ X : ℕ, XP ≤ X → ∀ b : ℕ, 1 ≤ b → b ≤ WL L → Nat.Coprime b (WL L) →
+      ∀ ξ : ℝ, |ξ| * ((X : ℝ) / WL L) ≤ D →
+      ‖∑ m ∈ range ((X - b) / WL L + 1),
+          (((WL L : ℝ) / (Nat.totient (WL L)))⁻¹ * LambdaL L (WL L * m + b) - 1 : ℝ) * eAdd (m * ξ)‖ ≤
+        ε * ((X : ℝ) / WL L) := by
+  set W := WL L with hWdef
+  have hW0 : 0 < W := TR.WL_pos L
+  have hWr : (0 : ℝ) < W := by exact_mod_cast hW0
+  set φ : ℝ := ((Nat.totient W : ℕ) : ℝ) with hφdef
+  have hφ : 0 < φ := by rw [hφdef]; exact_mod_cast Nat.totient_pos.mpr hW0
+  have hφW : φ ≤ W := by rw [hφdef]; exact_mod_cast Nat.totient_le W
+  set c : ℝ := ((W : ℝ) / φ)⁻¹ with hc
+  have hc0 : 0 ≤ c := by positivity
+  have hc1 : c ≤ 1 := by rw [hc, inv_le_one₀ (by positivity), le_div_iff₀ hφ]; linarith
+  set F : ℝ := 1 + 2 * π * (2 * D + 1) with hF
+  have hF1 : 1 ≤ F := by have := Real.pi_pos; nlinarith
+  obtain ⟨X1, hX1⟩ := lemmaP_zero L (ε := ε / (2 * F)) (by positivity)
+  set K : ℝ := (X1 : ℝ) * ((X1 : ℝ) + 1) with hK
+  have hK0 : 0 ≤ K := by positivity
+  refine ⟨max (max X1 W) (⌈2 * F * K * W / ε⌉₊ + 1), fun X hX b hb1 hbW hcop ξ hξ => ?_⟩
+  have hXW : W ≤ X := (le_max_right _ _).trans ((le_max_left _ _).trans hX)
+  have hXr : (0 : ℝ) < X := by exact_mod_cast (show 0 < X by omega)
+  have hXbig : 2 * F * K * W / ε < X := by
+    have := Nat.le_ceil (2 * F * K * W / ε)
+    have h2 : ((⌈2 * F * K * W / ε⌉₊ + 1 : ℕ) : ℝ) ≤ X := by exact_mod_cast (le_max_right _ _).trans hX
+    push_cast at h2; linarith
+  have hbX : b ≤ X := hbW.trans hXW
+  set Y : ℝ := (X : ℝ) / W with hY
+  have hY0 : 0 < Y := by positivity
+  set a : ℕ → ℂ := fun m => ((c * LambdaL L (W * m + b) - 1 : ℝ) : ℂ) with ha
+  set n := (X - b) / W + 1 with hn
+  -- every partial sum is small
+  have hpart : ∀ k ≤ n, ‖∑ m ∈ range k, a m‖ ≤ ε / (2 * F) * Y + K := by
+    intro k hk
+    rcases Nat.eq_zero_or_pos k with rfl | hk0
+    · simp only [range_zero, sum_empty, norm_zero]; positivity
+    set X' := W * (k - 1) + b with hX'
+    have hX'X : X' ≤ X := by
+      have h1 : k - 1 ≤ (X - b) / W := by omega
+      have h2 : W * ((X - b) / W) ≤ X - b := Nat.mul_div_le _ _
+      have h3 : W * (k - 1) ≤ W * ((X - b) / W) := Nat.mul_le_mul_left _ h1
+      omega
+    have hkX' : (X' - b) / W + 1 = k := by
+      rw [hX', Nat.add_sub_cancel, Nat.mul_div_cancel_left _ hW0]; omega
+    have hsum : ∑ m ∈ range k, a m = ((∑ m ∈ range k, (c * LambdaL L (W * m + b) - 1) : ℝ) : ℂ) := by
+      rw [ha]; push_cast; rfl
+    rw [hsum, Complex.norm_real, Real.norm_eq_abs]
+    rcases le_or_gt X1 X' with h | h
+    · have := hX1 X' h b hb1 hbW hcop
+      rw [hkX'] at this
+      refine this.trans ?_
+      have : (X' : ℝ) / W ≤ Y := div_le_div_of_nonneg_right (by exact_mod_cast hX'X) hWr.le
+      have : 0 ≤ ε / (2 * F) := (by positivity)
+      nlinarith
+    · -- small `X'`: trivial bound
+      have hk1 : k ≤ X1 := by
+        have : W * (k - 1) + b < X1 := h
+        have : k - 1 ≤ W * (k - 1) := Nat.le_mul_of_pos_left _ hW0
+        omega
+      have hterm : ∀ m ∈ range k, |c * LambdaL L (W * m + b) - 1| ≤ (X1 : ℝ) + 1 := by
+        intro m hm
+        have hm' : W * m + b ≤ X' := by
+          have : m ≤ k - 1 := by simp at hm; omega
+          have := Nat.mul_le_mul_left W this; omega
+        have h0 := LambdaL_nonneg L (W * m + b)
+        have h1 := LambdaL_le L (W * m + b)
+        have h2 : ((W * m + b : ℕ) : ℝ) ≤ X1 := by exact_mod_cast (hm'.trans h.le)
+        rw [abs_le]; constructor <;> nlinarith
+      calc |∑ m ∈ range k, (c * LambdaL L (W * m + b) - 1)| ≤ ∑ m ∈ range k, |c * LambdaL L (W * m + b) - 1| :=
+            abs_sum_le_sum_abs _ _
+        _ ≤ ∑ m ∈ range k, ((X1 : ℝ) + 1) := sum_le_sum hterm
+        _ = k * ((X1 : ℝ) + 1) := by rw [sum_const, card_range, nsmul_eq_mul]
+        _ ≤ K := by rw [hK]; gcongr
+        _ ≤ ε / (2 * F) * Y + K := by have : 0 ≤ ε / (2 * F) := (by positivity); nlinarith
+  have hmain := norm_sum_mul_eAdd_le a ξ n hpart
+  have hnY : (n : ℝ) ≤ Y + 1 := by
+    have h1 : (X - b) / W * W ≤ X - b := Nat.div_mul_le_self _ _
+    have h1r : (((X - b) / W : ℕ) : ℝ) * W ≤ X := by
+      have := (Nat.cast_le (α := ℝ)).mpr h1
+      push_cast [Nat.cast_sub hbX] at this
+      have : (0 : ℝ) ≤ b := Nat.cast_nonneg _
+      linarith
+    rw [hn]; push_cast
+    have : (((X - b) / W : ℕ) : ℝ) ≤ Y := by rw [hY, le_div_iff₀ hWr]; exact h1r
+    linarith
+  have hY1 : 1 ≤ Y := by rw [hY, le_div_iff₀ hWr]; simpa using (show (W : ℝ) ≤ X by exact_mod_cast hXW)
+  have hξn : 2 * π * |ξ| * n ≤ 2 * π * (2 * D) := by
+    have : |ξ| * n ≤ 2 * D := by
+      calc |ξ| * n ≤ |ξ| * (Y + 1) := by gcongr
+        _ ≤ |ξ| * (2 * Y) := by gcongr; linarith
+        _ = 2 * (|ξ| * Y) := by ring
+        _ ≤ 2 * D := by linarith
+    have := Real.pi_pos
+    nlinarith
+  have hfac : 1 + 2 * π * |ξ| * n ≤ F := by rw [hF]; have := Real.pi_pos; nlinarith
+  have hKY : K * F ≤ ε * Y / 2 := by
+    have h1 : 2 * F * K * W < X * ε := (div_lt_iff₀ hε).mp hXbig
+    have e : ε * Y / 2 = ε * X / (2 * W) := by rw [hY]; field_simp
+    rw [e, le_div_iff₀ (by positivity)]
+    nlinarith
+  have hsumEq : ∑ m ∈ range n, ((c * LambdaL L (W * m + b) - 1 : ℝ) : ℂ) * eAdd (m * ξ) =
+      ∑ m ∈ range n, a m * eAdd (m * ξ) := rfl
+  rw [hsumEq]
+  calc ‖∑ m ∈ range n, a m * eAdd (m * ξ)‖ ≤ (ε / (2 * F) * Y + K) * (1 + 2 * π * |ξ| * n) := hmain
+    _ ≤ (ε / (2 * F) * Y + K) * F := by gcongr
+    _ = ε * Y / 2 + K * F := by field_simp
+    _ ≤ ε * Y := by linarith
 
 end RamseyGoldbach

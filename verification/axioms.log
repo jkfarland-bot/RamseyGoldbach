@@ -154,3 +154,4 @@ TR.targetR : TargetR
 'RamseyGoldbach.sum_LambdaL_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.lemmaP_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.lemmaP_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.lemmaP_near_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
