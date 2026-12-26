@@ -178,3 +178,7 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.selW_one
 #print axioms RamseyGoldbach.selW_eq_zero_of_not_squarefree
 #print axioms RamseyGoldbach.selW_eq_zero_of_lt
+#print axioms RamseyGoldbach.sum_lcm_eq
+#print axioms RamseyGoldbach.selYC_eq
+#print axioms RamseyGoldbach.abs_selE_le
+#print axioms RamseyGoldbach.abs_selW_le

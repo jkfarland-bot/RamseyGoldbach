@@ -172,3 +172,7 @@ TR.targetR : TargetR
 'RamseyGoldbach.selW_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.selW_eq_zero_of_not_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.selW_eq_zero_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.sum_lcm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.selYC_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.abs_selE_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.abs_selW_le' depends on axioms: [propext, Classical.choice, Quot.sound]

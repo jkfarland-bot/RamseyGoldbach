@@ -32,12 +32,16 @@ for a majorant built from truncated divisor sums and lets the primes inherit it.
      `|w(a/q)| ≤ 3^{ω(q)}/φ(q)`-type bounds and `w = 0` for non-squarefree `q` (their Proposition 3.1,
      proved in §7 following Ramaré–Ruzsa; Ramanujan sums are already in `Ramanujan.lean`): the exact
      expansion, `w(1) = 1` and the vanishing for non-squarefree `q` are **done** in `SelbergFourier.lean`
-     (`selBeta_expand`, `selW_one`, `selW_eq_zero_of_not_squarefree`); the bound on `|w(q)|` is still open;
+     (`selBeta_expand`, `selW_one`, `selW_eq_zero_of_not_squarefree`), and the coefficient bound
+     `|w(q)| ≤ τ(q)³/φ(q)` is **done** in `SelbergCoeff.lean` (`abs_selW_le`; Green–Tao have `3^{ω(q)}`
+     in place of `τ(q)³`, and either is `≪ q^{ε−1}`, which is all their §4 uses). **Step 1 is complete.**
   2. the mean `E β_R = O(1)` (their Lemma 4.1): **done** in `SelbergMean.lean` (`sum_selBeta_le`:
      `∑_{n ≤ N} β_R(n) ≤ N + R³`), together with `|λ_d| ≤ 1` and the diagonal form `y_m = μ(m)/(φ(m)G)`,
      which step 1 also uses;
   3. the Tomas–Stein / large-spectrum argument of §4 (Proposition 4.1, then duality for 4.2).
-  Each step is elementary (no `L`-functions). Our estimate is several weeks of Lean.
+  Each step is elementary (no `L`-functions). Steps 1 and 2 are now in Lean; step 3 (the `L^p` bound from
+  the Fourier information, Green–Tao §4) is what remains for `RestrictionSel`, plus the bookkeeping that turns
+  their normalisation into ours.
 
 ## Lemma P: needs Siegel–Walfisz
 
