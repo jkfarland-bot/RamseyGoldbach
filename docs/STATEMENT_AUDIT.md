@@ -46,3 +46,13 @@ No `sorry`, `admit`, `axiom` or `native_decide` in the sources.
 | `s3Bound L = (1/8)(1/k₀³ + 1/(2k₀²))`, `k₀ = (L+1)/2` (ℕ division) | `(1/8)(k₀⁻³ + k₀⁻²/2)`, `k₀ = ⌈L/2⌉` | `(L+1)/2 = ⌈L/2⌉` for natural `L` |
 | `s3_le (hL : 2 ≤ L) T (hT : ∀ l ∈ T, l.Prime ∧ L < l)` | `S₃ ≤ …` for `T` a set of primes `> L` | hypothesis `L ≥ 2` is needed and implicit in the note: at `L = 1`, `T = {2}` gives `S₃ = 1 > 3/16`. Non-vacuous: `L = 2`, `T = {3,5,7}` gives `0.1453 ≤ 0.1875` |
 | `energyRatio_le_exp_s3Bound` | `1 + η ≤ exp(S₃) ≤ exp((1/8)(k₀⁻³+k₀⁻²/2))` | `energyRatio N = 1 + η` (PR 5, PR 6); hypothesis = every prime factor of `N` exceeds `L`, exponents arbitrary |
+
+## SparseF2.lean (fact F2)
+
+| Lean | Paper | Check |
+|---|---|---|
+| hypotheses `∀ x, 0 ≤ d x` and `∀ x, d x ≤ nu N x` | `0 ≤ d ≤ ν` | matches |
+| `mean_nconv_sq_le : 𝔼(d⋆d)² ≤ energyRatio N` | `∑_χ |d̂|⁴ = ‖d⋆d‖₂² ≤ ‖ν⋆ν‖₂² = 1+η` | physical-space form (Parseval not needed) |
+| `mean_sq_nconv_sub_le : 𝔼(d⋆ν − 𝔼d)² ≤ √((1+η)η)` | `‖d⋆ν − 𝔼d‖₂² ≤ (2η)^{1/2}` | sharper; equals the note's form when `η ≤ 1` (`mean_sq_nconv_sub_le_sqrt_two`, hypothesis `η ≤ 1` explicit; the note's `η = O(L⁻²)` is tiny) |
+| `measure_nconv_gt_le (hs : 0 < s)` | `μ{d⋆ν > 𝔼d + s} ≤ (2η)^{1/2}/s²` | strict `>`, as in the note. Non-vacuous: `d = ν` gives the F1 situation |
+| proof route | Fourier (`∑_{χ≠0}|d̂|²|ν̂|²`) | replaced by `‖d⋆h‖² = ⟨d⋆d̃, h⋆h̃⟩` (`sum_sq_sconv`), `h⋆h̃ = N(ν⋆ν−1)` for `h = ν−1` (`sconv_nu_sub_one`, uses `ν(−x) = ν(x)`) and Cauchy–Schwarz |
