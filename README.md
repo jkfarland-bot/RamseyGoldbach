@@ -22,6 +22,7 @@ The baseline is `1/3`, the truth is at most `1/2`, and the statement fails for a
 | Fourier toolkit on `ZMod N` (convolution theorem, Parseval, additive energy) | `Fourier.lean` | **proved** |
 | Lemma R-pop (reflection inequality, any finite abelian group) | `Reflection.lean` | **proved** |
 | Ramanujan sums, Möbius form: `ft 1_U (k) = Σ_{d∣N} μ(d)(N/d)[dk = 0]` | `Ramanujan.lean` | **proved** |
+| Energy of the units: `E(ZMod N) = Σ_z J(z)²` multiplicative (CRT), exact at prime powers (gives `‖ν⋆ν‖² = ∏(1+(l-1)⁻³) = 1+η`) | `SparseEnergy.lean` | **proved** |
 | Theorem T (prime-free core: `inf_M m₃(M) > 1/3`) | — | in progress (roadmap below) |
 | `Target`: (R) ∧ Lemma P ⇒ Main Theorem | — | roadmap below |
 
