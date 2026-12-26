@@ -131,3 +131,19 @@ No `sorry`, `admit`, `axiom` or `native_decide` in the sources.
 | `BoxSys.prod`, `BoxSys.transport`, `ZMod.chineseRemainder` | "product over CRT coordinates, independently" | the weights multiply and the boxes are products. Every property is proved multiplicative, and is carried along the ring isomorphism |
 | `lemmaM (W) [NeZero W] (hW : 4 ∣ W)` | Lemma M with `a ≥ 2` | `W = 2^k m`, `m` odd, `k ≥ 2` derived from `4 ∣ W`. `lemmaM_odd` is by induction over coprime factorisations (`Nat.recOnPosPrimePosCoprime`; the case `m = 1` is a one-box system on `ZMod 1`) |
 
+
+### PR 16: Theorem T (`FibreBounds.lean`, `Assembly.lean`, `TheoremT.lean`)
+
+| Lean | Paper | Check |
+|---|---|---|
+| `fib col j b x = 1[col b x = j]·ν(x)` on `R × ZMod N` | `a_j^b = 1_{A_j^b}ν` | matches; `∑_j fib = ν` for every `b`, so `β^b = 0` (the case `Γ = U`) |
+| `CovR col c z`: `∃ b x`, `b, c−b, x, z−x` units, `col b x = col (c−b) (z−x)` | `(c,z)` has a monochromatic pair | with `Γ = U` a class is counted as soon as it has one monochromatic pair (threshold `> 0`, no `τ(D)`), which is what Theorem T needs |
+| `step1 (hc : c ∈ E)`: `P_c − η^{1/2} ≤ μ(Cov_c)` | Step 1: `μ(Pop_c) ≥ P_c − √η − K/2` | the `K/2` term is absent because the threshold is `> 0` |
+| `step12`: `P_c − η^{1/2} + (|E|/|R|)∑_{x∈U, 2x=c}(T_x − S_x) ≤ μ(Cov_c)`, `T_x = μ(diagSet x)` | Step 2 `(*)` | Lean proves it per class; on a diagonal class the `η^{1/2}` loss is not even needed (`|{x : 2x = c}|·|E| = |R|` from (M1),(M3)). Summing over `c` gives `σ·avg_U(T − S)` with `σ = |U|/|R|` |
+| `diagSet x = {z : ∃ j, a_j^x⋆a_j^x(z) > 0}` | `C_K(A^b_max)` | Lean's set contains `C_{K₀}(A^b_max)` for the largest colour; only that inclusion is used |
+| `fibre_bound`: `T_x − S_x ≥ c'` if every `α_j ≤ 23/24`, `≥ −e₆` otherwise | Steps 3, 4(a) | `m_b ≥ 1/3` holds automatically (`∑α = 1`), so Theorem W applies on `[1/3, 23/24]` with no fill step. `e₆ = 4η + 64(η(1+η))^{1/2}` (note: `4η + 576(2η)^{1/2}`; Lean's constant is smaller because F2 is applied with `s = 1/8`) |
+| `core (hk : k₀ = 2)` | Step 5 | `1/3 + Π'c'/2 − η^{1/2} − e₆`: the note's bracket `Π'h/32 + (Π'/2)(1−h)c' ≥ Π'c'/2` (uses `c' ≤ 1/16`), `σ ≥ Π'/2` from `BoxSys.pp_div_le`, `σ ≤ 1` for the error. No `ε₀`, `K` terms (`Γ = U`) |
+| `smooth_split`, `theoremT_split` | Theorem T proof: `M = W·Q`, CRT | `W` = `L₁`-smooth part, `Q` has primes `> L₁`; `4 ∣ W` and `gcd(Q,6) = 1` are derived. `|E_M| = |E_W|·Q` and the covered classes are counted through `ZMod M ≃+* ZMod W × ZMod Q`. `Q = 1` is allowed (then `η = 0`) |
+| `PiL_le_pp` | `Π' ≥ Π(L₁)` | odd primes of `W` lie in `[3, L₁]` and each factor is in `[0,1]` |
+| `small_he`, `small_hv`, `small_err` | choice of `L₁`: `√η + e₇/2 ≤ Π(L₁)c'/8` | from `s3Bound L₁ ≤ 10⁻⁴⁷`: `η ≤ 2·10⁻⁴⁷`, Theorem W's two conditions hold, and `η^{1/2} + e₆ ≤ 10⁻²¹` |
+| `theoremT_of_PiL (h : 10⁻¹⁴ ≤ Π(L₁)) : TheoremT gammaNote` | Theorem T: `inf_{4∣M} m₃(M) ≥ 1/3 + Π(L₁)c'/4` | the conclusion is exactly the PR 1 statement `TheoremT gammaNote` (`γ = Π(L₁)c'/4`). Lean even gets `1/3 + Π(L₁)c'/2 − 10⁻²¹`. **Hypothesis `h`**: an elementary lower bound for `Π(L₁)` is still owed. The crude bound `Π(L) ≥ 1/L` is too weak (it gives `Π(L₁)c'/4 ≈ 2·10⁻³⁰`, below the error `≈ 3.5·10⁻²²`); Mertens gives `Π(L₁) ≈ 2.9·10⁻⁴`. A Chebyshev-type bound (`Σ_{p ≤ x} 1/p ≤ log log x + O(1)`) suffices |

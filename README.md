@@ -35,7 +35,9 @@ The baseline is `1/3`, the truth is at most `1/2`, and the statement fails for a
 | **Theorem W** (popular W-TK): `μ(C_{K₀}(a)) ≥ m + c'` for `m ∈ [1/3, 23/24]`, `gcd(N,6)=1`, `e ≤ 10⁻⁶`, `(Var 𝒮)^{1/2} ≤ 5·10⁻⁶` | `TheoremW.lean` | **proved** |
 | Box mixtures: `∑ρ(x,y)F(x,y) = ∑_ω w_ω|B_ω|⁻²∑_{u,v∈B_ω}F(u,v)`; Step 4(b) of Prop 3.6: `∑ρ ∑_j α_jα_j ≥ 1/3 − (2/3)avg β + (Π'/32)h` | `BoxMixture.lean` | **proved** |
 | **Lemma M** (box mixture for the smooth part): for every `W` with `4 ∣ W` a box system on `ZMod W` with (M1)–(M4), two-point boxes on an event of probability `Π' = ∏_{odd l∣W}(1−2/l)` | `BoxSys.lean`, `LocalGen.lean`, `LemmaM.lean` | **proved** |
-| Theorem T (prime-free core: `inf_M m₃(M) > 1/3`) | — | in progress (roadmap below) |
+| Step 1 (F1) `𝔼1_C ν⋆ν ≤ μ(C) + η^{1/2}`; Step 4(a): a fibre of density `> 23/24` has `μ(C_{K₀}) ≥ 1 − e₆` | `FibreBounds.lean` | **proved** |
+| **Proposition 3.6 with `Γ = U`** (box level): on `R × ZMod N`, covered share of `E × ZMod N` `≥ 1/3 + Π'c'/2 − η^{1/2} − e₆` | `Assembly.lean` | **proved** |
+| **Theorem T** given `Π(L₁) ≥ 10⁻¹⁴`: `TheoremT gammaNote` (every 3-colouring of the units mod `M`, `4 ∣ M`, covers `≥ (1/3 + Π(L₁)c'/4)|E_M|` even classes) | `TheoremT.lean` | **proved** (`theoremT_of_PiL`); the numerical bound `Π(L₁) ≥ 10⁻¹⁴` is the remaining hypothesis |
 | `Target`: (R) ∧ Lemma P ⇒ Main Theorem | — | roadmap below |
 
 All proved results use only the standard axioms (`verification/axioms.log`). See `docs/STATEMENT_AUDIT.md`.

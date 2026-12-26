@@ -72,3 +72,14 @@ open RamseyGoldbach
 #print axioms Box.twoSys
 #print axioms Box.lemmaM_odd
 #print axioms Box.lemmaM
+#print axioms RamseyGoldbach.Sparse.step4a
+#print axioms RamseyGoldbach.Sparse.mean_restrict_nconv_nu_le
+#print axioms RamseyGoldbach.Box.step1
+#print axioms RamseyGoldbach.Box.step12
+#print axioms RamseyGoldbach.Box.fibre_bound
+#print axioms RamseyGoldbach.Box.core
+#print axioms RamseyGoldbach.smooth_split
+#print axioms RamseyGoldbach.PiL_le_pp
+#print axioms RamseyGoldbach.small_err
+#print axioms RamseyGoldbach.theoremT_split
+#print axioms RamseyGoldbach.theoremT_of_PiL
