@@ -54,17 +54,17 @@ The baseline is `1/3`, the truth is at most `1/2`, and the statement fails for a
 | **Fourier coefficients of `β_R` are small**: `|w(q)| ≤ τ(q)³/φ(q)` for squarefree `q` (Green–Tao (7.12)/(3.4) in a slightly weaker form, still `≪ q^{ε−1}`) | `SelbergCoeff.lean` | **proved** (standard axioms) |
 | **(R) from Green–Tao's Proposition 4.2 verbatim**: `restrictionSel_of_GT : GTProp42 → RestrictionSel` (with `a_n = f(n)/β_R(n)` and the mean bound), so `targetR_of_GT_minor : GTProp42 → LemmaPMinor → MainTheorem gammaR`; also `β_R(n) ≤ R τ(n)²` | `SelbergGT.lean` | **proved** (standard axioms); `GTProp42` is a published theorem not yet in Lean |
 | **Lemma P on the major arcs** with `L`-smooth denominators (including `ξ = 0` and `|ξ| ≤ D/Y`), from Mathlib's prime number theorem in progressions | `LemmaPZero.lean`, `LemmaPMajor.lean` | **proved** (standard axioms) |
-| **What is left**: `targetR_of_smallQ_minor : GTSmallQ → LemmaPMinor → MainTheorem gammaR`. `GTSmallQ` is Green–Tao's small-`q` count (4.5), a purely combinatorial statement about reduced fractions `a/q` (`q < |B|`) within `1/(6N)` of the differences `(b−b')/N`; `LemmaPMinor` is the minor-arc part of Lemma P. Everything between is proved: (4.5) ⇒ (4.2) small sets (discrete Fejér cutoff, large `q`, divisor and totient bounds) ⇒ (4.2) (Parseval) ⇒ (4.1) (dyadic) ⇒ (4.7) (duality) ⇒ (4.8) ⇒ `RestrictionSel` ⇒ (R) | `SelbergCount.lean` and the `Selberg*.lean`, `DivisorBound.lean`, `LemmaPMajor.lean` files | **proved** (standard axioms); the two hypotheses open |
+| **What is left**: `targetR_of_lemmaP : LemmaP → MainTheorem gammaR` (and `targetR_of_minor : LemmaPMinor → MainTheorem gammaR`). **(R) is proved**: `restrictionR : RestrictionR` (Green–Tao Prop 4.2 at `p = 3`, via `gtSmallQ`, the small-`q` count (4.5), proved by an elementary route: Fejér majorant, `|c_q(t)| ≤ τ(q) gcd(q,t)`, Parseval for a set, Hölder with `p = 25/24`, moments of `d_X`). Only `LemmaPMinor`, the minor-arc part of Lemma P (Vinogradov + Siegel–Walfisz), stays open | `SmallQ.lean`, `SelbergCount.lean`, the `Selberg*.lean`, `Divisor*.lean`, `LemmaPMajor.lean` files | **proved** (standard axioms); one hypothesis open |
 
 All proved results use only the standard axioms (`verification/axioms.log`). See `docs/STATEMENT_AUDIT.md`.
 
 ### What is assumed
 
-Two inputs from analytic number theory are true theorems in the literature but are not in Mathlib; the project
-states them as named hypotheses and does not assume anything else:
+Originally two inputs from analytic number theory were stated as named hypotheses. Since 26 Dec the first is
+**proved in Lean** (`restrictionR`, `SmallQ.lean`); only the second remains assumed:
 
 * `RestrictionR`: the `L³` restriction estimate for the primes (Bourgain; Green, *Roth's theorem in the primes*,
-  Thm 2.1; Green–Tao, Prop 4.2).
+  Thm 2.1; Green–Tao, Prop 4.2). **Proved**: `restrictionR : RestrictionR`, standard axioms.
 * `LemmaP`: Fourier uniformity of `Λ` in reduced classes mod a fixed `W` (Siegel–Walfisz and Vinogradov's minor-arc
   bound; proved in the note, §4.2).
 

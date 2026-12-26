@@ -190,3 +190,13 @@ depends on `|j − j'|`), `sum_absdiff_le` (`∑_{j,j'<N} F(|j−j'|) ≤ 2N ∑
 (`∑ H_B W ≤ (|B|^{2(p−1)} N|B|)^{1/p} (∑ W^q)^{1/q}`). Left for `GTSmallQ`: the assembly, i.e. summing step (i) over
 `q` with the weight `q^{1/12−1}`, inserting (ii), splitting off `t = 0` (`specB_zero`), applying `holder_specB` with
 `W = d_X` and `dX_moment_le`, and the exponent bookkeeping from `|B| ≤ (R·tauMax N²)^6` and `tauMax_le_rpow`.
+
+**Update: `GTSmallQ` and (R) are proved** (`SmallQ.lean`, standard axioms, no `sorry`). `count_sum_t` sums step (i)
+over `q` with weights and groups by `t`; `qsum_ramC_le`: `∑_{q≤X} q^{1/12−1}|c_q(t)| ≤ C X^{1/10} d_X(t)` (with
+`τ(q) ≤ C q^{1/60}`); `spec_dX_le`: Hölder at `p = 25/24`, `q = 25` with `dX_moment_le` (`m = 25`, `η = 1/4`) gives
+`∑_{1≤t≤N} H_B(t) d_{|B|}(t) ≤ C N |B|^{26/25+1/100}`; the `t = 0` term is `|B|³` (`specB_zero`, `dX_zero`).
+`smallQ_core`: for `|B|² ≤ N` the small-`q` count is `≤ C(|B|^{11/10} + |B|^{23/20}) ≤ C|B|^{7/6}`; `smallQ_size`:
+the size condition `|B| ≤ (R·tauMax N²)^6` forces `|B|² ≤ N` for `N ≥ ⌈C^{80}⌉ + 1` (`tauMax N ≤ C N^{1/240}`).
+Hence `gtSmallQ : GTSmallQ`, `gtProp42 : GTProp42`, `restrictionSel : RestrictionSel` and
+**`restrictionR : RestrictionR`**. The main theorem now rests on Lemma P alone: `targetR_of_lemmaP : LemmaP →
+MainTheorem gammaR`, and in fact on its minor arcs: `targetR_of_minor : LemmaPMinor → MainTheorem gammaR`.

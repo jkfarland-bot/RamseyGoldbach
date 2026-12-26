@@ -237,3 +237,17 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.sum_specB
 #print axioms RamseyGoldbach.sum_specB_rpow_le
 #print axioms RamseyGoldbach.holder_specB
+#print axioms RamseyGoldbach.count_sum_t
+#print axioms RamseyGoldbach.qsum_ramC_le
+#print axioms RamseyGoldbach.dX_zero
+#print axioms RamseyGoldbach.holderConj_25
+#print axioms RamseyGoldbach.spec_dX_le
+#print axioms RamseyGoldbach.smallQ_core
+#print axioms RamseyGoldbach.smallQ_size
+#print axioms RamseyGoldbach.gtSmallQ
+#print axioms RamseyGoldbach.targetR_of_minor
+#print axioms RamseyGoldbach.gtProp42small
+#print axioms RamseyGoldbach.gtProp42
+#print axioms RamseyGoldbach.restrictionSel
+#print axioms RamseyGoldbach.restrictionR
+#print axioms RamseyGoldbach.targetR_of_lemmaP
