@@ -62,5 +62,6 @@ import RamseyGoldbach.SingleClassPos
 import RamseyGoldbach.RestrictionGY
 import RamseyGoldbach.RestrictionSel
 import RamseyGoldbach.SelbergMean
+import RamseyGoldbach.SelbergFourier
 import RamseyGoldbach.LemmaPZero
 import RamseyGoldbach.LemmaPMajor

@@ -30,7 +30,9 @@ for a majorant built from truncated divisor sums and lets the primes inherit it.
 * **Left:** a proof of `RestrictionSel`, following Green–Tao (2006, §3–4 and §7):
   1. the Fourier expansion `β_R(n) = ∑_{q ≤ R²} ∑_{a ∈ (ℤ/q)*} w(a/q) e(−an/q)` with
      `|w(a/q)| ≤ 3^{ω(q)}/φ(q)`-type bounds and `w = 0` for non-squarefree `q` (their Proposition 3.1,
-     proved in §7 following Ramaré–Ruzsa; Ramanujan sums are already in `Ramanujan.lean`);
+     proved in §7 following Ramaré–Ruzsa; Ramanujan sums are already in `Ramanujan.lean`): the exact
+     expansion, `w(1) = 1` and the vanishing for non-squarefree `q` are **done** in `SelbergFourier.lean`
+     (`selBeta_expand`, `selW_one`, `selW_eq_zero_of_not_squarefree`); the bound on `|w(q)|` is still open;
   2. the mean `E β_R = O(1)` (their Lemma 4.1): **done** in `SelbergMean.lean` (`sum_selBeta_le`:
      `∑_{n ≤ N} β_R(n) ≤ N + R³`), together with `|λ_d| ≤ 1` and the diagonal form `y_m = μ(m)/(φ(m)G)`,
      which step 1 also uses;
