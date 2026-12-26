@@ -105,3 +105,15 @@ No `sorry`, `admit`, `axiom` or `native_decide` in the sources.
 | `theoremW_ineq` | (a)–(d) combined | general inequality, no numerics |
 | `cW = 15/10⁷` | `K₀ = c' = 1.5·10⁻⁶` | matches |
 | `theoremW (hm1 : 1/3 ≤ m) (hm2 : m ≤ 23/24) (he : e ≤ 10⁻⁶) (hv : V^{1/2} ≤ 5·10⁻⁶)` | Theorem W: `L ≥ L₀` with `ε_L = sup (3(2η)^{1/4} + V^{1/2})/m ≤ 5·10⁻⁶` | the `L ≥ L₀` hypothesis is replaced by the two explicit smallness conditions it is used for. Conclusion `m + c' ≤ μ(C_{K₀})` matches. Non-vacuous: both conditions hold for all large `L` by `energyRatio_le_exp_s3Bound` and `lemmaV_explicit` (`s3Bound L → 0`) |
+
+### PR 14: box mixtures (`BoxMixture.lean`)
+
+| Lean | Paper | Check |
+|---|---|---|
+| `rho w B x y = ∑_ω w ω · 1[x∈B ω]1[y∈B ω]/|B ω|²` | law `ρ` of `(x,y)` in Lemma M: pick a box `B`, then `x, y` i.i.d. uniform on `B` | matches; the boxes are an abstract finite family here, Lemma M (next PR) supplies them |
+| `sum_rho_mul` | `𝔼_c P_c = 𝔼_B mono(B)` (Step 1, via (M1)) | exact identity, any `F` |
+| `margin`, `sum_rho_right` | (M2): one point of `ρ` is uniform | `margin` is the marginal; uniformity enters `mono_bound` as the hypothesis `hmarg` |
+| `two_point_gain (0 ≤ a, b; ∑a, ∑b ≤ 1; a k > 23/24)` | Step 4(b): `4 mono(B) ≥ Tt²/3 + (3/2)(s₁ − Tt/3)²` and `s₁ − Tt/3 > 7/24` | Lean proves `∑ s_j² ≥ Tt²/3 + 1/8`; the note's bound gives `(3/2)(7/24)² = 49/384 ≥ 1/8`, so the same. `k` arbitrary (not only colour 1) |
+| `box_bound` | `mono(B) ≥ 1/3 − (2/3) avg_B β`, and `≥ Tt²/12 + 1/32` on two-point boxes with a big point | gain written as `(1/64)·#(B ∩ big) ≤ 1/32`, which is what is averaged |
+| `mono_bound (hmarg) (Ω₀) (h2 : |B ω| = 2 on Ω₀) (hev)` | `(**)`: `𝔼_c P_c ≥ 1/3 − (2/3)ε₀ + Π'h/32` | `hev` = "on the event of (M4) (probability `Π'`) each point is uniform on `U`", stated as `∑_{ω∈Ω₀} w ω 1[x∈B ω]/2 = Π'/|U|`. `h = #{x ∈ U : ∃ j, α_j x > 23/24}/|U|`, matching "share `h` of `U_W` with `m_b > 23/24`". `avg β` is over `U` exactly. Hypotheses are satisfiable (Lemma M) |
+

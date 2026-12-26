@@ -55,3 +55,8 @@
 'RamseyGoldbach.Sparse.kneser_three' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.Sparse.theoremW_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.Sparse.theoremW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.Box.sum_rho_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.Box.sum_rho_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.Box.two_point_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.Box.box_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.Box.mono_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
