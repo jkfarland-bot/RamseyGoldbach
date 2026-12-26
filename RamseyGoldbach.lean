@@ -12,3 +12,4 @@ import RamseyGoldbach.EnergyFormula
 import RamseyGoldbach.SparseWeight
 import RamseyGoldbach.CubeSum
 import RamseyGoldbach.SparseF2
+import RamseyGoldbach.EPop

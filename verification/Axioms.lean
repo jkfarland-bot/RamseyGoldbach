@@ -37,3 +37,6 @@ open RamseyGoldbach
 #print axioms Sparse.mean_sq_nconv_sub_le
 #print axioms Sparse.mean_sq_nconv_sub_le_sqrt_two
 #print axioms Sparse.measure_nconv_gt_le
+#print axioms Sparse.mean_nconv
+#print axioms Sparse.epop
+#print axioms Sparse.epop_div

@@ -56,3 +56,11 @@ No `sorry`, `admit`, `axiom` or `native_decide` in the sources.
 | `mean_sq_nconv_sub_le : 𝔼(d⋆ν − 𝔼d)² ≤ √((1+η)η)` | `‖d⋆ν − 𝔼d‖₂² ≤ (2η)^{1/2}` | sharper; equals the note's form when `η ≤ 1` (`mean_sq_nconv_sub_le_sqrt_two`, hypothesis `η ≤ 1` explicit; the note's `η = O(L⁻²)` is tiny) |
 | `measure_nconv_gt_le (hs : 0 < s)` | `μ{d⋆ν > 𝔼d + s} ≤ (2η)^{1/2}/s²` | strict `>`, as in the note. Non-vacuous: `d = ν` gives the F1 situation |
 | proof route | Fourier (`∑_{χ≠0}|d̂|²|ν̂|²`) | replaced by `‖d⋆h‖² = ⟨d⋆d̃, h⋆h̃⟩` (`sum_sq_sconv`), `h⋆h̃ = N(ν⋆ν−1)` for `h = ν−1` (`sconv_nu_sub_one`, uses `ν(−x) = ν(x)`) and Cauchy–Schwarz |
+
+## EPop.lean (Lemma E-pop)
+
+| Lean | Paper | Check |
+|---|---|---|
+| `C = {z : τ ≤ nconv d d z}` | `C_τ(A) = {z : a⋆a(z) ≥ τ}` | non-strict `≥`, as in the note |
+| `epop (h0 h1) (hτ : 0 ≤ τ) : m² ≤ m·μ(C) + τ + ((1+η)η)^{1/4}` | `m² ≤ mμ + (2η)^{1/4} + τ` | general `0 ≤ d ≤ ν` (the note's `a = 1_A ν` is a special case); error term `≤ (2η)^{1/4}` when `η ≤ 1` |
+| `epop_div (hm : 0 < m)` | `μ ≥ m − τ/m − (2η)^{1/4}/m` | `m > 0` needed for the division; the note uses `m ≥ 1/3`. Non-vacuous: `d = ν`, `τ = 0` gives `μ = 1 ≥ 1 − ((1+η)η)^{1/4}` |
