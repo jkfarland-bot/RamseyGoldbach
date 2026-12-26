@@ -32,14 +32,15 @@ The baseline is `1/3`, the truth is at most `1/2`, and the statement fails for a
 | Lemma V (explicit): `𝔼g^k = ∏_p (1+u)^{k-1}(u+(1-u)^k)`; for primes `> L ≥ 2`, `Var 𝒮 ≤ m²(e^{4s}−1) + (e^s(e^{26s}−1))^{1/2}`, `s = (1/8)(k₀⁻³+k₀⁻²/2)` | `Moments.lean` | **proved** |
 | Theorem W steps (a)–(b): `Q = 𝔼 𝒮·I`, `Q ≥ mP − (Var 𝒮)^{1/2}`, R-pop normalised; for `C = C_τ`: `mP ≤ (1+m+m²)(mμ − m² + τ + e) + m²τ + (Var 𝒮)^{1/2}` | `WReflection.lean` | **proved** |
 | Steps (c)–(d), new route: for `gcd(N,6)=1`, `0 ≤ f ≤ 1` of mean `μ`: `P ≥ μ(1−μ)(μ² − ((24μ+1)/28)²)` (three frequencies `k, 2k, 3k` + Parseval) | `KneserEnergy.lean` | **proved** |
-| **Theorem W** (popular W-TK): `μ(C_{K₀}(a)) ≥ m + c'` for `m ∈ [1/3, 23/24]`, `gcd(N,6)=1`, `e ≤ 10⁻⁶`, `(Var 𝒮)^{1/2} ≤ 5·10⁻⁶` | `TheoremW.lean` | **proved** |
+| **Theorem W** (popular W-TK): `μ(C_{K₀}(a)) ≥ m + c'` for `m ∈ [0.333, 23/24]`, `gcd(N,6)=1`, `e ≤ 10⁻⁶`, `(Var 𝒮)^{1/2} ≤ 5·10⁻⁶` | `TheoremW.lean` | **proved** |
 | Box mixtures: `∑ρ(x,y)F(x,y) = ∑_ω w_ω|B_ω|⁻²∑_{u,v∈B_ω}F(u,v)`; Step 4(b) of Prop 3.6: `∑ρ ∑_j α_jα_j ≥ 1/3 − (2/3)avg β + (Π'/32)h` | `BoxMixture.lean` | **proved** |
 | **Lemma M** (box mixture for the smooth part): for every `W` with `4 ∣ W` a box system on `ZMod W` with (M1)–(M4), two-point boxes on an event of probability `Π' = ∏_{odd l∣W}(1−2/l)` | `BoxSys.lean`, `LocalGen.lean`, `LemmaM.lean` | **proved** |
 | Step 1 (F1) `𝔼1_C ν⋆ν ≤ μ(C) + η^{1/2}`; Step 4(a): a fibre of density `> 23/24` has `μ(C_{K₀}) ≥ 1 − e₆` | `FibreBounds.lean` | **proved** |
 | **Proposition 3.6 with `Γ = U`** (box level): on `R × ZMod N`, covered share of `E × ZMod N` `≥ 1/3 + Π'c'/2 − η^{1/2} − e₆` | `Assembly.lean` | **proved** |
 | `Π(L₁) ≥ 10⁻¹⁴` (Chebyshev: primes in `(n, 2n]` divide `C(2n,n) ≤ 4ⁿ`; `1 − 2/l ≥ e^{−2/(l−2)}`) | `PiBound.lean` | **proved** |
 | **Theorem T**: `theoremT : TheoremT gammaNote` (every 3-colouring of the units mod `M`, `4 ∣ M`, covers `≥ (1/3 + Π(L₁)c'/4)|E_M|` even classes) | `TheoremT.lean` | **proved**, unconditional |
-| `Target`: (R) ∧ Lemma P ⇒ Main Theorem | — | roadmap below |
+| **Proposition 3.6** (`T^{pop-rob}`): `prop36 : Prop36`. Units deleted up to share `ε₀`, popularity threshold `τ(D) r_Q(c)`, gain `γ = Π(L₁)c'/4` | `RobustAssembly.lean`, `Prop36.lean` | **proved** (no fill step: Theorem W is used down to `m ≥ 0.333`) |
+| `Target`: (R) ∧ Lemma P ⇒ Main Theorem | — | in progress: Lemma K, Lemma TR, assembly |
 
 All proved results use only the standard axioms (`verification/axioms.log`). See `docs/STATEMENT_AUDIT.md`.
 

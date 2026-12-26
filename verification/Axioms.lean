@@ -86,3 +86,12 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.card_blk_le
 #print axioms RamseyGoldbach.PiL_L1_ge
 #print axioms RamseyGoldbach.theoremT
+#print axioms RamseyGoldbach.Sparse.theoremW
+#print axioms RamseyGoldbach.Box.rstep1
+#print axioms RamseyGoldbach.Box.rstep12
+#print axioms RamseyGoldbach.Box.rfibre_bound
+#print axioms RamseyGoldbach.Box.rcore
+#print axioms RamseyGoldbach.sigmaF_eq
+#print axioms RamseyGoldbach.rQ_eq
+#print axioms RamseyGoldbach.sum_betaF_le
+#print axioms RamseyGoldbach.prop36
