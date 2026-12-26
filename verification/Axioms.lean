@@ -59,3 +59,8 @@ open RamseyGoldbach
 #print axioms Sparse.kneser_three
 #print axioms Sparse.theoremW_ineq
 #print axioms Sparse.theoremW
+#print axioms Box.sum_rho_mul
+#print axioms Box.sum_rho_right
+#print axioms Box.two_point_gain
+#print axioms Box.box_bound
+#print axioms Box.mono_bound

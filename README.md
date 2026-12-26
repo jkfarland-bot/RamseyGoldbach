@@ -33,6 +33,7 @@ The baseline is `1/3`, the truth is at most `1/2`, and the statement fails for a
 | Theorem W steps (a)–(b): `Q = 𝔼 𝒮·I`, `Q ≥ mP − (Var 𝒮)^{1/2}`, R-pop normalised; for `C = C_τ`: `mP ≤ (1+m+m²)(mμ − m² + τ + e) + m²τ + (Var 𝒮)^{1/2}` | `WReflection.lean` | **proved** |
 | Steps (c)–(d), new route: for `gcd(N,6)=1`, `0 ≤ f ≤ 1` of mean `μ`: `P ≥ μ(1−μ)(μ² − ((24μ+1)/28)²)` (three frequencies `k, 2k, 3k` + Parseval) | `KneserEnergy.lean` | **proved** |
 | **Theorem W** (popular W-TK): `μ(C_{K₀}(a)) ≥ m + c'` for `m ∈ [1/3, 23/24]`, `gcd(N,6)=1`, `e ≤ 10⁻⁶`, `(Var 𝒮)^{1/2} ≤ 5·10⁻⁶` | `TheoremW.lean` | **proved** |
+| Box mixtures: `∑ρ(x,y)F(x,y) = ∑_ω w_ω|B_ω|⁻²∑_{u,v∈B_ω}F(u,v)`; Step 4(b) of Prop 3.6: `∑ρ ∑_j α_jα_j ≥ 1/3 − (2/3)avg β + (Π'/32)h` | `BoxMixture.lean` | **proved** |
 | Theorem T (prime-free core: `inf_M m₃(M) > 1/3`) | — | in progress (roadmap below) |
 | `Target`: (R) ∧ Lemma P ⇒ Main Theorem | — | roadmap below |
 
