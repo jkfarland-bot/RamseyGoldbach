@@ -54,7 +54,7 @@ The baseline is `1/3`, the truth is at most `1/2`, and the statement fails for a
 | **Fourier coefficients of `β_R` are small**: `|w(q)| ≤ τ(q)³/φ(q)` for squarefree `q` (Green–Tao (7.12)/(3.4) in a slightly weaker form, still `≪ q^{ε−1}`) | `SelbergCoeff.lean` | **proved** (standard axioms) |
 | **(R) from Green–Tao's Proposition 4.2 verbatim**: `restrictionSel_of_GT : GTProp42 → RestrictionSel` (with `a_n = f(n)/β_R(n)` and the mean bound), so `targetR_of_GT_minor : GTProp42 → LemmaPMinor → MainTheorem gammaR`; also `β_R(n) ≤ R τ(n)²` | `SelbergGT.lean` | **proved** (standard axioms); `GTProp42` is a published theorem not yet in Lean |
 | **Lemma P on the major arcs** with `L`-smooth denominators (including `ξ = 0` and `|ξ| ≤ D/Y`), from Mathlib's prime number theorem in progressions | `LemmaPZero.lean`, `LemmaPMajor.lean` | **proved** (standard axioms) |
-| **What is left**: `targetR_of_GT_minor : GTProp42 → LemmaPMinor → MainTheorem gammaR` (Green–Tao's Proposition 4.2, stated word for word, and the minor-arc part of Lemma P); also `targetR_of_Sel_minor` with `RestrictionSel` | `LemmaPMajor.lean` | **proved** (standard axioms); the two hypotheses open |
+| **What is left**: `targetR_of_GT41_minor : GTProp41 → LemmaPMinor → MainTheorem gammaR` (Green–Tao's Proposition 4.1 at `q = 3/2`, stated word for word, and the minor-arc part of Lemma P). The steps (4.1) ⇒ (4.7) ⇒ (4.8) ⇒ `RestrictionSel` ⇒ (R) are proved (`gtProp47_of_41`, `gtProp42_of_47`, `restrictionSel_of_GT`, `restrictionR_of_Sel`) | `LemmaPMajor.lean` | **proved** (standard axioms); the two hypotheses open |
 
 All proved results use only the standard axioms (`verification/axioms.log`). See `docs/STATEMENT_AUDIT.md`.
 

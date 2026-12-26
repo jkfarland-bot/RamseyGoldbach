@@ -187,3 +187,6 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.targetR_of_GT_minor
 #print axioms RamseyGoldbach.gtProp42_of_47
 #print axioms RamseyGoldbach.targetR_of_GT47_minor
+#print axioms RamseyGoldbach.duality_core
+#print axioms RamseyGoldbach.gtProp47_of_41
+#print axioms RamseyGoldbach.targetR_of_GT41_minor

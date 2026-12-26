@@ -199,4 +199,135 @@ theorem gtProp42_of_47 (h : GTProp47) : GTProp42 := by
 theorem targetR_of_GT47_minor (hGT : GTProp47) (hmin : LemmaPMinor) : MainTheorem gammaR :=
   targetR_of_GT_minor (gtProp42_of_47 hGT) hmin
 
+theorem conj_eAdd (x : ℝ) : (starRingEnd ℂ) (eAdd x) = eAdd (-x) := by
+  unfold eAdd
+  rw [← Complex.exp_conj]
+  congr 1
+  simp only [map_mul, Complex.conj_ofReal, Complex.conj_I, map_ofNat, Complex.ofReal_neg]
+  ring
+
+/-- **Green–Tao, Proposition 4.1, (4.1)** at `q = 3/2`, `R = ⌊N^{1/20}⌋`, `F(n) = n`: the restriction estimate
+`E_{n≤N} |∑_{b ∈ ℤ_N} f(b) e_N(bn)|² β_R(n) ≪ (∑_b |f(b)|^{3/2})^{4/3}`. -/
+def GTProp41 : Prop :=
+  ∃ C : ℝ, ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∀ f : ℕ → ℂ,
+    (1 / N) * ∑ n ∈ Icc 1 N, ‖∑ b ∈ range N, f b * eAdd ((b : ℝ) * n / N)‖ ^ 2 *
+        selBeta ⌊(N : ℝ) ^ ((1 : ℝ) / 20)⌋₊ n ≤
+      C * (∑ b ∈ range N, ‖f b‖ ^ ((3 : ℝ) / 2)) ^ ((4 : ℝ) / 3)
+
+/-- The duality computation behind (4.1) ⇒ (4.7), for any nonnegative weight `β`. -/
+theorem duality_core {N : ℕ} (hN : 0 < N) (β : ℕ → ℝ) (hβ : ∀ n, 0 ≤ β n) {C : ℝ} (hC0 : 0 ≤ C)
+    (h41 : ∀ f : ℕ → ℂ, (1 / N) * ∑ n ∈ Icc 1 N, ‖∑ b ∈ range N, f b * eAdd ((b : ℝ) * n / N)‖ ^ 2 * β n ≤
+      C * (∑ b ∈ range N, ‖f b‖ ^ ((3 : ℝ) / 2)) ^ ((4 : ℝ) / 3))
+    (a : ℕ → ℂ) :
+    ∑ b ∈ range N, ‖(1 / (N : ℂ)) * ∑ n ∈ Icc 1 N, a n * (β n : ℂ) * eAdd (-((b : ℝ) * n) / N)‖ ^ 3 ≤
+      Real.sqrt C ^ 3 * Real.sqrt ((1 / N) * ∑ n ∈ Icc 1 N, ‖a n‖ ^ 2 * β n) ^ 3 := by
+  have hNr : (0 : ℝ) < N := by exact_mod_cast hN
+  set g : ℕ → ℂ := fun b => (1 / (N : ℂ)) * ∑ n ∈ Icc 1 N, a n * (β n : ℂ) * eAdd (-((b : ℝ) * n) / N)
+    with hg
+  set S : ℝ := ∑ b ∈ range N, ‖g b‖ ^ 3 with hS
+  set E : ℝ := (1 / N) * ∑ n ∈ Icc 1 N, ‖a n‖ ^ 2 * β n with hE
+  have hS0 : 0 ≤ S := sum_nonneg fun _ _ => by positivity
+  have hE0 : 0 ≤ E := mul_nonneg (by positivity) (sum_nonneg fun n _ => mul_nonneg (sq_nonneg _) (hβ n))
+  set f : ℕ → ℂ := fun b => (starRingEnd ℂ) (g b) * (‖g b‖ : ℂ) with hf
+  set h : ℕ → ℂ := fun n => ∑ b ∈ range N, f b * eAdd (-((b : ℝ) * n) / N) with hh
+  have hfg : ∀ b, f b * g b = ((‖g b‖ ^ 3 : ℝ) : ℂ) := by
+    intro b
+    simp only [hf]
+    rw [mul_comm ((starRingEnd ℂ) (g b)), mul_assoc, Complex.conj_mul']
+    push_cast; ring
+  have hnf : ∀ b, ‖f b‖ = ‖g b‖ ^ 2 := by
+    intro b; simp only [hf]
+    rw [norm_mul, Complex.norm_conj, Complex.norm_real, Real.norm_of_nonneg (norm_nonneg _)]; ring
+  have h1 : ((S : ℝ) : ℂ) = (1 / (N : ℂ)) * ∑ n ∈ Icc 1 N, a n * (β n : ℂ) * h n := by
+    have e : ((S : ℝ) : ℂ) = ∑ b ∈ range N, f b * g b := by
+      rw [hS, Complex.ofReal_sum]; exact (sum_congr rfl fun b _ => hfg b).symm
+    rw [e]
+    simp only [hg, hh]
+    simp_rw [mul_sum]
+    rw [sum_comm]
+    refine sum_congr rfl fun n _ => sum_congr rfl fun b _ => ?_
+    ring
+  have h2 : S ≤ (1 / N) * ∑ n ∈ Icc 1 N, ‖a n‖ * β n * ‖h n‖ := by
+    have hn := congrArg (‖·‖) h1
+    simp only [Complex.norm_real, Real.norm_of_nonneg hS0] at hn
+    rw [hn, norm_mul, norm_div, norm_one, Complex.norm_natCast]
+    gcongr
+    refine (norm_sum_le _ _).trans (le_of_eq (sum_congr rfl fun n _ => ?_))
+    rw [norm_mul, norm_mul, Complex.norm_real, Real.norm_of_nonneg (hβ n)]
+  set H : ℝ := (1 / N) * ∑ n ∈ Icc 1 N, ‖h n‖ ^ 2 * β n with hH
+  have hH0 : 0 ≤ H := mul_nonneg (by positivity) (sum_nonneg fun n _ => mul_nonneg (sq_nonneg _) (hβ n))
+  have h3 : S ^ 2 ≤ E * H := by
+    have hsq : ∀ n : ℕ, Real.sqrt (β n) ^ 2 = β n := fun n => Real.sq_sqrt (hβ n)
+    have hcs := sum_mul_sq_le_sq_mul_sq (Icc 1 N) (fun n : ℕ => ‖a n‖ * Real.sqrt (β n))
+      (fun n : ℕ => ‖h n‖ * Real.sqrt (β n))
+    have e1 : ∑ n ∈ Icc 1 N, ‖a n‖ * Real.sqrt (β n) * (‖h n‖ * Real.sqrt (β n)) =
+        ∑ n ∈ Icc 1 N, ‖a n‖ * β n * ‖h n‖ :=
+      sum_congr rfl fun n _ => by
+        rw [show ‖a n‖ * Real.sqrt (β n) * (‖h n‖ * Real.sqrt (β n)) =
+          ‖a n‖ * Real.sqrt (β n) ^ 2 * ‖h n‖ by ring, hsq n]
+    have e2 : ∑ n ∈ Icc 1 N, (‖a n‖ * Real.sqrt (β n)) ^ 2 = ∑ n ∈ Icc 1 N, ‖a n‖ ^ 2 * β n :=
+      sum_congr rfl fun n _ => by rw [mul_pow, hsq n]
+    have e3 : ∑ n ∈ Icc 1 N, (‖h n‖ * Real.sqrt (β n)) ^ 2 = ∑ n ∈ Icc 1 N, ‖h n‖ ^ 2 * β n :=
+      sum_congr rfl fun n _ => by rw [mul_pow, hsq n]
+    rw [e1, e2, e3] at hcs
+    calc S ^ 2 ≤ ((1 / (N : ℝ)) * ∑ n ∈ Icc 1 N, ‖a n‖ * β n * ‖h n‖) ^ 2 := by gcongr
+      _ = (1 / (N : ℝ)) ^ 2 * (∑ n ∈ Icc 1 N, ‖a n‖ * β n * ‖h n‖) ^ 2 := by ring
+      _ ≤ (1 / (N : ℝ)) ^ 2 * ((∑ n ∈ Icc 1 N, ‖a n‖ ^ 2 * β n) * ∑ n ∈ Icc 1 N, ‖h n‖ ^ 2 * β n) := by
+          gcongr
+      _ = E * H := by rw [hE, hH]; ring
+  have h4 : H ≤ C * S ^ ((4 : ℝ) / 3) := by
+    have hc := h41 (fun b => (starRingEnd ℂ) (f b))
+    have hconj : ∀ n : ℕ, ‖∑ b ∈ range N, (starRingEnd ℂ) (f b) * eAdd ((b : ℝ) * n / N)‖ = ‖h n‖ := by
+      intro n
+      rw [← Complex.norm_conj, map_sum]
+      simp only [hh, map_mul, Complex.conj_conj, conj_eAdd]
+      congr 2
+      funext b
+      congr 2; ring
+    have hpow : ∑ b ∈ range N, ‖(starRingEnd ℂ) (f b)‖ ^ ((3 : ℝ) / 2) = S := by
+      rw [hS]
+      refine sum_congr rfl fun b _ => ?_
+      rw [Complex.norm_conj, hnf, ← Real.rpow_natCast, ← Real.rpow_mul (norm_nonneg _), ← Real.rpow_natCast]
+      norm_num
+    simp only [hconj, hpow] at hc
+    exact hc
+  set u : ℝ := S ^ ((1 : ℝ) / 3) with hu
+  have hu0 : 0 ≤ u := Real.rpow_nonneg hS0 _
+  have hu3 : u ^ 3 = S := by
+    rw [hu, ← Real.rpow_natCast, ← Real.rpow_mul hS0]; norm_num
+  have hu4 : S ^ ((4 : ℝ) / 3) = u ^ 4 := by
+    rw [hu, ← Real.rpow_natCast, ← Real.rpow_mul hS0]; norm_num
+  rw [hu4] at h4
+  have h5 : u ^ 2 ≤ C * E := by
+    rcases eq_or_lt_of_le hu0 with h0 | hpos
+    · rw [← h0]; simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow]; positivity
+    · have h6 : u ^ 6 ≤ C * E * u ^ 4 := by
+        calc u ^ 6 = S ^ 2 := by rw [← hu3]; ring
+          _ ≤ E * H := h3
+          _ ≤ E * (C * u ^ 4) := by gcongr
+          _ = C * E * u ^ 4 := by ring
+      have hu4p : 0 < u ^ 4 := by positivity
+      nlinarith
+  have h6 : u ≤ Real.sqrt (C * E) := Real.le_sqrt_of_sq_le h5
+  calc ∑ b ∈ range N, ‖(1 / (N : ℂ)) * ∑ n ∈ Icc 1 N, a n * (β n : ℂ) * eAdd (-((b : ℝ) * n) / N)‖ ^ 3
+      = S := rfl
+    _ = u ^ 3 := hu3.symm
+    _ ≤ Real.sqrt (C * E) ^ 3 := by gcongr
+    _ = Real.sqrt C ^ 3 * Real.sqrt E ^ 3 := by rw [Real.sqrt_mul hC0, mul_pow]
+
+/-- **(4.1) implies (4.7)** by duality (Green–Tao's "duality principle for operator norms", done by hand). -/
+theorem gtProp47_of_41 (h : GTProp41) : GTProp47 := by
+  obtain ⟨C, N₀, hC⟩ := h
+  refine ⟨Real.sqrt (max C 0) ^ 3, max N₀ 1, fun N hN a => ?_⟩
+  have hN1 : 1 ≤ N := (le_max_right _ _).trans hN
+  obtain ⟨hR1, -, -, -⟩ := rpow20_facts hN1
+  refine duality_core hN1 (selBeta ⌊(N : ℝ) ^ ((1 : ℝ) / 20)⌋₊) (selBeta_nonneg hR1) (le_max_right C 0)
+    (fun f => (hC N ((le_max_left _ _).trans hN) f).trans ?_) a
+  gcongr
+  exact le_max_left _ _
+
+/-- The whole theorem from Green–Tao's Proposition 4.1 (at `q = 3/2`) and the minor arcs. -/
+theorem targetR_of_GT41_minor (hGT : GTProp41) (hmin : LemmaPMinor) : MainTheorem gammaR :=
+  targetR_of_GT47_minor (gtProp47_of_41 hGT) hmin
+
 end RamseyGoldbach

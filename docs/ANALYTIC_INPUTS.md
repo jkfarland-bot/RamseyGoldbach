@@ -89,3 +89,10 @@ summation, the counting (4.4)–(4.5) with the divisor bound, and the duality fr
 `gtProp42_of_47 : GTProp47 → GTProp42` does Green–Tao's own step from the discrete estimate (4.7) to (4.8)
 (shift by `θ`, integrate, periodicity), so the remaining hypothesis can be taken to be (4.7):
 `targetR_of_GT47_minor : GTProp47 → LemmaPMinor → MainTheorem gammaR`.
+
+`gtProp47_of_41 : GTProp41 → GTProp47` is the duality step (their "duality principle for operator norms"),
+done by hand at `p = 3`, `q = 3/2`. So the remaining hypothesis can be taken to be Green–Tao's Proposition 4.1,
+(4.1) at `q = 3/2`: `targetR_of_GT41_minor : GTProp41 → LemmaPMinor → MainTheorem gammaR`. What is left of their
+proof is the core of Proposition 4.1: the estimate (4.2) for sets `B` (smooth cutoff, Poisson summation, the
+counting (4.4)–(4.5), divisor moments) and the dyadic step (4.2) ⇒ (4.1). The arithmetic it uses (expansion,
+`|w(q)| ≪ q^{ε−1}`, `β_R ≪ N^ε` via `β_R(n) ≤ R τ(n)²`) is already proved.

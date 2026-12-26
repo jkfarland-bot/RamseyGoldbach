@@ -181,3 +181,6 @@ TR.targetR : TargetR
 'RamseyGoldbach.targetR_of_GT_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.gtProp42_of_47' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.targetR_of_GT47_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.duality_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.gtProp47_of_41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.targetR_of_GT41_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
