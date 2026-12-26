@@ -219,3 +219,4 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.two_R4_lt
 #print axioms RamseyGoldbach.gtProp42small_of_smallQ
 #print axioms RamseyGoldbach.targetR_of_smallQ_minor
+#print axioms RamseyGoldbach.abs_ramC_le

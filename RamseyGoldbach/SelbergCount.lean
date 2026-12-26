@@ -179,4 +179,29 @@ theorem gtProp42small_of_smallQ (h : GTSmallQ) : GTProp42small := by
 theorem targetR_of_smallQ_minor (hq : GTSmallQ) (hmin : LemmaPMinor) : MainTheorem gammaR :=
   targetR_of_GT42small_minor (gtProp42small_of_smallQ hq) hmin
 
+/-- `|c_q(n)| ≤ τ(q) · gcd(q, n)` for `q ≥ 1` (step (ii) of the route to `GTSmallQ`). -/
+theorem abs_ramC_le {q : ℕ} (hq : 1 ≤ q) (n : ℕ) :
+    |ramC q n| ≤ (q.divisors.card : ℝ) * Nat.gcd q n := by
+  unfold ramC
+  have hg : 1 ≤ Nat.gcd q n := Nat.gcd_pos_of_pos_left n hq
+  calc |∑ e ∈ q.divisors.filter (· ∣ n), (ArithmeticFunction.moebius (q / e) : ℝ) * e|
+      ≤ ∑ e ∈ q.divisors.filter (· ∣ n), |(ArithmeticFunction.moebius (q / e) : ℝ) * e| := abs_sum_le_sum_abs _ _
+    _ ≤ ∑ e ∈ q.divisors.filter (· ∣ n), (Nat.gcd q n : ℝ) := by
+        refine sum_le_sum fun e he => ?_
+        obtain ⟨he1, hen⟩ := mem_filter.mp he
+        have heq : e ∣ q := Nat.dvd_of_mem_divisors he1
+        rw [abs_mul, Nat.abs_cast]
+        have hmu : |(ArithmeticFunction.moebius (q / e) : ℝ)| ≤ 1 := by
+          have := ArithmeticFunction.abs_moebius_le_one (n := q / e)
+          exact_mod_cast this
+        have hle : (e : ℝ) ≤ Nat.gcd q n := by
+          exact_mod_cast Nat.le_of_dvd hg (Nat.dvd_gcd heq hen)
+        calc |(ArithmeticFunction.moebius (q / e) : ℝ)| * e ≤ 1 * e :=
+              mul_le_mul_of_nonneg_right hmu (Nat.cast_nonneg _)
+          _ ≤ Nat.gcd q n := by rw [one_mul]; exact hle
+    _ ≤ (q.divisors.card : ℝ) * Nat.gcd q n := by
+        rw [sum_const, nsmul_eq_mul]
+        gcongr
+        exact filter_subset _ _
+
 end RamseyGoldbach
