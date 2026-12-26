@@ -254,3 +254,6 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.target_of_lemmaP
 #print axioms RamseyGoldbach.targetR_uniform'
 #print axioms RamseyGoldbach.exists_class_upper_of_lemmaP
+#print axioms RamseyGoldbach.truncLe_add_truncGt
+#print axioms RamseyGoldbach.vaughan
+#print axioms RamseyGoldbach.vaughan_apply

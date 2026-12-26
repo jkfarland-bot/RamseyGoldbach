@@ -208,3 +208,8 @@ the size condition `|B| ≤ (R·tauMax N²)^6` forces `|B|² ≤ N` for `N ≥ �
 Hence `gtSmallQ : GTSmallQ`, `gtProp42 : GTProp42`, `restrictionSel : RestrictionSel` and
 **`restrictionR : RestrictionR`**. The main theorem now rests on Lemma P alone: `targetR_of_lemmaP : LemmaP →
 MainTheorem gammaR`, and in fact on its minor arcs: `targetR_of_minor : LemmaPMinor → MainTheorem gammaR`.
+
+**Update (Lemma P minor arcs, step 1).** Vaughan's identity is proved (`Vaughan.lean`, `vaughan`, `vaughan_apply`):
+`Λ_{>V} = μ_{≤U} * log − μ_{≤U} * Λ_{≤V} * ζ + μ_{>U} * Λ_{>V} * ζ`, a ring identity from `μ * ζ = 1` and
+`Λ * ζ = log`. Next: the Type I bound for the first two terms and the Type II (bilinear, Cauchy–Schwarz) bound for
+the third, then Vinogradov's `∑_{n≤X} Λ(n)e(nα) ≪ (X q^{-1/2} + X^{4/5} + (Xq)^{1/2}) log⁴ X`.
