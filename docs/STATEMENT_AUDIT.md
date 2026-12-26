@@ -260,3 +260,5 @@ Note on elaboration: `attribute [local irreducible] PiL L1` in `TRMain.lean` sto
 | `sum_LambdaL_eq (hbX : b ≤ X)` | | `∑_{m ≤ (X−b)/W} Λ'(Wm+b) = ∑_{p ≤ X, p ≡ b} log p`; uses that primes `≤ L` divide `W` (`lt_of_prime_modEq`) |
 | `lemmaP_zero L hε`, `lemmaP_at_zero L hL` | Lemma P at `ξ = 0` | the latter is the body of `LemmaP` with `ξ` fixed to `0` (same sum, same `eAdd`, same bound `(2/L) X/W`); from `Chebyshev.tendsto_sum_log_prime_modEq_div_atTop`, uniformly over the finitely many `b` |
 | `sum_mul_eAdd_eq`, `norm_sum_mul_eAdd_le`, `lemmaP_near_zero L hε hD` | major arc at `0` | for `|ξ|·X/W ≤ D`: `‖∑ (λ_b − 1) e(mξ)‖ ≤ ε X/W` for `X ≥ X_P(L, ε, D)`, uniformly in `b` |
+| `lemmaP_zero`, `lemmaP_near_zero` (general modulus `Q`, `2 ≤ Q`, primes `≤ L` divide `Q`) | | generalized from `W_L`; `lemmaP_at_zero` still states `LemmaP`'s body verbatim |
+| `lemmaP_major L hL hε hD hq hqL` | major arcs | for `q ≥ 1` with all prime factors `≤ L`, integer `a`, `|β|·X/W ≤ D`: `‖∑ (λ_b − 1) e(m(a/q + β))‖ ≤ ε X/W` for `X ≥ X_P(L, ε, D, q)`, uniformly in `b`, `a`, `β`. Arcs with a prime factor `> L` in `q` and the minor arcs remain open |

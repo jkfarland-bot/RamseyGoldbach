@@ -161,3 +161,5 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.lemmaP_zero
 #print axioms RamseyGoldbach.lemmaP_at_zero
 #print axioms RamseyGoldbach.lemmaP_near_zero
+#print axioms RamseyGoldbach.totient_mul_of_primes_dvd
+#print axioms RamseyGoldbach.lemmaP_major

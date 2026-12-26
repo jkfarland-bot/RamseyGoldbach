@@ -29,13 +29,13 @@ namespace RamseyGoldbach
 open Finset Real Filter Topology
 
 /-- A reduced class `b` mod `W_L` contains no prime `≤ L`. -/
-theorem lt_of_prime_modEq {L b n : ℕ} (hcop : Nat.Coprime b (WL L)) (hn : n.Prime) (hmod : n ≡ b [MOD WL L]) :
+theorem lt_of_prime_modEq {L Q b n : ℕ} (hQL : ∀ p, p.Prime → p ≤ L → p ∣ Q) (hcop : Nat.Coprime b (Q)) (hn : n.Prime) (hmod : n ≡ b [MOD Q]) :
     L < n := by
   by_contra hle
   push Not at hle
-  have hdvd : n ∣ WL L := TR.prime_dvd_WL_of_le hn hle
+  have hdvd : n ∣ Q := hQL n hn hle
   have hnb : n ∣ b := by
-    have h1 : n % WL L % n = 0 := by rw [Nat.mod_mod_of_dvd _ hdvd, Nat.mod_self]
+    have h1 : n % Q % n = 0 := by rw [Nat.mod_mod_of_dvd _ hdvd, Nat.mod_self]
     rw [hmod, Nat.mod_mod_of_dvd _ hdvd] at h1
     exact Nat.dvd_of_mod_eq_zero h1
   have h := Nat.dvd_gcd hnb hdvd
@@ -43,11 +43,11 @@ theorem lt_of_prime_modEq {L b n : ℕ} (hcop : Nat.Coprime b (WL L)) (hn : n.Pr
   exact hn.one_lt.ne' (Nat.dvd_one.mp h)
 
 /-- Reindexing: the sum over `m ≤ (X − b)/W` of `Λ'(Wm + b)` is the sum of `log p` over primes `p ≤ X`, `p ≡ b`. -/
-theorem sum_LambdaL_eq {L X b : ℕ} (hb1 : 1 ≤ b) (hbW : b < WL L) (hbX : b ≤ X) (hcop : Nat.Coprime b (WL L)) :
-    ∑ m ∈ range ((X - b) / WL L + 1), LambdaL L (WL L * m + b) =
-      ∑ p ∈ Ioc 0 X with p.Prime ∧ p ≡ b [MOD WL L], Real.log p := by
-  set W := WL L with hW
-  have hW0 : 0 < W := TR.WL_pos L
+theorem sum_LambdaL_eq {L Q X b : ℕ} (hQ0 : 0 < Q) (hQL : ∀ p, p.Prime → p ≤ L → p ∣ Q) (hb1 : 1 ≤ b) (hbW : b < Q) (hbX : b ≤ X) (hcop : Nat.Coprime b (Q)) :
+    ∑ m ∈ range ((X - b) / Q + 1), LambdaL L (Q * m + b) =
+      ∑ p ∈ Ioc 0 X with p.Prime ∧ p ≡ b [MOD Q], Real.log p := by
+  set W := Q with hW
+  have hW0 : 0 < W := hQ0
   have hbmod : b % W = b := Nat.mod_eq_of_lt hbW
   have hS : (Ioc 0 X).filter (fun p => p.Prime ∧ p ≡ b [MOD W]) =
       ((Ioc 0 X).filter (fun p => p ≡ b [MOD W])).filter (fun p => p.Prime) := by
@@ -82,7 +82,7 @@ theorem sum_LambdaL_eq {L X b : ℕ} (hb1 : 1 ≤ b) (hbW : b < WL L) (hbX : b �
     unfold LambdaL
     have hmod : W * m + b ≡ b [MOD W] := by unfold Nat.ModEq; rw [Nat.mul_add_mod]
     by_cases hp : (W * m + b).Prime
-    · rw [ite_eq_left ⟨hp, lt_of_prime_modEq hcop hp hmod⟩, ite_eq_left hp]
+    · rw [ite_eq_left ⟨hp, lt_of_prime_modEq hQL hcop hp hmod⟩, ite_eq_left hp]
     · rw [ite_eq_right (fun h => hp h.1), ite_eq_right hp]
 
 /-- The number of terms: `|X/W − (M + 1)| ≤ 1` for `M = ⌊(X − b)/W⌋`, `b ≤ W ≤ X`. -/
@@ -107,13 +107,13 @@ theorem abs_count_sub_le {X b W : ℕ} (hW0 : 0 < W) (hbW : b ≤ W) (hbX : b �
   constructor <;> linarith
 
 /-- **Lemma P at `ξ = 0`**, with any `ε`: the primes are equidistributed in the reduced classes mod `W_L`. -/
-theorem lemmaP_zero (L : ℕ) {ε : ℝ} (hε : 0 < ε) :
-    ∃ XP : ℕ, ∀ X : ℕ, XP ≤ X → ∀ b : ℕ, 1 ≤ b → b ≤ WL L → Nat.Coprime b (WL L) →
-      |∑ m ∈ range ((X - b) / WL L + 1),
-          (((WL L : ℝ) / Nat.totient (WL L))⁻¹ * LambdaL L (WL L * m + b) - 1)| ≤ ε * ((X : ℝ) / WL L) := by
-  set W := WL L with hWdef
-  have hW0 : 0 < W := TR.WL_pos L
-  have hW4 : 4 ≤ W := Nat.le_of_dvd hW0 (TR.four_dvd_WL L)
+theorem lemmaP_zero (L : ℕ) {Q : ℕ} (hQ2 : 2 ≤ Q) (hQL : ∀ p, p.Prime → p ≤ L → p ∣ Q) {ε : ℝ} (hε : 0 < ε) :
+    ∃ XP : ℕ, ∀ X : ℕ, XP ≤ X → ∀ b : ℕ, 1 ≤ b → b ≤ Q → Nat.Coprime b (Q) →
+      |∑ m ∈ range ((X - b) / Q + 1),
+          (((Q : ℝ) / Nat.totient (Q))⁻¹ * LambdaL L (Q * m + b) - 1)| ≤ ε * ((X : ℝ) / Q) := by
+  set W := Q with hWdef
+  have hW0 : 0 < W := by omega
+  have hW4 : 2 ≤ W := hQ2
   have : NeZero W := ⟨hW0.ne'⟩
   set φ : ℝ := ((Nat.totient W : ℕ) : ℝ) with hφdef
   have hφ : 0 < φ := by rw [hφdef]; exact_mod_cast Nat.totient_pos.mpr hW0
@@ -146,7 +146,7 @@ theorem lemmaP_zero (L : ℕ) {ε : ℝ} (hε : 0 < ε) :
   have hθ : θb b X = ∑ p ∈ Ioc 0 X with p.Prime ∧ p ≡ b [MOD W], Real.log p := by
     simp only [hθb, Nat.floor_natCast]
   -- rewrite the sum
-  rw [sum_sub_distrib, ← mul_sum, sum_LambdaL_eq hb1 hbW' hbX hcop, ← hθ, sum_const, card_range,
+  rw [sum_sub_distrib, ← mul_sum, sum_LambdaL_eq hW0 hQL hb1 hbW' hbX hcop, ← hθ, sum_const, card_range,
     nsmul_eq_mul, mul_one]
   have hcnt := abs_count_sub_le (X := X) hW0 hbW hbX
   -- the main term
@@ -172,7 +172,9 @@ theorem lemmaP_at_zero (L : ℕ) (hL : 3 ≤ L) :
       ‖∑ m ∈ range ((X - b) / WL L + 1),
           (((WL L : ℝ) / (Nat.totient (WL L)))⁻¹ * LambdaL L (WL L * m + b) - 1 : ℝ) * eAdd (m * 0)‖ ≤
         (2 / L) * ((X : ℝ) / WL L) := by
-  obtain ⟨XP, hXP⟩ := lemmaP_zero L (ε := 2 / L) (div_pos two_pos (by exact_mod_cast (by omega : 0 < L)))
+  obtain ⟨XP, hXP⟩ := lemmaP_zero L (Q := WL L)
+    (le_trans (by norm_num) (Nat.le_of_dvd (TR.WL_pos L) (TR.four_dvd_WL L)))
+    (fun p hp hpL => TR.prime_dvd_WL_of_le hp hpL) (ε := 2 / L) (div_pos two_pos (by exact_mod_cast (by omega : 0 < L)))
   refine ⟨XP, fun X hX b hb1 hbW hcop => ?_⟩
   have h0 : eAdd 0 = 1 := by simp [eAdd]
   simp only [mul_zero, h0, mul_one]
@@ -230,14 +232,14 @@ theorem LambdaL_le (L n : ℕ) : LambdaL L n ≤ n := by
   · exact Nat.cast_nonneg n
 
 /-- **Lemma P near `ξ = 0`**: for `|ξ| ≤ D/Y`, `Y = X/W`, the bound `ε Y` holds once `X` is large. -/
-theorem lemmaP_near_zero (L : ℕ) {ε D : ℝ} (hε : 0 < ε) (hD : 0 ≤ D) :
-    ∃ XP : ℕ, ∀ X : ℕ, XP ≤ X → ∀ b : ℕ, 1 ≤ b → b ≤ WL L → Nat.Coprime b (WL L) →
-      ∀ ξ : ℝ, |ξ| * ((X : ℝ) / WL L) ≤ D →
-      ‖∑ m ∈ range ((X - b) / WL L + 1),
-          (((WL L : ℝ) / (Nat.totient (WL L)))⁻¹ * LambdaL L (WL L * m + b) - 1 : ℝ) * eAdd (m * ξ)‖ ≤
-        ε * ((X : ℝ) / WL L) := by
-  set W := WL L with hWdef
-  have hW0 : 0 < W := TR.WL_pos L
+theorem lemmaP_near_zero (L : ℕ) {Q : ℕ} (hQ2 : 2 ≤ Q) (hQL : ∀ p, p.Prime → p ≤ L → p ∣ Q) {ε D : ℝ} (hε : 0 < ε) (hD : 0 ≤ D) :
+    ∃ XP : ℕ, ∀ X : ℕ, XP ≤ X → ∀ b : ℕ, 1 ≤ b → b ≤ Q → Nat.Coprime b (Q) →
+      ∀ ξ : ℝ, |ξ| * ((X : ℝ) / Q) ≤ D →
+      ‖∑ m ∈ range ((X - b) / Q + 1),
+          (((Q : ℝ) / (Nat.totient (Q)))⁻¹ * LambdaL L (Q * m + b) - 1 : ℝ) * eAdd (m * ξ)‖ ≤
+        ε * ((X : ℝ) / Q) := by
+  set W := Q with hWdef
+  have hW0 : 0 < W := by omega
   have hWr : (0 : ℝ) < W := by exact_mod_cast hW0
   set φ : ℝ := ((Nat.totient W : ℕ) : ℝ) with hφdef
   have hφ : 0 < φ := by rw [hφdef]; exact_mod_cast Nat.totient_pos.mpr hW0
@@ -247,7 +249,7 @@ theorem lemmaP_near_zero (L : ℕ) {ε D : ℝ} (hε : 0 < ε) (hD : 0 ≤ D) :
   have hc1 : c ≤ 1 := by rw [hc, inv_le_one₀ (by positivity), le_div_iff₀ hφ]; linarith
   set F : ℝ := 1 + 2 * π * (2 * D + 1) with hF
   have hF1 : 1 ≤ F := by have := Real.pi_pos; nlinarith
-  obtain ⟨X1, hX1⟩ := lemmaP_zero L (ε := ε / (2 * F)) (by positivity)
+  obtain ⟨X1, hX1⟩ := lemmaP_zero L hQ2 hQL (ε := ε / (2 * F)) (by positivity)
   set K : ℝ := (X1 : ℝ) * ((X1 : ℝ) + 1) with hK
   have hK0 : 0 ≤ K := by positivity
   refine ⟨max (max X1 W) (⌈2 * F * K * W / ε⌉₊ + 1), fun X hX b hb1 hbW hcop ξ hξ => ?_⟩

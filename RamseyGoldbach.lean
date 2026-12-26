@@ -61,3 +61,4 @@ import RamseyGoldbach.KColours
 import RamseyGoldbach.SingleClassPos
 import RamseyGoldbach.RestrictionGY
 import RamseyGoldbach.LemmaPZero
+import RamseyGoldbach.LemmaPMajor

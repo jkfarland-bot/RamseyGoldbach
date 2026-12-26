@@ -49,7 +49,7 @@ The baseline is `1/3`, the truth is at most `1/2`, and the statement fails for a
 | **More colours**: `θ₂ ≤ 1/2`, `θ_k ≤ 1/3` (k ≥ 4), `θ_k ≤ 4/15` (k ≥ 8) by residue colourings; lower bounds for `k ≥ 4` need a new core input, see `docs/K_COLOURS.md` | `KColours.lean` | **proved** (standard axioms) |
 | **Single class**: some class `Cᵢ + Cᵢ` has upper even density `≥ (1/3 + γ_R)/3` under (R) and Lemma P | `SingleClassPos.lean` | **proved** (standard axioms) |
 | **(R) from a sieve majorant**: `RestrictionGY → RestrictionR`, so the target needs only the restriction estimate for the Goldston–Yıldırım majorant (provable without `L`-functions) and Lemma P; see `docs/ANALYTIC_INPUTS.md` | `RestrictionGY.lean` | **proved** (standard axioms); `RestrictionGY` itself open |
-| **Lemma P at ξ = 0**: equidistribution of primes in the reduced classes mod `W_L`, from Mathlib's prime number theorem in progressions | `LemmaPZero.lean` | **proved** (standard axioms) |
+| **Lemma P on the major arcs** with `L`-smooth denominators (including `ξ = 0` and `|ξ| ≤ D/Y`), from Mathlib's prime number theorem in progressions | `LemmaPZero.lean`, `LemmaPMajor.lean` | **proved** (standard axioms) |
 
 All proved results use only the standard axioms (`verification/axioms.log`). See `docs/STATEMENT_AUDIT.md`.
 
