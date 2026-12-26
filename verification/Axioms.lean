@@ -251,3 +251,6 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.restrictionSel
 #print axioms RamseyGoldbach.restrictionR
 #print axioms RamseyGoldbach.targetR_of_lemmaP
+#print axioms RamseyGoldbach.target_of_lemmaP
+#print axioms RamseyGoldbach.targetR_uniform'
+#print axioms RamseyGoldbach.exists_class_upper_of_lemmaP

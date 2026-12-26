@@ -74,5 +74,6 @@ import RamseyGoldbach.DivisorMoments
 import RamseyGoldbach.SelbergCutoff
 import RamseyGoldbach.SelbergCount
 import RamseyGoldbach.SmallQ
+import RamseyGoldbach.WithR
 import RamseyGoldbach.LemmaPZero
 import RamseyGoldbach.LemmaPMajor

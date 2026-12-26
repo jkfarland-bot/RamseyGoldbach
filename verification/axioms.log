@@ -245,3 +245,6 @@ TR.targetR : TargetR
 'RamseyGoldbach.restrictionSel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.restrictionR' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.targetR_of_lemmaP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.target_of_lemmaP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.targetR_uniform'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.exists_class_upper_of_lemmaP' depends on axioms: [propext, Classical.choice, Quot.sound]

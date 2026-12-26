@@ -23,3 +23,8 @@ The threshold can now be written down, given XP(L), but it is far beyond any com
 
 - Z₀ is at least W_L, and W_L > e^{10¹⁶}.
 - Z₀ is at least a tower whose height comes from the energy-increment iteration.
+
+**Update (26 Dec).** (R) is now proved in Lean (`restrictionR`), so `targetR_uniform'` (`WithR.lean`) states the
+threshold with no restriction hypothesis. The constant `C₃` comes out of the proof's existential constants (divisor
+bound, moments of `d_X`, Green–Tao's dyadic and duality steps); it is effective in principle but not extracted
+numerically here. Lemma P's `XP` stays the only ineffective input (Siegel).
