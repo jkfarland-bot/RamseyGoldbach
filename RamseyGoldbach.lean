@@ -4,3 +4,5 @@ import RamseyGoldbach.SingleClass
 import RamseyGoldbach.Residue
 import RamseyGoldbach.SmallModuli
 import RamseyGoldbach.Statements
+import RamseyGoldbach.Fourier
+import RamseyGoldbach.Reflection

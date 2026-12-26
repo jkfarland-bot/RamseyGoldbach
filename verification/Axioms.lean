@@ -12,3 +12,7 @@ open RamseyGoldbach
 #print axioms unionForm_of_mainTheorem
 #print axioms le_sixth_of_unionForm
 #print axioms le_sixth_of_theoremT
+#print axioms RamseyGoldbach.Fourier.ft_conv
+#print axioms RamseyGoldbach.Fourier.parseval
+#print axioms RamseyGoldbach.Fourier.energy_eq
+#print axioms reflection_ineq

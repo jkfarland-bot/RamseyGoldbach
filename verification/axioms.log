@@ -8,3 +8,7 @@
 'RamseyGoldbach.unionForm_of_mainTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.le_sixth_of_unionForm' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.le_sixth_of_theoremT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.Fourier.ft_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.Fourier.parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.Fourier.energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.reflection_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
