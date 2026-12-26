@@ -220,3 +220,6 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.gtProp42small_of_smallQ
 #print axioms RamseyGoldbach.targetR_of_smallQ_minor
 #print axioms RamseyGoldbach.abs_ramC_le
+#print axioms RamseyGoldbach.sum_dX_pow_le
+#print axioms RamseyGoldbach.sum_inv_lcm_le
+#print axioms RamseyGoldbach.dX_moment_le

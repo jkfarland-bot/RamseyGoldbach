@@ -171,3 +171,9 @@ gives `∑_{q<X} q^{−11/12}|c_q(t)| ≪_η X^{1/12+η} d_X(t)`, `d_X(t) = #{q 
 `≪ X^{1/12+η} |B|³/N`, fine for `|B| ≤ N^{1/2}`. (iv) For `t ≠ 0`, Hölder with `p` near 1, `∑_t |Σ_B(t)|^{2p} ≤
 |B|^{2p−2}·2N|B|` (Parseval), and the moments `N⁻¹∑_{0<t<N} d_X(t)^m ≤ ∑_{q_1,…,q_m<X} 1/lcm(q_i) ≤
 ∑_{l<X^m} τ(l)^m/l ≪_η X^η` (divisor bound). Total `≪ |B|^{9/8+η}`, below `|B|^{7/6}`.
+
+**Update (route pieces in Lean).** Step (ii)'s `|c_q(n)| ≤ τ(q) gcd(q, n)` (`abs_ramC_le`) and step (iv)'s moment
+bound (`DivisorMoments.lean`): `dX_moment_le`: for every `m` and `η > 0`, `∑_{0<t≤N} d_X(t)^m ≤ C_{m,η} N X^η`, via
+`∑ d_X^m ≤ N ∑_{q_i ≤ X} 1/lcm(q_i) ≤ N ∑_{l ≤ X^m} τ(l)^m/l` (`sum_dX_pow_le`, `sum_inv_lcm_le`). Left for
+`GTSmallQ`: steps (i) (Fejér majorant of the count and the `t`-expansion), (ii) the `q`-sum bound, (iii) and the
+Hölder step of (iv).

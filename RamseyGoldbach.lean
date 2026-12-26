@@ -70,6 +70,7 @@ import RamseyGoldbach.SelbergLarge
 import RamseyGoldbach.SelbergRamanujan
 import RamseyGoldbach.SelbergFractions
 import RamseyGoldbach.DivisorBound
+import RamseyGoldbach.DivisorMoments
 import RamseyGoldbach.SelbergCutoff
 import RamseyGoldbach.SelbergCount
 import RamseyGoldbach.LemmaPZero
