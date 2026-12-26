@@ -248,3 +248,12 @@ Note on elaboration: `attribute [local irreducible] PiL L1` in `TRMain.lean` sto
 | `sm_lamG_ge`, `sum_sm_f_ge`, `sum_sl_pu_ge`, `tr1_level`, `tr_fixed` | dropped `hVM : 2(X/W + V) < M'` (never used); `targetR` no longer proves it | statements only got weaker hypotheses; `target`, `targetR` unchanged |
 | `sm_lamG_le`, `sm_lamG_ge` (`hT`, `hA`), `sum_sl_pu_ge` (`hk₀`), `claimU_level`, `tr2_level` (`hWX`, `hsupp`), `margin_ge`, `pair_bound`, `tr1_at`, `pattern_sum` (`hϖ`, `hδ0`), `sum_betaK_le_pair` (`hG`, `hH`), `tau_mul_le`, `theoremW_piece` (`he0`), `evenCount_mod_le` (`hm`) | unused hypotheses removed | same conclusions |
 | all files | deprecated names (`if_pos` → `ite_eq_left`, `Set.mem_setOf_eq` → `Set.mem_ofPred_eq`, `push_neg` → `push Not`, …); `open Fourier` → `open RamseyGoldbach.Fourier` | no statement changes |
+
+### PR 20 (cont.): (R) from a majorant
+
+| Lean | Note | Check |
+|---|---|---|
+| `gyNu R n` | GY majorant `Λ_R(n)²/log R` | divisors `d ∣ n` with `d ≤ R`; `log 0 = 0` conventions harmless (`gyNu_nonneg`) |
+| `RestrictionGY` | Green 2005 §4–6, Green–Tao 2006 | `∃ C, ∀ X ≥ 16, ∀ f` supported on `[1, X]` with `‖f‖ ≤ gyNu ⌊X^{1/4}⌋`, `∫₀¹ |f̂|³ ≤ C X²`. A hypothesis, **not proved**. Not vacuous (`f = 0` allowed; nonzero `f` exist). If it were false the reduction would be empty, so its form should be checked against the papers |
+| `gyNu_prime (hR : 1 ≤ R)` | | `ν_R(p) = log R` for primes `p > R` |
+| `restrictionR_of_GY`, `targetR_of_GY` | | `C₃ = max(32 + 2048C, 128)` |

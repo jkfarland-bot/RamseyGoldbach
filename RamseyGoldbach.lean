@@ -59,3 +59,4 @@ import RamseyGoldbach.TRColour
 import RamseyGoldbach.TRMain
 import RamseyGoldbach.KColours
 import RamseyGoldbach.SingleClassPos
+import RamseyGoldbach.RestrictionGY

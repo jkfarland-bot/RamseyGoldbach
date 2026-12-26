@@ -154,3 +154,6 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.thetaK_le_four_fifteenths
 #print axioms RamseyGoldbach.exists_class_upper
 #print axioms RamseyGoldbach.exists_class_upper_of_target
+#print axioms RamseyGoldbach.gyNu_prime
+#print axioms RamseyGoldbach.restrictionR_of_GY
+#print axioms RamseyGoldbach.targetR_of_GY

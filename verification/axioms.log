@@ -148,3 +148,6 @@ TR.targetR : TargetR
 'RamseyGoldbach.thetaK_le_four_fifteenths' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.exists_class_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.exists_class_upper_of_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.gyNu_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.restrictionR_of_GY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.targetR_of_GY' depends on axioms: [propext, Classical.choice, Quot.sound]
