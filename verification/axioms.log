@@ -50,3 +50,8 @@
 'RamseyGoldbach.Sparse.mean3_mul_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.Sparse.chain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.Sparse.chain_bound_pop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.Sparse.chain_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.Sparse.ft_multiple_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.Sparse.kneser_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.Sparse.theoremW_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.Sparse.theoremW' depends on axioms: [propext, Classical.choice, Quot.sound]

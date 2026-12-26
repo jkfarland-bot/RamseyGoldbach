@@ -95,3 +95,13 @@ No `sorry`, `admit`, `axiom` or `native_decide` in the sources.
 | `mean3_mul_ge (0 ≤ I ≤ 1)` | `Q ≥ mP − (Var 𝒮)^{1/2}` | Cauchy–Schwarz on `G³`, uses `𝔼I² ≤ 1` |
 | `qChain_le` | Lemma R-pop `Q ≤ (1+m+m²)β_C + m²τ` | normalised from PR 2's `reflection_ineq`; the `m²τ` term appears as `m²·T`, `T = 𝔼 1_D a⋆a` |
 | `chain_bound_pop (0 ≤ a ≤ ν) (0 ≤ τ)` | (a): `β_C ≤ mμ − m² + τ + (2η)^{1/4}`, then (b) | the note writes (a) under `μ ≤ m + c'` as `β_C ≤ mc' + τ + (2η)^{1/4}`; Lean keeps `μ` symbolic, so this follows by substituting. `T ≤ τ` because `a⋆a < τ` on `D` |
+
+## KneserEnergy.lean and TheoremW.lean (Theorem W)
+
+| Lean | Paper | Check |
+|---|---|---|
+| `kneser_three (hN6 : N.Coprime 6) (0 ≤ f ≤ 1)` | steps (c)–(d): energy of `C` and a character of order `n > L` | **Different route.** The note bounds the measure of an arc's preimage, which needs `n > L`. Lean uses the frequencies `k, 2k, 3k`: `1 − Re z^s ≤ s²(1 − Re z)` for `|z| = 1` gives `|f̂(sk)| ≥ N(μ − s²(μ−M))`, and Parseval on `{0,k,2k,3k}` (distinct since `gcd(N,6)=1`) gives `M ≤ (24μ+1)/28`. Only orders 2 and 3 must be excluded. Statement holds for every `f`, `μ` (the bound is `≤ 0` when `μ ≤ 1/4`) |
+| `P` in `kneser_three` | `Pr(c₁,c₂,c₃ ∈ C, c₁−c₂+c₃ ∉ C)` | `mean3 (chainW f (1−f))`, the same `P` as in `chain_bound_pop` (PR 12) |
+| `theoremW_ineq` | (a)–(d) combined | general inequality, no numerics |
+| `cW = 15/10⁷` | `K₀ = c' = 1.5·10⁻⁶` | matches |
+| `theoremW (hm1 : 1/3 ≤ m) (hm2 : m ≤ 23/24) (he : e ≤ 10⁻⁶) (hv : V^{1/2} ≤ 5·10⁻⁶)` | Theorem W: `L ≥ L₀` with `ε_L = sup (3(2η)^{1/4} + V^{1/2})/m ≤ 5·10⁻⁶` | the `L ≥ L₀` hypothesis is replaced by the two explicit smallness conditions it is used for. Conclusion `m + c' ≤ μ(C_{K₀})` matches. Non-vacuous: both conditions hold for all large `L` by `energyRatio_le_exp_s3Bound` and `lemmaV_explicit` (`s3Bound L → 0`) |

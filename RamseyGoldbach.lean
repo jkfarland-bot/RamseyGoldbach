@@ -16,3 +16,5 @@ import RamseyGoldbach.EPop
 import RamseyGoldbach.LemmaV
 import RamseyGoldbach.Moments
 import RamseyGoldbach.WReflection
+import RamseyGoldbach.KneserEnergy
+import RamseyGoldbach.TheoremW
