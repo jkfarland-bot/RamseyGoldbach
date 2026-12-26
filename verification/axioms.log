@@ -197,3 +197,5 @@ TR.targetR : TargetR
 'RamseyGoldbach.ramC_eq_ft' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.ramC_eq_sum_eAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.selBeta_expand_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.frac_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.card_near_fractions_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]

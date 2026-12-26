@@ -203,3 +203,5 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.ramC_eq_ft
 #print axioms RamseyGoldbach.ramC_eq_sum_eAdd
 #print axioms RamseyGoldbach.selBeta_expand_exp
+#print axioms RamseyGoldbach.frac_sep
+#print axioms RamseyGoldbach.card_near_fractions_le_one

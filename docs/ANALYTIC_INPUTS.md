@@ -122,3 +122,9 @@ bound is not yet in Lean.)
 `c_q(n) = ∑_{a<q, (a,q)=1} e(an/q)` (from the Möbius form `ft_unitInd` of `Ramanujan.lean`), and hence Green–Tao's
 form (3.3) of the expansion, `selBeta_expand_exp`: `β_R(n) = ∑_{q≤R²} w(q) ∑_{a∈(ℤ/q)^*} e(an/q)` for `n ≥ 1`.
 This is the expansion their small-set argument starts from.
+
+**Update (SelbergFractions.lean).** Green–Tao's spacing step in the proof of (4.2): for `N > 2R⁴`, every real `θ`
+lies within `1/N` (mod 1) of at most one reduced fraction `a/q` with `q ≤ R²` (`card_near_fractions_le_one`, from
+`frac_sep`). This is what bounds the large-`q` part of (4.4) by `|B|²·|B|^{ε/2−1}`. Still open for the small-set
+case: the smooth cutoff and Poisson summation that turn the sum over `n ≤ N` into the count (4.4), and the moment
+bound `E_{0<|n|≤N/2} d_{|B|}(n)^m ≪ |B|^ε` for the restricted divisor function.
