@@ -83,12 +83,26 @@ noncomputable def tauf (K : ℕ) : ℝ := tauD (WL L1 * (K + 1))
 theorem tauf_pos (K : ℕ) : 0 < tauf K :=
   tauD_pos (WL L1 * (K + 1)) (Nat.mul_pos (WL_pos L1) (by omega : 0 < K + 1))
 
+/-- Lemma P at one level `L`, with threshold `XP`. -/
+def LemmaPAt (L XP : ℕ) : Prop :=
+  ∀ X : ℕ, XP ≤ X → ∀ b : ℕ, 1 ≤ b → b ≤ WL L → Nat.Coprime b (WL L) →
+    ∀ ξ : ℝ,
+      ‖∑ m ∈ range ((X - b) / WL L + 1),
+          (((WL L : ℝ) / (Nat.totient (WL L)))⁻¹ * LambdaL L (WL L * m + b) - 1 : ℝ) * eAdd (m * ξ)‖ ≤
+        (2 / L) * ((X : ℝ) / WL L)
+
 set_option maxHeartbeats 4000000 in
-/-- **The improved target**: `(R)` and Lemma P imply the Main Theorem with `γ = gammaR`. -/
-theorem targetR : TargetR := by
-  intro hR hLP
+/-- **The threshold depends on Lemma P only through one number.** Given `(R)` and `δ'`, there are
+a level `L`, a constant `c > 0` and a number `B`, given by explicit formulas in `δ'` and the
+restriction constant, such that whenever Lemma P holds at level `L` beyond `XP`, every
+`Z ≥ 2(B + XP) + 2 + ⌈3/δ'⌉` satisfies the count of the Main Theorem with `γ = gammaR`. -/
+theorem targetR_uniform (hR : RestrictionR) (δ' : ℝ) (hδ'0 : 0 < δ') (hδ'1 : δ' ≤ 3 / 100) :
+    ∃ L : ℕ, 3 ≤ L ∧ ∃ c : ℝ, 0 < c ∧ ∃ B : ℕ, ∀ XP : ℕ, LemmaPAt L XP →
+      ∀ col : PrimeColouring 3, ∀ Z : ℕ, 2 * (B + XP) + 2 + ⌈3 / δ'⌉₊ ≤ Z →
+        (1 / 3 + gammaR - δ') * ((Z : ℝ) / 2) ≤
+          (#((range (Z + 1)).filter (fun N : ℕ => Even N ∧
+            c * (N : ℝ) / Real.log (N : ℝ) ^ 2 ≤ (rMono col N : ℝ))) : ℝ) := by
   obtain ⟨C, hC0, hCg⟩ := restriction_grid hR
-  intro δ' hδ'0 hδ'1
   have hδ0 : 0 < δ' / 10 := by positivity
   have hδ1 : δ' / 10 ≤ 1 / 100 := by linarith
   obtain ⟨p, hpδ, hpC, hpε, hpτ⟩ := exists_TRPar hδ0 hδ1 hC0 eps0_pos eps0_le_one tauf_pos
@@ -122,16 +136,12 @@ theorem targetR : TargetR := by
     linarith
   have hWr : (0 : ℝ) < W := by exact_mod_cast (WL_pos L)
   have hLr : (0 : ℝ) < L := by exact_mod_cast (show 0 < L from lt_of_lt_of_le (by norm_num) hL4)
-  obtain ⟨XP, hXP⟩ := hLP L (le_trans (by norm_num) hL4)
+  refine ⟨L, by omega, ?_⟩
   -- the scale threshold
   set xr : ℕ → ℝ := fun i => (W : ℝ) / p.τ i + (W : ℝ) / p.h i +
     (W : ℝ) * (2 * (p.Q0 i : ℝ) + 6) / p.δ + (W : ℝ) * (p.Q0 i : ℝ) / (2 * p.δ) +
     (p.Q0 i : ℝ) * (2 * p.h i + 1) with hxr
   set x1 : ℕ → ℕ := fun i => ⌈xr i⌉₊ + p.Q0 i with hx1def
-  set X₁ := (range (p.I + 1)).sup x1 + XP + W + 10 with hX₁
-  have hx1 : ∀ i ≤ p.I, x1 i + 10 ≤ X₁ := fun i hi => by
-    have h : x1 i ≤ (range (p.I + 1)).sup x1 := le_sup (f := x1) (mem_range.mpr (Nat.lt_succ_of_le hi))
-    rw [hX₁]; omega
   -- the constant
   have hI0 : (range p.I).Nonempty := ⟨0, mem_range.mpr p.hI⟩
   set c := (range p.I).inf' hI0 p.cstar / 2 with hcdef
@@ -139,12 +149,17 @@ theorem targetR : TargetR := by
     rw [hcdef]
     have : 0 < (range p.I).inf' hI0 p.cstar := (lt_inf'_iff hI0).mpr fun i _ => p.cstar_pos i
     positivity
-  refine ⟨c, hcpos, 2 * X₁ + 2 + ⌈3 / δ'⌉₊, fun col Z hZ => ?_⟩
+  set B := (range (p.I + 1)).sup x1 + W + 10 with hB
+  refine ⟨c, hcpos, B, fun XP hXP col Z hZ => ?_⟩
+  set X₁ := B + XP with hX₁
+  have hx1 : ∀ i ≤ p.I, x1 i + 10 ≤ X₁ := fun i hi => by
+    have h : x1 i ≤ (range (p.I + 1)).sup x1 := le_sup (f := x1) (mem_range.mpr (Nat.lt_succ_of_le hi))
+    rw [hX₁, hB]; omega
   set X := Z / 2 with hXdef
   have hXX1 : X₁ ≤ X := by omega
   have hX10 : 10 ≤ X := by omega
-  have hWX : W ≤ X := by omega
-  have hXPX : XP ≤ X := by omega
+  have hWX : W ≤ X := by rw [hX₁, hB] at hXX1; omega
+  have hXPX : XP ≤ X := by rw [hX₁] at hXX1; omega
   have hXr : (10 : ℝ) ≤ X := by exact_mod_cast hX10
   have hWXr : (W : ℝ) ≤ X := by exact_mod_cast hWX
   haveI : NeZero (X ^ 2) := ⟨by positivity⟩
@@ -320,6 +335,13 @@ theorem targetR : TargetR := by
   have e3 : (θ - δ') * ((Z : ℝ) / 2) = θ * (Z / 2) - δ' * (Z / 2) := by ring
   rw [e3]
   linarith
+
+/-- **The improved target**: `(R)` and Lemma P imply the Main Theorem with `γ = gammaR`. -/
+theorem targetR : TargetR := by
+  intro hR hLP δ' h0 h1
+  obtain ⟨L, hL3, c, hc, B, hB⟩ := targetR_uniform hR δ' h0 h1
+  obtain ⟨XP, hXP⟩ := hLP L hL3
+  exact ⟨c, hc, 2 * (B + XP) + 2 + ⌈3 / δ'⌉₊, fun col Z hZ => hB XP hXP col Z hZ⟩
 
 /-- `MainTheorem` is antitone in `γ`. -/
 theorem mainTheorem_mono {γ γ' : ℝ} (h : γ ≤ γ') (hM : MainTheorem γ') : MainTheorem γ := by

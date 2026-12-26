@@ -228,3 +228,5 @@ Note on elaboration: `attribute [local irreducible] PiL L1` in `TRMain.lean` sto
 | `gain_arith` | s.3.4 Step 5 | `(9/20)Πc' ≤ Πc'/2 − 2001ε₀ − K/2 − errors` given `Π ≥ 5·10⁻⁹` |
 | `PiL_anti`, `gammaNote_le_gammaR`, `mainTheorem_mono`, `target` | | `Target` now follows from `TargetR` |
 | `theoremT : TheoremT gammaR`, `theoremT_note : TheoremT gammaNote` | Theorem T | the residue theorem also gets the larger gain |
+| `AAn`, `nAn`, `An_spec`; `Annext := (AAn …, nAn …)` | choice of `(A, n_B)` | replaces `Classical.epsilon`; the witness is the one the old existence proof built |
+| `LemmaPAt L XP`, `targetR_uniform` | Z₀ of the Main Theorem | `LemmaPAt L XP` is the body of `LemmaP` at one `L` with threshold `XP`. Conclusion is the count of `MainTheorem gammaR` for every `Z ≥ 2(B + XP) + 2 + ⌈3/δ'⌉`, where `L, c, B` are chosen before `XP` and the colouring. `targetR` now follows from it |

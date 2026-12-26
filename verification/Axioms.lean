@@ -147,3 +147,5 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.gammaNote_le_gammaR
 #print axioms RamseyGoldbach.TR.targetR
 #check (RamseyGoldbach.TR.targetR : RamseyGoldbach.TargetR)
+#print axioms RamseyGoldbach.TR.An_spec
+#print axioms RamseyGoldbach.TR.targetR_uniform

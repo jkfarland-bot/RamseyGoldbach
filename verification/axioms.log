@@ -141,3 +141,5 @@ TR.target : Target
 'RamseyGoldbach.gammaNote_le_gammaR' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.TR.targetR' depends on axioms: [propext, Classical.choice, Quot.sound]
 TR.targetR : TargetR
+'RamseyGoldbach.TR.An_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.TR.targetR_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
