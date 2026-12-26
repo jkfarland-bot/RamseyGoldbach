@@ -40,3 +40,7 @@ open RamseyGoldbach
 #print axioms Sparse.mean_nconv
 #print axioms Sparse.epop
 #print axioms Sparse.epop_div
+#print axioms Sparse.mean3_triS
+#print axioms Sparse.mean3_triS_sq
+#print axioms Sparse.mean3_triS_sub_sq
+#print axioms Sparse.lemmaV

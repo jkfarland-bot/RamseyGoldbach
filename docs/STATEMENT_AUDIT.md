@@ -64,3 +64,14 @@ No `sorry`, `admit`, `axiom` or `native_decide` in the sources.
 | `C = {z : τ ≤ nconv d d z}` | `C_τ(A) = {z : a⋆a(z) ≥ τ}` | non-strict `≥`, as in the note |
 | `epop (h0 h1) (hτ : 0 ≤ τ) : m² ≤ m·μ(C) + τ + ((1+η)η)^{1/4}` | `m² ≤ mμ + (2η)^{1/4} + τ` | general `0 ≤ d ≤ ν` (the note's `a = 1_A ν` is a special case); error term `≤ (2η)^{1/4}` when `η ≤ 1` |
 | `epop_div (hm : 0 < m)` | `μ ≥ m − τ/m − (2η)^{1/4}/m` | `m > 0` needed for the division; the note uses `m ≥ 1/3`. Non-vacuous: `d = ν`, `τ = 0` gives `μ = 1 ≥ 1 − ((1+η)η)^{1/4}` |
+
+## LemmaV.lean (Lemma V, structural part)
+
+| Lean | Paper | Check |
+|---|---|---|
+| `triS a c₁ t c₄ = N⁻¹ ∑ₓ a x ν(c₁−x) ν(x+t) ν(c₄−x)` | `𝒮(c₁,t,c₄) = 𝔼ₓ a(x)ν(c₁−x)ν(x+t)ν(c₄−x)` | matches, signs included |
+| `gnu N s = N⁻¹ ∑ᵤ ν(u) ν(u+s)` | `g(s) = 𝔼ᵤ ν(u)ν(u+s)` | matches |
+| `mean3_triS : 𝔼𝒮 = 𝔼a` | `𝔼𝒮 = m` | holds for every `a` (no hypothesis) |
+| `mean3_triS_sq` | `𝔼𝒮² = 𝔼_{x,x'} a(x)a(x')g(x−x')³` | holds for every `a` |
+| `lemmaV (0 ≤ a ≤ ν)` | `Var 𝒮 ≤ m²A_V + B_V` | Lean gives the exact intermediate `m²(𝔼w−1) + ((1+η)·Var w)^{1/2}` with `w = g³`; `𝔼w = ŵ(0)` and `Var w = ∑_{χ≠0} ŵ(χ)² = Σ`. The bounds `𝔼w − 1 ≤ A_V` and `Σ ≤ …` by local factors `w_l`, `ω_l` are the next step |
+| proof route | Fourier, `∑|â|²ŵ ≤ (∑|â|⁴)^{1/2} Σ^{1/2}` | physical space: `∑ a a' (w−𝔼w)(x−x') = ⟨a⋆ã, w−𝔼w⟩` (`sum_pair`), Cauchy–Schwarz, `‖a⋆ã‖² ≤ N³(1+η)` (`sum_sq_sconv_refl_le`). Does not use `ŵ ≥ 0` |
