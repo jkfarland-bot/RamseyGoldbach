@@ -204,3 +204,5 @@ TR.targetR : TargetR
 'RamseyGoldbach.fej_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.count_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.qfN_le_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.card_divisors_le_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.tauMax_le_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -6,6 +6,7 @@ A discrete replacement for Green–Tao's smooth cutoff and Poisson summation in 
 to a constant, with frequencies `|j| < K` only. Here: the periodicity and the two properties of the kernel.
 -/
 import RamseyGoldbach.SelbergFractions
+import RamseyGoldbach.DivisorBound
 
 namespace RamseyGoldbach
 
@@ -289,5 +290,17 @@ theorem qfN_le_count {N R K : ℕ} (hN : 0 < N) (hR : 1 ≤ R) (hK : 0 < K) (hKq
         refine sum_congr rfl fun b _ => sum_congr rfl fun b' _ => sum_congr rfl fun q _ =>
           sum_congr rfl fun a _ => ?_
         rw [hLr]; field_simp; ring
+
+/-- `max_{n ≤ N} τ(n) ≪_δ N^δ`; so the range of `GTProp42small` is `|B| ≪_δ N^{3/10 + δ}`. -/
+theorem tauMax_le_rpow {δ : ℝ} (hδ : 0 < δ) : ∃ C : ℝ, 0 < C ∧ ∀ N : ℕ, (tauMax N : ℝ) ≤ C * (N : ℝ) ^ δ := by
+  obtain ⟨C, hC0, hC⟩ := card_divisors_le_rpow hδ
+  refine ⟨C, hC0, fun N => ?_⟩
+  rcases Nat.eq_zero_or_pos N with h0 | hN
+  · subst h0; simp [tauMax, Real.zero_rpow hδ.ne']
+  · obtain ⟨n, hn, hnmax⟩ := Finset.exists_mem_eq_sup (Icc 1 N) ⟨1, by simp; omega⟩
+      (fun n => n.divisors.card)
+    rw [tauMax, hnmax]
+    refine (hC n).trans (mul_le_mul_of_nonneg_left ?_ hC0.le)
+    exact Real.rpow_le_rpow (Nat.cast_nonneg _) (by exact_mod_cast (mem_Icc.mp hn).2) hδ.le
 
 end RamseyGoldbach

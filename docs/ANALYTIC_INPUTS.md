@@ -140,3 +140,7 @@ The proof sums over `n ∈ [1, L]`, where every phase `(b−b')/N + a/q + (j−j
 the orthogonality `sum_eAdd_Icc` is needed; `count_pairs` counts the Fejér frequencies. What is left of (4.2):
 the count itself, i.e. (4.4)–(4.6): the large-`q` part (via `card_near_fractions_le_one` and `|w(q)| ≤ τ(q)³/φ(q)`)
 and the small-`q` part, which needs the restricted-divisor moments `E d_{|B|}(n)^m ≪ |B|^ε`.
+
+**Update (DivisorBound.lean).** The divisor bound `τ(n) ≤ C_δ n^δ` (`card_divisors_le_rpow`, by multiplicativity
+over prime powers) and `max_{n≤N} τ(n) ≤ C_δ N^δ` (`tauMax_le_rpow`). So the small-set range of `GTProp42small`
+is `|B| ≤ (R T_N²)⁶ ≪_δ N^{3/10+δ}`, inside the `|B|² ≤ N` that Green–Tao's small-set argument uses.
