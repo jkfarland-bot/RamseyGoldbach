@@ -128,3 +128,15 @@ lies within `1/N` (mod 1) of at most one reduced fraction `a/q` with `q ≤ R²`
 `frac_sep`). This is what bounds the large-`q` part of (4.4) by `|B|²·|B|^{ε/2−1}`. Still open for the small-set
 case: the smooth cutoff and Poisson summation that turn the sum over `n ≤ N` into the count (4.4), and the moment
 bound `E_{0<|n|≤N/2} d_{|B|}(n)^m ≪ |B|^ε` for the restricted divisor function.
+
+**Update (SelbergCutoff.lean).** Green–Tao's smooth cutoff and Poisson summation are replaced by a discrete Fejér
+cutoff, and their reduction of (4.2) to the count (4.4) is proved (`qfN_le_count`): for any `K` divisible by every
+`q ≤ R²` (e.g. `K = (R²)!`), with `L = 6NK` and `F_K(x) = K⁻¹|∑_{j<K} e(jx)|²` (`fej`, `fej_ge`: `F_K(n/L) ≥ K/4`
+on `n ≤ N`),
+
+`Q(f) ≤ 24 ∑_{b,b'<N} |f(b)||f(b')| ∑_{q≤R²} |w(q)| #{a ∈ (ℤ/q)^* : ‖(b−b')/N + a/q‖ ≤ 1/(6N)}`.
+
+The proof sums over `n ∈ [1, L]`, where every phase `(b−b')/N + a/q + (j−j')/L` is a multiple of `1/L`, so only
+the orthogonality `sum_eAdd_Icc` is needed; `count_pairs` counts the Fejér frequencies. What is left of (4.2):
+the count itself, i.e. (4.4)–(4.6): the large-`q` part (via `card_near_fractions_le_one` and `|w(q)| ≤ τ(q)³/φ(q)`)
+and the small-`q` part, which needs the restricted-divisor moments `E d_{|B|}(n)^m ≪ |B|^ε`.

@@ -205,3 +205,8 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.selBeta_expand_exp
 #print axioms RamseyGoldbach.frac_sep
 #print axioms RamseyGoldbach.card_near_fractions_le_one
+#print axioms RamseyGoldbach.selBeta_periodic
+#print axioms RamseyGoldbach.fej_expand
+#print axioms RamseyGoldbach.fej_ge
+#print axioms RamseyGoldbach.count_pairs
+#print axioms RamseyGoldbach.qfN_le_count
