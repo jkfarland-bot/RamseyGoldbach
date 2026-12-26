@@ -150,3 +150,17 @@ No `sorry`, `admit`, `axiom` or `native_decide` in the sources.
 | `card_blk_le k : k·#(primes in (2^k, 2^{k+1}]) ≤ 2^{k+1}` | Chebyshev | from `∏ p ∣ C(2n,n) ≤ 4ⁿ` (`Nat.centralBinom_le_four_pow`) and `n^{#} ≤ ∏ p`, all in `ℕ` |
 | `PiL_L1_ge : 10⁻¹⁴ ≤ PiL L1` | `Π(L₁) > 0` with an explicit value (the note certifies `γ ≥ 1.0866·10⁻¹⁰` with Mertens) | `1 − 2/l ≥ exp(−2/(l−2))`. The dyadic blocks give `∑_{3≤l≤L₁} 2/(l−2) ≤ 2 + 8/3 + (32/7)∑_{k=3}^{77}1/k ≤ 21`, using `L₁ < 2⁷⁸`. Then `exp(−21) ≥ 3⁻²¹ ≥ 10⁻¹⁴`. Lean does not check the decimal value `γ ≥ 1.0866·10⁻¹⁰`, only `γ = Π(L₁)c'/4 > 0`, and Lean's own bound gives `γ ≥ 3.75·10⁻²¹` |
 | `theoremT : TheoremT gammaNote` | **Theorem T** | unconditional; it uses only `[propext, Classical.choice, Quot.sound]` |
+
+### PR 17: Proposition 3.6 (`RobustAssembly.lean`, `Prop36.lean`; `TheoremW.lean` hypothesis weakened)
+
+| Lean | Paper | Check |
+|---|---|---|
+| `theoremW (hm1 : 333/1000 ≤ m)` | Theorem W on `[1/3, 23/24]` | **weaker hypothesis than the note** (Lean's numerics have room: `μ ≥ 0.3329`, gain margin unchanged). Only strengthens the theorem; PR 16 callers pass `1/3 ≥ 0.333` |
+| `rfib col del j b x = 1[b unit, ¬del b x, col b x = j]·ν(x)` | `a_j^b = 1_{A_j^b}ν`, `A_j^b ⊂ Γ` fibre of colour `j` | matches; `betaF del b` is the deleted share `β^b` |
+| `sigmaF`, `rR`, `popSet τ c = {z : τ r_R(c) ν⋆ν(z) ≤ Σ(c,z)}` | (F3): `(c,z)` popular iff `Σ(c,z) ≥ τ r_W(c) ν⋆ν(z)` | matches; the link to pair counts is `sigmaF_eq` (`Σ = (N/φ(N)²)·monoCount`) and `rQ_eq` (`r_Q = r_W·r_N`), with `nconv_nu` |
+| `rstep1`: `μ(Pop_c) ≥ P_c − η^{1/2} − τ r_R(c)` | Step 1: `≥ P_c − √η − K/2` | uses `|E|ρ(b,c−b) ≤ 1` (`I ≤ Σ`). Lean keeps `τ r_R(c) ≤ τ|R|`, and in `prop36` `τ|R| ≤ τ(D)W ≤ K/2` |
+| `tSet x = C_{K₀}(A_j^x) \ {ν⋆ν > 2}`, `tSet_sub (h2τ : 2τ|R| ≤ c')` | Step 2: `Pop_c ⊃ C_K(A_j^b) \ {ν⋆ν > 2}` with `K = 2τD` | Lean uses `K₀ = c'` directly as the level, which needs `2τ|R| ≤ c'` (true: `2τ(D)W ≤ K ≤ c'`). The note's `C_K ⊃ C_{K₀}` step is the same inclusion |
+| `rfibre_bound`: `T_x − S_x ≥ −e₆ − η` (some `α_j > 23/24`), `≥ c' − η` (`β_x ≤ 0.001`), `≥ −1 − η` otherwise | Steps 3, 4(a) | **deviation**: no fill step. If `β_x ≤ 0.001` then `m_x ≥ 0.999/3 ≥ 0.333` and Theorem W applies directly. Fibres with `β_x > 0.001` are at most `1000 ε₀|U|` (`hBd`), against the note's `8ε₀/K₀` with fill. The error `e₅ = 64(2η)^{1/2}/K₀²` disappears |
+| `rcore`: `≥ 1/3 + pp c'/2 − 2001 ε₀ − τ|R| − η^{1/2} − η − e₆` | Step 5 | the `(2/3)ε₀` of `(**)` and `1000(1+c')ε₀` of bad fibres are bounded by `2001ε₀` |
+| `Prop36`: `Q = W·Q₂`, `W.Coprime Q₂`, `4 ∣ W ≤ D`, primes of `W` `≤ L₁`, of `Q₂` `> L₁`; `Γ` units with `(1−ε₀)φ(Q) ≤ |Γ|`; `g : ZMod Q → Fin 3` | Proposition 3.6 | the note's "`W` = the `L₁`-smooth part" is replaced by the equivalent prime conditions. `g` is total but only read on `Γ`. Constants `eps0 = Π(L₁)c'K₀/128`, `Kpop = Π(L₁)c'/16`, `tauD D = K/(2D)` exactly as in the note. Conclusion: `(1/3 + γ)|E_Q| ≤ #{c ∈ E_Q : τ(D) r_Q(c) ≤ monoCount Γ g c}`, with `monoCount` = ordered pairs `(u,u') ∈ Γ²`, `u+u' = c`, `g u = g u'`, and `r_Q(c)` = ordered unit pairs. Matches |
+| `prop36 : Prop36` | | needs only `Π(L₁) ≥ 10⁻¹⁴` (`PiL_L1_ge`): margin `0.2187 Π c' ≥ 3.3·10⁻²¹` against errors `≤ 1.1·10⁻²¹` (`gain_arith`) |

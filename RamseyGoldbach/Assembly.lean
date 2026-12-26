@@ -442,7 +442,8 @@ theorem fibre_bound (col : R → ZMod N → Fin 3) (hN6 : N.Coprime 6)
     have := step4a (fun y => fib_nonneg col j₀ x y) (fun y => fib_le col j₀ x y) hm
     unfold e6; linarith
   · push Not at hbig
-    have := theoremW hN6 (fun y => fib_nonneg col j₀ x y) (fun y => fib_le col j₀ x y) hm3
+    have := theoremW hN6 (fun y => fib_nonneg col j₀ x y) (fun y => fib_le col j₀ x y)
+      (le_trans (by norm_num) hm3)
       (hbig j₀) he (hv _ (fun y => fib_nonneg col j₀ x y) (fun y => fib_le col j₀ x y))
     linarith
 

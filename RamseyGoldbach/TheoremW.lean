@@ -7,7 +7,7 @@ import RamseyGoldbach.KneserEnergy
 `τ ≥ 0`, `C = C_τ(a) = {a⋆a ≥ τ}`, `μ = μ(C)`, `e = ((1+η)η)^{1/4}`, `V = Var 𝒮` (Lemma V).
 
 * `theoremW_ineq`: `m · μ(1-μ)(μ² - ((24μ+1)/28)²) ≤ (1+m+m²)(m(μ-m) + τ + e) + m²τ + V^{1/2}`.
-* `theoremW`: with the note's constants `K₀ = c' = 1.5·10⁻⁶`, if `1/3 ≤ m ≤ 23/24`,
+* `theoremW`: with the note's constants `K₀ = c' = 1.5·10⁻⁶`, if `0.333 ≤ m ≤ 23/24`,
   `e ≤ 10⁻⁶` and `V^{1/2} ≤ 5·10⁻⁶`, then `μ(C_{K₀}(a)) ≥ m + c'`.
 
 The smallness hypotheses on `e` and `V` hold once every prime factor of `N` is large
@@ -49,10 +49,10 @@ theorem theoremW_ineq (hN6 : N.Coprime 6) {a : ZMod N → ℝ} (h0 : ∀ x, 0 �
 /-- The note's constants `K₀ = c' = 1.5 · 10⁻⁶`. -/
 noncomputable def cW : ℝ := 15 / 10000000
 
-/-- **Theorem W (popular W-TK).** If `gcd(N, 6) = 1`, `0 ≤ a ≤ ν`, `1/3 ≤ m ≤ 23/24`,
+/-- **Theorem W (popular W-TK).** If `gcd(N, 6) = 1`, `0 ≤ a ≤ ν`, `0.333 ≤ m ≤ 23/24`,
 `e = ((1+η)η)^{1/4} ≤ 10⁻⁶` and `(Var 𝒮)^{1/2} ≤ 5 · 10⁻⁶`, then `μ(C_{K₀}(a)) ≥ m + c'`. -/
 theorem theoremW (hN6 : N.Coprime 6) {a : ZMod N → ℝ} (h0 : ∀ x, 0 ≤ a x)
-    (h1 : ∀ x, a x ≤ nu N x) (hm1 : 1 / 3 ≤ mean a) (hm2 : mean a ≤ 23 / 24)
+    (h1 : ∀ x, a x ≤ nu N x) (hm1 : 333 / 1000 ≤ mean a) (hm2 : mean a ≤ 23 / 24)
     (he : Real.sqrt (Real.sqrt (energyRatio N * (energyRatio N - 1))) ≤ 1 / 1000000)
     (hv : Real.sqrt (mean3 (fun c₁ t c₄ => triS a c₁ t c₄ ^ 2) - mean a ^ 2) ≤ 5 / 1000000) :
     mean a + cW ≤ (#{z : ZMod N | cW ≤ nconv a a z} : ℝ) / N := by
@@ -69,25 +69,25 @@ theorem theoremW (hN6 : N.Coprime 6) {a : ZMod N → ℝ} (h0 : ∀ x, 0 ≤ a x
   by_contra hcon
   push Not at hcon
   -- lower bound on `μ` from Lemma E-pop: `m² ≤ mμ + τ + e`
-  have hμlo : 333 / 1000 ≤ μ := by
+  have hμlo : 3329 / 10000 ≤ μ := by
     rw [hcW] at Ep
     nlinarith
   have hμhi : μ ≤ 9584 / 10000 := by rw [hcW] at hcon; linarith
   -- the left side is at least `m · 10⁻⁴`
-  have g1 : 333 / 1000 * (416 / 10000) * (332 / 1000) * (183 / 10) / 784 ≤
+  have g1 : 3329 / 10000 * (416 / 10000) * (3316 / 10000) * (183 / 10) / 784 ≤
       μ * (1 - μ) * (μ ^ 2 - ((24 * μ + 1) / 28) ^ 2) := by
     have e1 : μ * (1 - μ) * (μ ^ 2 - ((24 * μ + 1) / 28) ^ 2) =
         μ * (1 - μ) * (4 * μ - 1) * (52 * μ + 1) / 784 := by ring
     rw [e1]
-    have a1 : (333 / 1000 : ℝ) ≤ μ := hμlo
+    have a1 : (3329 / 10000 : ℝ) ≤ μ := hμlo
     have a2 : (416 / 10000 : ℝ) ≤ 1 - μ := by linarith
-    have a3 : (332 / 1000 : ℝ) ≤ 4 * μ - 1 := by linarith
+    have a3 : (3316 / 10000 : ℝ) ≤ 4 * μ - 1 := by linarith
     have a4 : (183 / 10 : ℝ) ≤ 52 * μ + 1 := by linarith
     have b12 := mul_le_mul a1 a2 (by norm_num) (by linarith)
     have b123 := mul_le_mul b12 a3 (by norm_num) (by nlinarith)
     have b1234 := mul_le_mul b123 a4 (by norm_num) (by nlinarith)
     exact div_le_div_of_nonneg_right b1234 (by norm_num)
-  have L1 : m * (333 / 1000 * (416 / 10000) * (332 / 1000) * (183 / 10) / 784) ≤
+  have L1 : m * (3329 / 10000 * (416 / 10000) * (3316 / 10000) * (183 / 10) / 784) ≤
       m * (μ * (1 - μ) * (μ ^ 2 - ((24 * μ + 1) / 28) ^ 2)) :=
     mul_le_mul_of_nonneg_left g1 (by linarith)
   -- the right side is small
@@ -105,7 +105,7 @@ theorem theoremW (hN6 : N.Coprime 6) {a : ZMod N → ℝ} (h0 : ∀ x, 0 ≤ a x
   have R2 : m ^ 2 * cW ≤ 15 / 10000000 := by
     rw [hcW]; nlinarith
   rw [hcW] at R2
-  have : m * (333 / 1000 * (416 / 10000) * (332 / 1000) * (183 / 10) / 784) ≤
+  have : m * (3329 / 10000 * (416 / 10000) * (3316 / 10000) * (183 / 10) / 784) ≤
       3 * (4 / 1000000) + 15 / 10000000 + 5 / 1000000 := by
     have := W; rw [hcW] at this R1; linarith
   nlinarith
