@@ -230,3 +230,10 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.sum_cop_eAdd
 #print axioms RamseyGoldbach.sum_fej_eq
 #print axioms RamseyGoldbach.count_le_fourier
+#print axioms RamseyGoldbach.specB_le
+#print axioms RamseyGoldbach.specB_zero
+#print axioms RamseyGoldbach.spec_absdiff
+#print axioms RamseyGoldbach.sum_absdiff_le
+#print axioms RamseyGoldbach.sum_specB
+#print axioms RamseyGoldbach.sum_specB_rpow_le
+#print axioms RamseyGoldbach.holder_specB

@@ -184,3 +184,9 @@ Step (i) is proved too: `count_le_fourier`: for one `q`, `∑_{b,b'∈B} #{a ∈
 (4/N²) ∑_{j,j'<N} |∑_{b∈B} e((j−j')b/N)|² |c_q(|j−j'|)|` (Fejér majorant `ind_le_fej`, identity `sum_fej_eq`). Left for
 `GTSmallQ`: grouping `j − j'` into `t`, the `t = 0` term and the Hölder step (Parseval × `dX_moment_le`), with the
 size bookkeeping `|B| ≤ N^{3/10+o(1)}`.
+Grouping, Parseval for a set and Hölder are proved too (`SmallQ.lean`): `spec_absdiff` (the spectrum at `j − j'`
+depends on `|j − j'|`), `sum_absdiff_le` (`∑_{j,j'<N} F(|j−j'|) ≤ 2N ∑_{t<N} F(t)` for `F ≥ 0`), `sum_specB`
+(`∑_{1≤t≤N} H_B(t) = N|B|` for `B ⊆ [0,N)`), `sum_specB_rpow_le` (`∑ H_B^p ≤ |B|^{2(p−1)} N|B|`) and `holder_specB`
+(`∑ H_B W ≤ (|B|^{2(p−1)} N|B|)^{1/p} (∑ W^q)^{1/q}`). Left for `GTSmallQ`: the assembly, i.e. summing step (i) over
+`q` with the weight `q^{1/12−1}`, inserting (ii), splitting off `t = 0` (`specB_zero`), applying `holder_specB` with
+`W = d_X` and `dX_moment_le`, and the exponent bookkeeping from `|B| ≤ (R·tauMax N²)^6` and `tauMax_le_rpow`.
