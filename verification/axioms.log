@@ -45,3 +45,8 @@
 'RamseyGoldbach.momentLocal_five_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.Sparse.mean_gnu_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.Sparse.lemmaV_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.Sparse.quad_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.Sparse.qChain_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.Sparse.mean3_mul_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.Sparse.chain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.Sparse.chain_bound_pop' depends on axioms: [propext, Classical.choice, Quot.sound]
