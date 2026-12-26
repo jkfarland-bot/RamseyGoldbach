@@ -1,5 +1,13 @@
 # The two analytic inputs: what is in reach
 
+> **Status (26 Dec, end of PR 20).** (R) is proved (`restrictionR`, `SmallQ.lean`). The only open input is
+> `LemmaPMinor`: for each `L ≥ 3`, off the major arcs with `L`-smooth `q ≤ Q₀`, the `W`-tricked prime sum is
+> `≤ (2/L)Y`. Next steps, in order of size: (1) Vaughan's identity and Vinogradov's Type I/II bound for
+> `q ≥ (log X)^B` (elementary; the Chebyshev bound `ψ(x) ≪ x` is in Mathlib); (2) the reduction
+> `SiegelWalfisz → VinogradovMinor → LemmaPMinor` with both stated as named literature statements;
+> (3) Siegel–Walfisz itself (zero-free region, explicit formula, Siegel's theorem), which is the large part.
+
+
 The theorem is proved in Lean from two named hypotheses, (R) `RestrictionR` and Lemma P `LemmaP`
 (`Statements.lean`). This note records what proving them would take, with the Mathlib pinned here.
 
