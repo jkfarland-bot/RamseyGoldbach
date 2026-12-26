@@ -212,3 +212,5 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.qfN_le_count
 #print axioms RamseyGoldbach.card_divisors_le_rpow
 #print axioms RamseyGoldbach.tauMax_le_rpow
+#print axioms RamseyGoldbach.totient_ge_rpow
+#print axioms RamseyGoldbach.abs_selW_le_rpow

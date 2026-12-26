@@ -7,6 +7,7 @@ to a constant, with frequencies `|j| < K` only. Here: the periodicity and the tw
 -/
 import RamseyGoldbach.SelbergFractions
 import RamseyGoldbach.DivisorBound
+import RamseyGoldbach.SelbergCoeff
 
 namespace RamseyGoldbach
 
@@ -302,5 +303,26 @@ theorem tauMax_le_rpow {δ : ℝ} (hδ : 0 < δ) : ∃ C : ℝ, 0 < C ∧ ∀ N 
     rw [tauMax, hnmax]
     refine (hC n).trans (mul_le_mul_of_nonneg_left ?_ hC0.le)
     exact Real.rpow_le_rpow (Nat.cast_nonneg _) (by exact_mod_cast (mem_Icc.mp hn).2) hδ.le
+
+/-- **Green–Tao (3.4)**: `|w(q)| ≪_δ q^{δ−1}`, uniformly in `R ≥ 1`. -/
+theorem abs_selW_le_rpow {δ : ℝ} (hδ : 0 < δ) :
+    ∃ C : ℝ, 0 < C ∧ ∀ R q : ℕ, 1 ≤ R → 1 ≤ q → |selW R q| ≤ C * (q : ℝ) ^ (δ - 1) := by
+  obtain ⟨C₁, hC₁, hτ⟩ := card_divisors_le_rpow (δ := δ / 4) (by positivity)
+  obtain ⟨c, hc, hφ⟩ := totient_ge_rpow (δ := δ / 4) (by positivity)
+  refine ⟨C₁ ^ 3 / c, by positivity, fun R q hR hq => ?_⟩
+  have hq0 : (0 : ℝ) < q := by exact_mod_cast hq
+  by_cases hsq : Squarefree q
+  · refine (abs_selW_le hR hsq).trans ?_
+    have hφpos : 0 < c * (q : ℝ) ^ (1 - δ / 4) := by positivity
+    have h1 : ((q.divisors.card : ℝ)) ^ 3 ≤ (C₁ * (q : ℝ) ^ (δ / 4)) ^ 3 :=
+      pow_le_pow_left₀ (Nat.cast_nonneg _) (hτ q) 3
+    calc ((q.divisors.card : ℝ)) ^ 3 / Nat.totient q ≤ (C₁ * (q : ℝ) ^ (δ / 4)) ^ 3 / (c * (q : ℝ) ^ (1 - δ / 4)) :=
+          div_le_div₀ (by positivity) h1 hφpos (hφ q hq)
+      _ = C₁ ^ 3 / c * (q : ℝ) ^ (δ - 1) := by
+          rw [mul_pow, ← Real.rpow_natCast ((q : ℝ) ^ (δ / 4)), ← Real.rpow_mul hq0.le]
+          rw [show (δ - 1) = (δ / 4 * ((3 : ℕ) : ℝ)) - (1 - δ / 4) by push_cast; ring, Real.rpow_sub hq0]
+          field_simp
+          rw [← Real.rpow_add hq0, ← Real.rpow_add hq0]; congr 1; push_cast; ring
+  · rw [selW_eq_zero_of_not_squarefree R hsq, abs_zero]; positivity
 
 end RamseyGoldbach

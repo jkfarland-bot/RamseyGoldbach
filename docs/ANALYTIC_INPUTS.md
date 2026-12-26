@@ -144,3 +144,5 @@ and the small-`q` part, which needs the restricted-divisor moments `E d_{|B|}(n)
 **Update (DivisorBound.lean).** The divisor bound `τ(n) ≤ C_δ n^δ` (`card_divisors_le_rpow`, by multiplicativity
 over prime powers) and `max_{n≤N} τ(n) ≤ C_δ N^δ` (`tauMax_le_rpow`). So the small-set range of `GTProp42small`
 is `|B| ≤ (R T_N²)⁶ ≪_δ N^{3/10+δ}`, inside the `|B|² ≤ N` that Green–Tao's small-set argument uses.
+Also `totient_ge_rpow` (`φ(n) ≥ c_δ n^{1−δ}`) and so Green–Tao's (3.4), `abs_selW_le_rpow`: `|w(q)| ≤ C_δ q^{δ−1}`
+uniformly in `R ≥ 1`.
