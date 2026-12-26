@@ -1,5 +1,6 @@
 import RamseyGoldbach.Assembly
 import RamseyGoldbach.Statements
+import RamseyGoldbach.PiBound
 
 /-!
 # Theorem T (`NOTE_THETA3_v1_1` §3.5)
@@ -11,8 +12,8 @@ The proof splits `M = W·Q` into its `L₁`-smooth part `W` (with `4 ∣ W`) and
 whose prime factors exceed `L₁`, takes the box system of Lemma M on `ZMod W`, and applies the
 box-level assembly `Box.core` on `ZMod W × ZMod Q` through the Chinese remainder theorem.
 The smallness hypotheses of Theorem W and the errors `η^{1/2}`, `e₆` are bounded by
-`s3Bound L₁ ≤ 10⁻⁴⁷`. The only numerical input not proved here is the lower bound on
-`Π(L₁)` (its true value is about `2.9·10⁻⁴` by Mertens' theorem).
+`s3Bound L₁ ≤ 10⁻⁴⁷`. The lower bound `Π(L₁) ≥ 10⁻¹⁴` is `PiL_L1_ge` (`PiBound.lean`, Chebyshev's argument);
+`theoremT : TheoremT gammaNote` is unconditional.
 -/
 
 namespace RamseyGoldbach
@@ -318,5 +319,8 @@ theorem theoremT_of_PiL (h : 1 / 10 ^ 14 ≤ PiL L1) : TheoremT gammaNote := by
     norm_num at h ⊢
     linarith
   exact (mul_le_mul_of_nonneg_right hγ hE0).trans T
+
+/-- **Theorem T** (`NOTE_THETA3_v1_1` §3.5), unconditionally: `inf_{4∣M} m₃(M) ≥ 1/3 + Π(L₁)c'/4`. -/
+theorem theoremT : TheoremT gammaNote := theoremT_of_PiL PiL_L1_ge
 
 end RamseyGoldbach

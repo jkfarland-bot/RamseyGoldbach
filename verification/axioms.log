@@ -79,3 +79,6 @@
 'RamseyGoldbach.small_err' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.theoremT_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.theoremT_of_PiL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.card_blk_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.PiL_L1_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.theoremT' depends on axioms: [propext, Classical.choice, Quot.sound]

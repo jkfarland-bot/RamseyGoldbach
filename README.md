@@ -37,7 +37,8 @@ The baseline is `1/3`, the truth is at most `1/2`, and the statement fails for a
 | **Lemma M** (box mixture for the smooth part): for every `W` with `4 ∣ W` a box system on `ZMod W` with (M1)–(M4), two-point boxes on an event of probability `Π' = ∏_{odd l∣W}(1−2/l)` | `BoxSys.lean`, `LocalGen.lean`, `LemmaM.lean` | **proved** |
 | Step 1 (F1) `𝔼1_C ν⋆ν ≤ μ(C) + η^{1/2}`; Step 4(a): a fibre of density `> 23/24` has `μ(C_{K₀}) ≥ 1 − e₆` | `FibreBounds.lean` | **proved** |
 | **Proposition 3.6 with `Γ = U`** (box level): on `R × ZMod N`, covered share of `E × ZMod N` `≥ 1/3 + Π'c'/2 − η^{1/2} − e₆` | `Assembly.lean` | **proved** |
-| **Theorem T** given `Π(L₁) ≥ 10⁻¹⁴`: `TheoremT gammaNote` (every 3-colouring of the units mod `M`, `4 ∣ M`, covers `≥ (1/3 + Π(L₁)c'/4)|E_M|` even classes) | `TheoremT.lean` | **proved** (`theoremT_of_PiL`); the numerical bound `Π(L₁) ≥ 10⁻¹⁴` is the remaining hypothesis |
+| `Π(L₁) ≥ 10⁻¹⁴` (Chebyshev: primes in `(n, 2n]` divide `C(2n,n) ≤ 4ⁿ`; `1 − 2/l ≥ e^{−2/(l−2)}`) | `PiBound.lean` | **proved** |
+| **Theorem T**: `theoremT : TheoremT gammaNote` (every 3-colouring of the units mod `M`, `4 ∣ M`, covers `≥ (1/3 + Π(L₁)c'/4)|E_M|` even classes) | `TheoremT.lean` | **proved**, unconditional |
 | `Target`: (R) ∧ Lemma P ⇒ Main Theorem | — | roadmap below |
 
 All proved results use only the standard axioms (`verification/axioms.log`). See `docs/STATEMENT_AUDIT.md`.

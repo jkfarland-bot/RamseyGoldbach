@@ -83,3 +83,6 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.small_err
 #print axioms RamseyGoldbach.theoremT_split
 #print axioms RamseyGoldbach.theoremT_of_PiL
+#print axioms RamseyGoldbach.card_blk_le
+#print axioms RamseyGoldbach.PiL_L1_ge
+#print axioms RamseyGoldbach.theoremT
