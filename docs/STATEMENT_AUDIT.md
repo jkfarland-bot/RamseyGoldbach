@@ -215,3 +215,16 @@ The analytic inputs enter only through the two named hypotheses of `Target` (`Re
 | `target : Target` | Main Theorem from (R) and Lemma P | `δ = δ'/10`, `M' = X²`, `X = ⌊Z/2⌋`, `L` large in terms of the constants and `4/δ'`, `c = min_{i<I} c*_i / 2`. `c` and `Z₀` do not depend on the colouring. Uses Lemma P at the single `L` chosen |
 
 Note on elaboration: `attribute [local irreducible] PiL L1` in `TRMain.lean` stops Lean from trying to evaluate `Π(L₁)` (a product over the primes up to `1.86·10²³`) during some definitional checks on strict inequalities. It changes no statement.
+
+### PR 21: larger gain (`targetR : TargetR`)
+
+| Lean | Note | Check |
+|---|---|---|
+| `gammaNote := PiL 186000000000000000000000 * 1.5e-6 / 4` | γ of the note | **same value as before**, now written with the note's literal constants, because `L1` and `cPrime` changed. `Target` is unchanged as a statement |
+| `cPrime := 2.5e-4`, `L1 := 10^16`, `gammaR := PiL L1 * cPrime * 9 / 20` | (new) | `Prop36`, `TheoremT`, `eps0`, `Kpop`, `tauD` now use these. `TargetR := RestrictionR → LemmaP → MainTheorem gammaR` has the same shape as `Target` |
+| `theoremW` (`cW = 1/4000`), `theoremW_piece` | Theorem W with `K₀ = c' = 1.5·10⁻⁶` | **stronger constant**, same hypotheses (`0.333 ≤ m ≤ 23/24`, `e ≤ 10⁻⁶`, `V^{1/2} ≤ 5·10⁻⁶`). Four μ-intervals, each closed by `norm_num` on rationals |
+| `PiL_L1_ge : 1/(2·10⁸) ≤ PiL L1` | | Chebyshev blocks up to `2⁵⁴`, `exp(−19)` |
+| `small_err : η^{1/2} + e₆ ≤ 10⁻¹⁴`, `er_sub_one_le : η ≤ 6·10⁻³³` | | from `s3Bound 10¹⁶ ≤ 3·10⁻³³` |
+| `gain_arith` | s.3.4 Step 5 | `(9/20)Πc' ≤ Πc'/2 − 2001ε₀ − K/2 − errors` given `Π ≥ 5·10⁻⁹` |
+| `PiL_anti`, `gammaNote_le_gammaR`, `mainTheorem_mono`, `target` | | `Target` now follows from `TargetR` |
+| `theoremT : TheoremT gammaR`, `theoremT_note : TheoremT gammaNote` | Theorem T | the residue theorem also gets the larger gain |

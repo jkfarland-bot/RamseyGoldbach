@@ -54,11 +54,11 @@ theorem tauD_pos (D : ℕ) (hD : 0 < D) : 0 < tauD D := by
   have : (0 : ℝ) < D := by exact_mod_cast hD
   positivity
 
-theorem gammaNote_nonneg : 0 ≤ gammaNote := by
-  unfold gammaNote cPrime; have := PiL_nonneg L1; positivity
+theorem gammaR_nonneg : 0 ≤ gammaR := by
+  unfold gammaR cPrime; have := PiL_nonneg L1; positivity
 
-theorem gammaNote_le : gammaNote ≤ 1 / 6 := by
-  unfold gammaNote cPrime; have := PiL_le_one L1; have := PiL_nonneg L1; nlinarith
+theorem gammaR_le : gammaR ≤ 1 / 6 := by
+  unfold gammaR cPrime; have := PiL_le_one L1; have := PiL_nonneg L1; nlinarith
 
 /-- From `cstar X ≤ Σ_j f_j ⋆ f_j(N)` to the counting function of the Main Theorem. -/
 theorem rMono_ge_of_rconv {W M' L X N : ℕ} [NeZero W] [NeZero M'] (h2X : 2 * X < W * M')
@@ -84,8 +84,8 @@ theorem tauf_pos (K : ℕ) : 0 < tauf K :=
   tauD_pos (WL L1 * (K + 1)) (Nat.mul_pos (WL_pos L1) (by omega : 0 < K + 1))
 
 set_option maxHeartbeats 4000000 in
-/-- **The formalization target**: `(R)` and Lemma P imply the Main Theorem with `γ = gammaNote`. -/
-theorem target : Target := by
+/-- **The improved target**: `(R)` and Lemma P imply the Main Theorem with `γ = gammaR`. -/
+theorem targetR : TargetR := by
   intro hR hLP
   obtain ⟨C, hC0, hCg⟩ := restriction_grid hR
   intro δ' hδ'0 hδ'1
@@ -252,7 +252,7 @@ theorem target : Target := by
         have : p.δ * ((X : ℝ) / W) / 2 ≤ X / W := by nlinarith
         linarith
       nlinarith)
-    (θ := 1 / 3 + gammaNote) (by have := gammaNote_nonneg; positivity)
+    (θ := 1 / 3 + gammaR) (by have := gammaR_nonneg; positivity)
     (fun i hi k₀ hk1 hkQ inst Γ g' hΓ hcard => by
       rw [hpτ]
       have := hcore_of_prop36 hL1 (p.Q0 i + 1) k₀ hk1 (by omega) inst Γ g' hΓ (hpε ▸ hcard)
@@ -273,9 +273,9 @@ theorem target : Target := by
       c * (N : ℝ) / Real.log (N : ℝ) ^ 2 ≤ (rMono col N : ℝ))) : ℝ) := by exact_mod_cast hFT
   refine le_trans ?_ (hcount.trans hFr)
   -- arithmetic
-  have hθ0 : 1 / 3 ≤ 1 / 3 + gammaNote := by have := gammaNote_nonneg; linarith
-  have hθ1 : 1 / 3 + gammaNote ≤ 1 / 2 := by have := gammaNote_le; linarith
-  set θ := 1 / 3 + gammaNote
+  have hθ0 : 1 / 3 ≤ 1 / 3 + gammaR := by have := gammaR_nonneg; linarith
+  have hθ1 : 1 / 3 + gammaR ≤ 1 / 2 := by have := gammaR_le; linarith
+  set θ := 1 / 3 + gammaR
   have hZX : (Z : ℝ) ≤ 2 * X + 1 := by
     have : Z ≤ 2 * X + 1 := by omega
     exact_mod_cast this
@@ -320,5 +320,15 @@ theorem target : Target := by
   have e3 : (θ - δ') * ((Z : ℝ) / 2) = θ * (Z / 2) - δ' * (Z / 2) := by ring
   rw [e3]
   linarith
+
+/-- `MainTheorem` is antitone in `γ`. -/
+theorem mainTheorem_mono {γ γ' : ℝ} (h : γ ≤ γ') (hM : MainTheorem γ') : MainTheorem γ := by
+  intro δ' h0 h1
+  obtain ⟨c, hc, Z₀, hZ⟩ := hM δ' h0 h1
+  refine ⟨c, hc, Z₀, fun col Z hZ0 => le_trans ?_ (hZ col Z hZ0)⟩
+  exact mul_le_mul_of_nonneg_right (by linarith) (by positivity)
+
+/-- **The formalization target**: `(R)` and Lemma P imply the Main Theorem with `γ = gammaNote`. -/
+theorem target : Target := fun hR hLP => mainTheorem_mono gammaNote_le_gammaR (targetR hR hLP)
 
 end RamseyGoldbach.TR

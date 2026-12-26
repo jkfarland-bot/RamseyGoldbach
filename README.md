@@ -45,6 +45,7 @@ The baseline is `1/3`, the truth is at most `1/2`, and the statement fails for a
 | **Lemma TR, Steps 3–7 and the fixed scale**: energy increment on the iterated frequency sets, Dirichlet cofactor `k₀ ≤ Q₀` and Bohr set, stability (‡), good units, TR1 per window `[2P₀, 2P₀+Q)` (`Q = W k₀`), TR2 (Chebyshev); `tr_fixed`: many even `N < 2X` have `∑_j f_j⋆f_j(N) ≥ c* X`; the constants exist (`exists_TRPar`) | `TRCompare.lean` … `TRFixedX.lean`, `TRParExists.lean` | **proved** |
 | **Assembly**: Prop 3.6 at `Q = W_L k₀` (smooth/rough split), colour parts `f_j = Λ'·1[col = j]`, `∑_j f_j⋆f_j(N) ≤ log²N · r_mono(N)`, Lemma P ⇒ fibre uniformity | `TRCore.lean`, `TRColour.lean`, `TRMain.lean` | **proved** |
 | `Target`: (R) ∧ Lemma P ⇒ Main Theorem (`target : Target`) | `TRMain.lean` | **proved** (standard axioms) |
+| **Larger gain** `targetR : TargetR`: the same with `γ_R = (9/20)Π(10¹⁶)·2.5·10⁻⁴ ≥ 6.889·10⁻⁸` (634 × the note's γ), via a piecewise Theorem W and `L₁ = 10¹⁶`; see `docs/GAIN.md` | `TheoremW.lean`, `PiBound.lean`, `Prop36.lean`, `TRMain.lean` | **proved** (standard axioms) |
 
 All proved results use only the standard axioms (`verification/axioms.log`). See `docs/STATEMENT_AUDIT.md`.
 

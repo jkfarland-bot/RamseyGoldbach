@@ -58,14 +58,20 @@ def TheoremT (c : ℝ) : Prop :=
 /-- `Π(L) = ∏_{3 ≤ l ≤ L, l prime} (1 - 2/l)`. -/
 noncomputable def PiL (L : ℕ) : ℝ := ∏ l ∈ (Finset.Icc 3 L).filter Nat.Prime, (1 - 2 / (l : ℝ))
 
-/-- `c' = 1.5 · 10⁻⁶`, the gain of the weak sparse Kneser theorem (Theorem W). -/
-noncomputable def cPrime : ℝ := 1.5e-6
+/-- `γ = Π(1.86·10²³) · 1.5·10⁻⁶ / 4`, the gain of `NOTE_THETA3_v1_1` (certified there as `≥ 1.086599 · 10⁻¹⁰`;
+not checked in Lean). The formalization now proves the larger gain `gammaR` (`gammaNote_le_gammaR`). -/
+noncomputable def gammaNote : ℝ := PiL 186000000000000000000000 * 1.5e-6 / 4
 
-/-- `L₁ = 1.86 · 10²³`. -/
-def L1 : ℕ := 186000000000000000000000
+/-- `c' = 2.5 · 10⁻⁴`, the gain of the weak sparse Kneser theorem (Theorem W) as proved in Lean.
+(The note used `1.5 · 10⁻⁶`; the Lean proof of Theorem W checks the gain piecewise in `μ`.) -/
+noncomputable def cPrime : ℝ := 2.5e-4
 
-/-- `γ = Π(L₁) c' / 4`, the gain of the note (certified there as `≥ 1.086599 · 10⁻¹⁰`; not checked in Lean). -/
-noncomputable def gammaNote : ℝ := PiL L1 * cPrime / 4
+/-- `L₁ = 10¹⁶`: the primes `≤ L₁` go into `W`, the primes `> L₁` are "large". (The note used
+`1.86 · 10²³`, forced by its fill step, which the Lean proof does not use.) -/
+def L1 : ℕ := 10000000000000000
+
+/-- `γ_R = (9/20) Π(L₁) c'`, the gain proved in Lean (about `6.9 · 10⁻⁸`, see `docs/GAIN.md`). -/
+noncomputable def gammaR : ℝ := PiL L1 * cPrime * 9 / 20
 
 /-! ## The two analytic inputs -/
 
@@ -100,6 +106,9 @@ def LemmaP : Prop :=
 
 /-- **The formalization target.** The two analytic inputs imply the Main Theorem with the gain of the note. -/
 def Target : Prop := RestrictionR → LemmaP → MainTheorem gammaNote
+
+/-- **The improved target**: the same with the larger gain `gammaR`. -/
+def TargetR : Prop := RestrictionR → LemmaP → MainTheorem gammaR
 
 /-! ## Links and sanity bounds -/
 

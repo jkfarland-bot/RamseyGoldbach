@@ -142,3 +142,8 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.TR.sum_rconv_fcol_le
 #print axioms RamseyGoldbach.TR.target
 #check (RamseyGoldbach.TR.target : RamseyGoldbach.Target)
+#print axioms RamseyGoldbach.Sparse.theoremW_piece
+#print axioms RamseyGoldbach.theoremT_note
+#print axioms RamseyGoldbach.gammaNote_le_gammaR
+#print axioms RamseyGoldbach.TR.targetR
+#check (RamseyGoldbach.TR.targetR : RamseyGoldbach.TargetR)

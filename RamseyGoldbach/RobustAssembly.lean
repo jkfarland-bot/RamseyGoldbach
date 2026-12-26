@@ -473,7 +473,7 @@ theorem rcore (hk : S.k₀ = 2) (hpp : 0 ≤ S.pp) (hN6 : N.Coprime 6)
         fun x _ _ => betaF_nonneg del x
     linarith
   -- the fibre sum
-  have hcW : cW = 15 / 10000000 := rfl
+  have hcW : cW = 1 / 4000 := rfl
   have he6 := e6_nonneg (N := N)
   have hf : ∑ x ∈ U, f x ≥ ((U.card : ℝ) - H.card) * cW - Bd.card * (1 + cW) -
       H.card * e6 N - U.card * δ := by

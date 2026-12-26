@@ -136,3 +136,8 @@
 'RamseyGoldbach.TR.sum_rconv_fcol_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.TR.target' depends on axioms: [propext, Classical.choice, Quot.sound]
 TR.target : Target
+'RamseyGoldbach.Sparse.theoremW_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.theoremT_note' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.gammaNote_le_gammaR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.TR.targetR' depends on axioms: [propext, Classical.choice, Quot.sound]
+TR.targetR : TargetR

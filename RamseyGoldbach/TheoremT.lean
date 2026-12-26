@@ -5,15 +5,15 @@ import RamseyGoldbach.PiBound
 /-!
 # Theorem T (`NOTE_THETA3_v1_1` §3.5)
 
-`theoremT_of_PiL`: if `Π(L₁) ≥ 10⁻¹⁴`, then every 3-colouring of the units mod `M`, `4 ∣ M`,
-covers at least `(1/3 + γ)|E_M|` even classes, `γ = Π(L₁)c'/4` (`TheoremT gammaNote`).
+`theoremT_of_PiL`: if `Π(L₁) ≥ 5·10⁻⁹`, then every 3-colouring of the units mod `M`, `4 ∣ M`,
+covers at least `(1/3 + γ)|E_M|` even classes, `γ = (9/20)Π(L₁)c'` (`TheoremT gammaR`).
 
 The proof splits `M = W·Q` into its `L₁`-smooth part `W` (with `4 ∣ W`) and a cofactor `Q`
 whose prime factors exceed `L₁`, takes the box system of Lemma M on `ZMod W`, and applies the
 box-level assembly `Box.core` on `ZMod W × ZMod Q` through the Chinese remainder theorem.
 The smallness hypotheses of Theorem W and the errors `η^{1/2}`, `e₆` are bounded by
-`s3Bound L₁ ≤ 10⁻⁴⁷`. The lower bound `Π(L₁) ≥ 10⁻¹⁴` is `PiL_L1_ge` (`PiBound.lean`, Chebyshev's argument);
-`theoremT : TheoremT gammaNote` is unconditional.
+`s3Bound L₁ ≤ 3·10⁻³³`. The lower bound `Π(L₁) ≥ 5·10⁻⁹` is `PiL_L1_ge` (`PiBound.lean`, Chebyshev's argument);
+`theoremT : TheoremT gammaR` is unconditional, and `theoremT_note : TheoremT gammaNote` follows.
 -/
 
 namespace RamseyGoldbach
@@ -34,7 +34,7 @@ theorem exp_le_one_add_two_mul {x : ℝ} (h0 : 0 ≤ x) (h1 : x ≤ 1 / 2) :
   push Not at hc
   nlinarith
 
-theorem s3Bound_L1 : s3Bound L1 ≤ 1 / 10 ^ 47 := by
+theorem s3Bound_L1 : s3Bound L1 ≤ 3 / 10 ^ 33 := by
   norm_num [s3Bound, L1]
 
 theorem sqrt_le_of_le_sq {x b : ℝ} (hb : 0 ≤ b) (h : x ≤ b ^ 2) : Real.sqrt x ≤ b := by
@@ -46,14 +46,14 @@ section small
 variable {N : ℕ} [NeZero N] (hP : ∀ p ∈ N.primeFactors, L1 < p)
 include hP
 
-theorem er_sub_one_le : energyRatio N - 1 ≤ 2 / 10 ^ 47 := by
+theorem er_sub_one_le : energyRatio N - 1 ≤ 6 / 10 ^ 33 := by
   have h := energyRatio_le_exp_s3Bound (L := L1) (by norm_num [L1]) (NeZero.ne N) hP
   have hs := s3Bound_L1
   have hs0 : 0 ≤ s3Bound L1 := by unfold s3Bound; positivity
   have := exp_le_one_add_two_mul hs0 (by linarith)
   linarith
 
-theorem er_mul_le : energyRatio N * (energyRatio N - 1) ≤ 1 / 10 ^ 46 := by
+theorem er_mul_le : energyRatio N * (energyRatio N - 1) ≤ 1 / 10 ^ 32 := by
   have h1 := er_sub_one_le hP
   have h0 := energyRatio_ge_one (N := N)
   nlinarith
@@ -81,7 +81,7 @@ theorem small_hv (a : ZMod N → ℝ) (h0 : ∀ x, 0 ≤ a x) (h1 : ∀ x, a x �
   have e1 := exp_le_one_add_two_mul hs0 (by linarith)
   have e26 := exp_le_one_add_two_mul (x := 26 * s3Bound L1) (by positivity) (by linarith)
   have hsq : Real.sqrt (Real.exp (s3Bound L1) * (Real.exp (26 * s3Bound L1) - 1)) ≤
-      1 / 10 ^ 20 := by
+      1 / 10 ^ 15 := by
     apply sqrt_le_of_le_sq (by norm_num)
     have : 0 ≤ Real.exp (26 * s3Bound L1) - 1 := by
       have := Real.add_one_le_exp (26 * s3Bound L1); nlinarith
@@ -97,13 +97,13 @@ theorem small_hv (a : ZMod N → ℝ) (h0 : ∀ x, 0 ≤ a x) (h1 : ∀ x, a x �
   linarith
 
 theorem small_err :
-    Real.sqrt (energyRatio N - 1) + e6 N ≤ 1 / 10 ^ 21 := by
+    Real.sqrt (energyRatio N - 1) + e6 N ≤ 1 / 10 ^ 14 := by
   have h1 := er_sub_one_le hP
   have h2 := er_mul_le hP
   have h0 := energyRatio_ge_one (N := N)
-  have s1 : Real.sqrt (energyRatio N - 1) ≤ 1 / 10 ^ 23 :=
+  have s1 : Real.sqrt (energyRatio N - 1) ≤ 1 / 10 ^ 16 :=
     sqrt_le_of_le_sq (by norm_num) (by linarith)
-  have s2 : Real.sqrt (energyRatio N * (energyRatio N - 1)) ≤ 1 / 10 ^ 23 :=
+  have s2 : Real.sqrt (energyRatio N * (energyRatio N - 1)) ≤ 1 / 10 ^ 16 :=
     sqrt_le_of_le_sq (by norm_num) (by linarith)
   unfold e6
   linarith
@@ -204,7 +204,7 @@ least `(1/3 + Π(L₁)c'/2 - 10⁻²¹)|E_M|` even classes. -/
 theorem theoremT_split {M W Q : ℕ} [NeZero M] (hWQ : W * Q = M) (hcop : W.Coprime Q)
     (h4 : 4 ∣ W) (hWp : ∀ p ∈ W.primeFactors, p ≤ L1) (hQp : ∀ p ∈ Q.primeFactors, L1 < p)
     (g : (ZMod M)ˣ → Fin 3) :
-    (1 / 3 + PiL L1 * cPrime / 2 - 1 / 10 ^ 21) * ((evenClasses M).card : ℝ) ≤ coverCount g := by
+    (1 / 3 + PiL L1 * cPrime / 2 - 1 / 10 ^ 14) * ((evenClasses M).card : ℝ) ≤ coverCount g := by
   classical
   have hW0 : W ≠ 0 := by rintro rfl; simp at hWQ; exact NeZero.ne M hWQ.symm
   have hQ0 : Q ≠ 0 := by rintro rfl; simp at hWQ; exact NeZero.ne M hWQ.symm
@@ -287,7 +287,7 @@ theorem theoremT_split {M W Q : ℕ} [NeZero M] (hWQ : W * Q = M) (hcop : W.Copr
       (∑ c ∈ evensF (ZMod W), ((covSet col c).card : ℝ)) / ((evensF (ZMod W)).card * Q) := by
     rw [← sum_div]; field_simp
   rw [hsumdiv, le_div_iff₀ (by positivity)] at hcore
-  have hgain : 1 / 3 + PiL L1 * cPrime / 2 - 1 / 10 ^ 21 ≤
+  have hgain : 1 / 3 + PiL L1 * cPrime / 2 - 1 / 10 ^ 14 ≤
       1 / 3 + S.pp * cW / 2 - Real.sqrt (energyRatio Q - 1) - e6 Q := by
     rw [hcW]
     have : PiL L1 * cPrime ≤ S.pp * cPrime :=
@@ -300,7 +300,7 @@ theorem theoremT_split {M W Q : ℕ} [NeZero M] (hWQ : W * Q = M) (hcop : W.Copr
     _ ≤ _ := hcov
 
 /-- **Theorem T**, given the numerical bound `Π(L₁) ≥ 10⁻¹⁴`. -/
-theorem theoremT_of_PiL (h : 1 / 10 ^ 14 ≤ PiL L1) : TheoremT gammaNote := by
+theorem theoremT_of_PiL (h : 1 / (2 * 10 ^ 8) ≤ PiL L1) : TheoremT gammaR := by
   intro M hM h4 g
   have : NeZero M := ⟨Nat.pos_iff_ne_zero.mp hM⟩
   obtain ⟨W, Q, hWQ, hcop, hWp, hQp⟩ := smooth_split (NeZero.ne M) L1
@@ -314,13 +314,61 @@ theorem theoremT_of_PiL (h : 1 / 10 ^ 14 ≤ PiL L1) : TheoremT gammaNote := by
     exact hc.dvd_of_dvd_mul_right (hWQ ▸ h4)
   have T := theoremT_split hWQ hcop h4W hWp hQp g
   have hE0 : (0 : ℝ) ≤ (evenClasses M).card := Nat.cast_nonneg _
-  have hγ : 1 / 3 + gammaNote ≤ 1 / 3 + PiL L1 * cPrime / 2 - 1 / 10 ^ 21 := by
-    unfold gammaNote cPrime
+  have hγ : 1 / 3 + gammaR ≤ 1 / 3 + PiL L1 * cPrime / 2 - 1 / 10 ^ 14 := by
+    unfold gammaR cPrime
     norm_num at h ⊢
     linarith
   exact (mul_le_mul_of_nonneg_right hγ hE0).trans T
 
-/-- **Theorem T** (`NOTE_THETA3_v1_1` §3.5), unconditionally: `inf_{4∣M} m₃(M) ≥ 1/3 + Π(L₁)c'/4`. -/
-theorem theoremT : TheoremT gammaNote := theoremT_of_PiL PiL_L1_ge
+section anti
+
+attribute [local irreducible] PiL L1
+
+/-- **Theorem T** (`NOTE_THETA3_v1_1` §3.5), unconditionally, with the Lean gain:
+`inf_{4∣M} m₃(M) ≥ 1/3 + (9/20)Π(L₁)c'`. -/
+theorem theoremT : TheoremT gammaR := theoremT_of_PiL PiL_L1_ge
+
+/-- `Π` is antitone in `L`. -/
+theorem PiL_anti {L L' : ℕ} (h : L ≤ L') : PiL L' ≤ PiL L := by
+  unfold PiL
+  have hsub : (Icc 3 L).filter Nat.Prime ⊆ (Icc 3 L').filter Nat.Prime := by
+    intro l hl; simp only [mem_filter, mem_Icc] at hl ⊢; exact ⟨⟨hl.1.1, hl.1.2.trans h⟩, hl.2⟩
+  rw [← prod_sdiff hsub]
+  have hfac : ∀ l ∈ (Icc 3 L').filter Nat.Prime, 0 ≤ 1 - 2 / (l : ℝ) ∧ 1 - 2 / (l : ℝ) ≤ 1 := by
+    intro l hl
+    simp only [mem_filter, mem_Icc] at hl
+    have : (3 : ℝ) ≤ l := by exact_mod_cast hl.1.1
+    constructor
+    · rw [sub_nonneg, div_le_one (by linarith)]; linarith
+    · have : 0 ≤ 2 / (l : ℝ) := by positivity
+      linarith
+  have hA : ∏ l ∈ (Icc 3 L').filter Nat.Prime \ (Icc 3 L).filter Nat.Prime, (1 - 2 / (l : ℝ)) ≤ 1 :=
+    prod_le_one₀ (fun l hl => (hfac l (sdiff_subset hl)).1) (fun l hl => (hfac l (sdiff_subset hl)).2)
+  have hB : 0 ≤ ∏ l ∈ (Icc 3 L).filter Nat.Prime, (1 - 2 / (l : ℝ)) :=
+    prod_nonneg fun l hl => (hfac l (hsub hl)).1
+  nlinarith
+
+/-- The note's gain is at most the Lean gain. -/
+theorem gammaNote_le_gammaR : gammaNote ≤ gammaR := by
+  have h1 : PiL 186000000000000000000000 ≤ PiL L1 := PiL_anti (by unfold L1; norm_num)
+  have h0 : 0 ≤ PiL 186000000000000000000000 := by
+    have := PiL_anti (L := 0) (L' := 186000000000000000000000) (by norm_num)
+    unfold PiL at this ⊢
+    exact prod_nonneg fun l hl => by
+      simp only [mem_filter, mem_Icc] at hl
+      have : (3 : ℝ) ≤ l := by exact_mod_cast hl.1.1
+      rw [sub_nonneg, div_le_one (by linarith)]; linarith
+  unfold gammaNote gammaR cPrime
+  nlinarith
+
+/-- Theorem T with the note's gain. -/
+theorem theoremT_note : TheoremT gammaNote := by
+  intro M hM h4 g
+  have : NeZero M := ⟨Nat.pos_iff_ne_zero.mp hM⟩
+  have T := theoremT M hM h4 g
+  have hE0 : (0 : ℝ) ≤ (evenClasses M).card := Nat.cast_nonneg _
+  exact (mul_le_mul_of_nonneg_right (by linarith [gammaNote_le_gammaR]) hE0).trans T
+
+end anti
 
 end RamseyGoldbach

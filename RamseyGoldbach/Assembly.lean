@@ -526,7 +526,7 @@ theorem core (S : BoxSys R) (hk : S.k₀ = 2) (hpp : 0 ≤ S.pp) (col : R → ZM
   have hHU : (H.card : ℝ) ≤ U.card := by exact_mod_cast card_le_card (filter_subset _ _)
   have hH0 : (0 : ℝ) ≤ H.card := Nat.cast_nonneg _
   have he6 := e6_nonneg (N := N)
-  have hcW : cW = 15 / 10000000 := rfl
+  have hcW : cW = 1 / 4000 := rfl
   set h := (H.card : ℝ) / U.card
   have hh0 : 0 ≤ h := by positivity
   have hh1 : h ≤ 1 := by rw [div_le_one hu]; exact hHU
