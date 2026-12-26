@@ -49,6 +49,7 @@ The baseline is `1/3`, the truth is at most `1/2`, and the statement fails for a
 | **More colours**: `θ₂ ≤ 1/2`, `θ_k ≤ 1/3` (k ≥ 4), `θ_k ≤ 4/15` (k ≥ 8) by residue colourings; lower bounds for `k ≥ 4` need a new core input, see `docs/K_COLOURS.md` | `KColours.lean` | **proved** (standard axioms) |
 | **Single class**: some class `Cᵢ + Cᵢ` has upper even density `≥ (1/3 + γ_R)/3` under (R) and Lemma P | `SingleClassPos.lean` | **proved** (standard axioms) |
 | **(R) from the Selberg sieve majorant**: `RestrictionSel → RestrictionR`, where `RestrictionSel` is Green–Tao's restriction estimate for the Selberg majorant (proved there without `L`-functions); see `docs/ANALYTIC_INPUTS.md` | `RestrictionSel.lean` (and `RestrictionGY.lean`, superseded) | **proved** (standard axioms); `RestrictionSel` itself not yet in Lean |
+| **Selberg weights**: `|λ_d| ≤ 1`, `y_m = μ(m)/(φ(m)G(R))`, `∑ λλ/[d₁,d₂] = 1/G(R)`, and the mean `∑_{n≤N} β_R(n) ≤ N + R³` (Green–Tao's Lemma 4.1): the first steps toward `RestrictionSel` | `SelbergMean.lean` | **proved** (standard axioms) |
 | **Lemma P on the major arcs** with `L`-smooth denominators (including `ξ = 0` and `|ξ| ≤ D/Y`), from Mathlib's prime number theorem in progressions | `LemmaPZero.lean`, `LemmaPMajor.lean` | **proved** (standard axioms) |
 | **What is left**: `targetR_of_Sel_minor : RestrictionSel → LemmaPMinor → MainTheorem gammaR` (Green–Tao's restriction estimate for the Selberg majorant and the minor-arc part of Lemma P) | `LemmaPMajor.lean` | **proved** (standard axioms); the two hypotheses open |
 

@@ -169,3 +169,7 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.selBeta_prime
 #print axioms RamseyGoldbach.restrictionR_of_Sel
 #print axioms RamseyGoldbach.targetR_of_Sel_minor
+#print axioms RamseyGoldbach.abs_selLam_le_one
+#print axioms RamseyGoldbach.selY_eq
+#print axioms RamseyGoldbach.sum_selLam_lcm
+#print axioms RamseyGoldbach.sum_selBeta_le

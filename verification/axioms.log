@@ -163,3 +163,7 @@ TR.targetR : TargetR
 'RamseyGoldbach.selBeta_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.restrictionR_of_Sel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.targetR_of_Sel_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.abs_selLam_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.selY_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.sum_selLam_lcm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.sum_selBeta_le' depends on axioms: [propext, Classical.choice, Quot.sound]
