@@ -157,3 +157,5 @@ TR.targetR : TargetR
 'RamseyGoldbach.lemmaP_near_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.totient_mul_of_primes_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.lemmaP_major' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.lemmaP_of_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.targetR_of_GY_minor' depends on axioms: [propext, Classical.choice, Quot.sound]

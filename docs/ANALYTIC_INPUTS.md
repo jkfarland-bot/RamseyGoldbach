@@ -57,6 +57,10 @@ approximation `ξ ≈ a/q`:
   **ineffective**. We see no way around it; it is also why the threshold `X_P` of Lemma P, and hence
   `Z₀`, cannot be computed (`docs/THRESHOLD.md`).
 
+`lemmaP_of_minor : LemmaPMinor → LemmaP` packages this: `LemmaPMinor` asks for the bound only off the
+`L`-smooth major arcs, and `targetR_of_GY_minor : RestrictionGY → LemmaPMinor → MainTheorem gammaR`
+states what is left of the whole theorem.
+
 So Lemma P waits on Siegel–Walfisz (zero-free regions, the explicit formula, Siegel's theorem) in
 Mathlib or a companion library. The parts not depending on it (bounded `q`; Vaughan's identity and the
 Type I/II bounds) can be done first.

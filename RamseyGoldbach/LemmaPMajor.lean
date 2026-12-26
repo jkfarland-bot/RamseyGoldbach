@@ -2,6 +2,7 @@
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
 import RamseyGoldbach.LemmaPZero
+import RamseyGoldbach.RestrictionGY
 
 /-!
 # Lemma P on the major arcs with `L`-smooth denominators
@@ -153,5 +154,54 @@ theorem lemmaP_major (L : ℕ) (hL : 3 ≤ L) {ε D : ℝ} (hε : 0 < ε) (hD : 
     _ ≤ ∑ r ∈ range q, ε * ((X : ℝ) / Q) := sum_le_sum hclass
     _ = ε * ((X : ℝ) / W) := by
         rw [sum_const, card_range, nsmul_eq_mul, hQdef]; push_cast; field_simp
+
+/-! ## Lemma P from its minor-arc part -/
+
+/-- **The minor-arc part of Lemma P**: off the major arcs `|ξ − a/q| ≤ D/Y` with `L`-smooth `q ≤ Q₀`, the sum is at
+most `(2/L) Y`. This is what Vinogradov's estimate and Siegel–Walfisz give (for `ξ` near `a/q` with a prime factor
+`p > L` of `q`, the main term is about `Y/(p − 1) < Y/L`). Not proved here. -/
+def LemmaPMinor : Prop :=
+  ∀ L : ℕ, 3 ≤ L → ∃ Q₀ : ℕ, ∃ D : ℝ, ∃ XP : ℕ, ∀ X : ℕ, XP ≤ X → ∀ b : ℕ, 1 ≤ b → b ≤ WL L →
+    Nat.Coprime b (WL L) → ∀ ξ : ℝ,
+      (∀ q : ℕ, 1 ≤ q → q ≤ Q₀ → (∀ p, p.Prime → p ∣ q → p ≤ L) → ∀ a : ℤ,
+        D < |ξ - (a : ℝ) / q| * ((X : ℝ) / WL L)) →
+      ‖∑ m ∈ range ((X - b) / WL L + 1),
+          (((WL L : ℝ) / (Nat.totient (WL L)))⁻¹ * LambdaL L (WL L * m + b) - 1 : ℝ) * eAdd (m * ξ)‖ ≤
+        (2 / L) * ((X : ℝ) / WL L)
+
+/-- **Lemma P follows from its minor-arc part**: the major arcs are `lemmaP_major`. -/
+theorem lemmaP_of_minor (h : LemmaPMinor) : LemmaP := by
+  intro L hL
+  obtain ⟨Q₀, D, XP₀, hmin⟩ := h L hL
+  set D' := max D 0 with hD'
+  have hε : (0 : ℝ) < 2 / L := div_pos two_pos (by exact_mod_cast (by omega : 0 < L))
+  set s := (Finset.Icc 1 Q₀).filter (fun q => ∀ p ∈ q.primeFactors, p ≤ L) with hs
+  have hmaj : ∀ q ∈ s, ∃ XP : ℕ, ∀ X : ℕ, XP ≤ X → ∀ b : ℕ, 1 ≤ b → b ≤ WL L → Nat.Coprime b (WL L) →
+      ∀ (a : ℤ) (β : ℝ), |β| * ((X : ℝ) / WL L) ≤ D' →
+      ‖∑ m ∈ range ((X - b) / WL L + 1),
+          (((WL L : ℝ) / (Nat.totient (WL L)))⁻¹ * LambdaL L (WL L * m + b) - 1 : ℝ) *
+            eAdd (m * ((a : ℝ) / q + β))‖ ≤ (2 / L) * ((X : ℝ) / WL L) := by
+    intro q hq
+    rw [hs, mem_filter, mem_Icc] at hq
+    exact lemmaP_major L hL hε (le_max_right _ _) hq.1.1
+      (fun p hp hpq => hq.2 p (Nat.mem_primeFactors.mpr ⟨hp, hpq, by omega⟩))
+  choose! XPq hXPq using hmaj
+  refine ⟨max XP₀ (s.sup XPq), fun X hX b hb1 hbW hcop ξ => ?_⟩
+  have hX0 : XP₀ ≤ X := (le_max_left _ _).trans hX
+  by_cases hfar : ∀ q : ℕ, 1 ≤ q → q ≤ Q₀ → (∀ p, p.Prime → p ∣ q → p ≤ L) → ∀ a : ℤ,
+      D < |ξ - (a : ℝ) / q| * ((X : ℝ) / WL L)
+  · exact hmin X hX0 b hb1 hbW hcop ξ hfar
+  · push Not at hfar
+    obtain ⟨q, hq1, hqQ, hqL, a, hclose⟩ := hfar
+    have hqs : q ∈ s := by
+      rw [hs, mem_filter, mem_Icc]
+      exact ⟨⟨hq1, hqQ⟩, fun p hp => hqL p (Nat.prime_of_mem_primeFactors hp) (Nat.dvd_of_mem_primeFactors hp)⟩
+    have hXq : XPq q ≤ X := (Finset.le_sup hqs).trans ((le_max_right _ _).trans hX)
+    have := hXPq q hqs X hXq b hb1 hbW hcop a (ξ - a / q) (hclose.trans (le_max_left _ _))
+    rwa [show (a : ℝ) / q + (ξ - a / q) = ξ by ring] at this
+
+/-- The improved target from the majorant restriction estimate and the minor-arc part of Lemma P. -/
+theorem targetR_of_GY_minor (hGY : RestrictionGY) (hmin : LemmaPMinor) : MainTheorem gammaR :=
+  targetR_of_GY hGY (lemmaP_of_minor hmin)
 
 end RamseyGoldbach
