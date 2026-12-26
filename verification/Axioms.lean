@@ -28,3 +28,6 @@ open RamseyGoldbach
 #print axioms Sparse.mean_sq_sub_one
 #print axioms Sparse.measure_nconv_gt_two_le
 #print axioms Sparse.mean_abs_sub_one_le
+#print axioms sum_cube_le
+#print axioms s3_le
+#print axioms energyRatio_le_exp_s3Bound
