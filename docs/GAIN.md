@@ -27,3 +27,17 @@ where Π(L) = ∏_{3 ≤ l ≤ L prime} (1 − 2/l). This gives **γ_R ≥ 6.889
 - Theorem W itself: the method gives `m + c'`, against the expected `min(1, 2m) − o(1)`. The remaining loss is structural (CONJ FI in the note, s.8).
 - A Mertens-quality lower bound for Π in Lean (factor about 4 through a smaller `L₁`).
 - Keeping more of `Π c'/2` by shrinking `Kpop` (the popularity level); at most another factor 1.1.
+
+## The true density: a search for bad colourings
+
+The proved range is `1/3 + 6.9·10⁻⁸ ≤ θ₃ ≤ 1/2`. To see where `θ₃` really lies we searched, by
+simulated annealing, for 3-colourings of the primes up to `N = 6000` and `N = 20000` that leave as many
+even numbers in `[N/2, N]` uncovered as possible (a finite proxy for the lower density; not a proof).
+
+* The colouring by `p mod 12` covers 0.4997 (N = 6000) and 0.4999 (N = 20000) of those even numbers,
+  and is a local minimum: annealing started from it recoloured no prime.
+* Random starting colourings stayed at coverage 1.0.
+* Nothing below 1/2 was found.
+
+This is consistent with `θ₃ = 1/2`, so the proved gain is far from the truth. The gap is in the
+method (Theorem W's constant and Π(L₁) in Lemma M), not in an example.
