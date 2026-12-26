@@ -1,0 +1,64 @@
+# RamseyGoldbach
+
+Lean 4 / Mathlib formalization of the **3-colour Ramsey–Goldbach theorem**:
+
+> For every colouring of the primes with three colours `C₁, C₂, C₃`, the set `⋃ᵢ (Cᵢ + Cᵢ)` of even numbers that
+> are a sum of two primes of the same colour has lower density at least `1/3 + γ` among the even numbers, with
+> `γ = Π(L₁) c'/4 > 0` (certified in the source note as `γ ≥ 1.086599 · 10⁻¹⁰`), uniformly in the colouring.
+
+Source: research note `NOTE_THETA3_v1_1` (Farland, 25 Dec 2026; produced with AI assistance, not yet refereed).
+The baseline is `1/3`, the truth is at most `1/2`, and the statement fails for a single colour class.
+
+## Status
+
+| Result | File | Status |
+|---|---|---|
+| Ceiling `θ₃ ≤ 1/2` (colouring by `p mod 4`) | `Ceiling.lean` | **proved** |
+| The single-class form is false (colouring by `p mod 3`) | `SingleClass.lean` | **proved** |
+| Residue model; monochromatic prime sums land in covered classes (`θ_k ≤ m_k(M)` direction) | `Residue.lean` | **proved** |
+| `m₃(12) = 1/2` (exhaustive kernel check) | `SmallModuli.lean` | **proved** |
+| Main Theorem ⇒ union form; non-vacuity bounds `γ ≤ 1/6`, `c ≤ 1/6` | `Statements.lean` | **proved** |
+| Main Theorem, union form, Theorem T, the analytic inputs (R) and Lemma P | `Statements.lean` | **stated** |
+| Theorem T (prime-free core: `inf_M m₃(M) > 1/3`) | — | roadmap below |
+| `Target`: (R) ∧ Lemma P ⇒ Main Theorem | — | roadmap below |
+
+All proved results use only the standard axioms (`verification/axioms.log`). See `docs/STATEMENT_AUDIT.md`.
+
+### What is assumed
+
+Two inputs from analytic number theory are true theorems in the literature but are not in Mathlib; the project
+states them as named hypotheses and does not assume anything else:
+
+* `RestrictionR`: the `L³` restriction estimate for the primes (Bourgain; Green, *Roth's theorem in the primes*,
+  Thm 2.1; Green–Tao, Prop 4.2).
+* `LemmaP`: Fourier uniformity of `Λ` in reduced classes mod a fixed `W` (Siegel–Walfisz and Vinogradov's minor-arc
+  bound; proved in the note, §4.2).
+
+## Roadmap
+
+**Phase 2: Theorem T (prime-free, no hypotheses).** In order:
+1. Fourier analysis on `ZMod n`: Plancherel, convolution, the fourth-moment facts (F1)–(F3).
+2. The weight `ν = 1_U |G|/|U|` on a sparse group (all prime factors `> L`): `η = ∏(1 + u_l³) - 1` and its bound.
+3. Lemma E-pop and the reflection inequality Lemma R-pop (exact algebra).
+4. Lemma V (variance of the three-weight average).
+5. Theorem W, the weak sparse Kneser theorem `μ(C_{K₀}(A)) ≥ m + c'` for `L ≥ L₀`.
+6. Lemma M (box mixture for the smooth part) and Proposition 3.6 (robust popular form).
+7. Theorem T: first `∃ c > 0, TheoremT c`, then the explicit constant.
+
+**Phase 3: transference.** Lemma K (positive-definite kernels), Lemma TR (transference–regularity), assembly:
+`Target`.
+
+## Build
+
+```
+lake exe cache get
+lake build
+lake env lean verification/Axioms.lean
+```
+
+Toolchain `leanprover/lean4:v4.38.0-rc2`, Mathlib `e7d43ba`.
+
+## AI-assistance disclosure
+
+The Lean code and documentation were written with AI assistance (Claude, Anthropic), directed by Joseph S. Farland
+(ORCID 0009-0007-6809-804X).
