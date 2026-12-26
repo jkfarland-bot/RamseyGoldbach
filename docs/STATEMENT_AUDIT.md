@@ -178,3 +178,40 @@ No `sorry`, `admit`, `axiom` or `native_decide` in the sources.
 | `sum_bad_betaK_le` | (d) | bound `2e^{-Aρ²}(2+4T)²/(∑w)²` for `S' ⊆ S`, `T' ≥ 2T` (the square costs `ρ → ρ/2` and a second factor `∑w`). Lemma TR will choose `A` so that this is `≤ ρ` |
 | `one_sub_hatK_le`, `one_sub_hatK_add_le` | (d) "hence" and the Lipschitz step of TR Step 2 | `1-β̂(θ) ≤ 2(πρ + mass off the Bohr set)`; `1-β̂(ξ+η) ≤ 2(1-β̂(ξ)) + 4π(|η|/M)∑β|t|` |
 | `sum_betaK_absZ_le`, `sum_betaK_exp_sub_one_le`, `sum_tail_betaK_le` | (e) and Step 3 (3) | explicit constants: `4T(2+4T)/∑w`, `8T(2+8T)(2+4T)/(T'(∑w)²)`, `2e^{-V/(4T)}(2+4T)/∑w` |
+
+### PR 19: Lemma TR, Steps 1 and 2 (`RestrictionGrid.lean`, `TRSetup.lean`, `TRMajorant.lean`, `TRSpectrum.lean`)
+
+| Lean | Note (s.4.2) | Check |
+|---|---|---|
+| `restriction_grid (hR : RestrictionR)`: `∑_{k<N'} ‖S_f(k/N')‖³ ≤ C N' X²` for `X² ≤ N'`, `C = 4 max C₃ 0 + 16384` | (R) used on a discrete set of frequencies | **new step** (the note works on `ℝ/ℤ`). Proof: `S_f` is `4πX²`-Lipschitz (`∑_{p≤X} log p ≤ 2X` from `primorial_le_four_pow`), so each grid value is controlled by the integral over its cell plus a Lipschitz error `≤ 4Λ³/N'²`. Only consumes the stated integral (R) |
+| `iota t = W·t`, `proj : ZMod (W M') → ZMod M'`, `ch_iota_mul` | the progression `b + Wℤ` and the frequency `ξ/W` | `ch(ι t · ξ) = ch(t · proj ξ)` is the identity behind `(sm β f)^ = f̂ · β̂∘proj` (`ft_sm`) |
+| `sm β f x = ∑_t β(t) f(x − ι t)` | `f ⋆ β_W` (smoothing along `Wℤ`) | matches; `sum_sm`, `sm_shift_le/ge` (log-Lipschitz with `ω` from Lemma K), `sum_mul_sm` (symmetry for even `β`) |
+| `lamG L X n = Λ'(n.val)·1[n.val ≤ X]`, `varpi W = W/φ(W)` | `Λ'` on `[1, X]`, `ϖ` | matches; since `X < W M'` there is no wrap-around (`val_add_iota`) |
+| `FibreUniform W L X B`: for `1 ≤ b < W` coprime and every real `ξ`, `‖∑_{m ≤ (X−b)/W} (ϖ⁻¹Λ'(Wm+b) − 1) e(mξ)‖ ≤ B` | Lemma P | **same shape as `LemmaP`** at `W = W_L`, `B = (2/L)(X/W)` (the bridge `LemmaP → FibreUniform` is one line and comes with the assembly). `ft_gb` shows the fibre transform on `ZMod M'` is this sum at `ξ = −ξ'.val/M'` |
+| `sm_lamG_le`: `sm β Λ' ≤ ϖ(1 + β(0)B)` (hyps: primes of `W` are `≤ L`, `2 ≤ W ≤ X < W M'`, `B ≥ 0`) | Step 1, upper majorant | matches; non-coprime fibres are `0` because `Λ'` vanishes there |
+| `sm_lamG_ge`: on a coprime fibre, away from the ends (`V ≤ n/W`, `n/W + V ≤ (X−b)/W`), `ϖ(1 − ∑_{|t|>V} β − β(0)B) ≤ sm β Λ'` | Step 1, lower bound | matches; the hypothesis `hVM` is not needed by the proof (harmless extra assumption, will be dropped) |
+| `sum_norm_ft_cube_le`: `∑_ξ ‖f̂(ξ)‖³ ≤ C N X²` on `ZMod N` for `F` on primes `≤ X`, `|F| ≤ log`, `X² ≤ N`, `2 ≤ X` | (R) on the group | via `ft_liftG` (`f̂(ξ) = S_F((−ξ).val/N)`) and `restriction_grid` |
+| `norm_ft_sub_le`: `‖f̂(ξ) − f̂(ξ')‖ ≤ 2πX(|ξ−ξ'|/N)∑|F|` | Step 2 Lipschitz | matches |
+| `exists_net`, `net_card_le`: a maximal `2r`-separated subset of `Spec_κ` covers it at distance `2r`; with `r = ⌊κN/(8πX)⌋`, `∑|f_j| ≤ 2X`, (R) for each of the 3 functions: `|Net| ≤ 192πC/κ⁴` | Step 2: `|Spec net| ≪ C/κ⁴` | matches, explicit constant (the plan had `384π`; the disjoint-ball count gives `192π`). `0 < κ ≤ 1`, `1 ≤ X` |
+
+### PR 20: Lemma TR Steps 3–7, the constants, and `target : Target`
+
+The analytic inputs enter only through the two named hypotheses of `Target` (`RestrictionR`, `LemmaP`, audited in PR 1). `#check (target : Target)` and `#print axioms target` (propext, Classical.choice, Quot.sound) are in `verification/axioms.log`.
+
+| Lean | Note (s.4.2–s.5) | Check |
+|---|---|---|
+| `energy_step`, `Zbound`, `Zbound_mu` | Step 3: `‖g − s‖² ≤ ‖g‖² − ‖s‖² + 2Z⟨s,f⟩` | matches; `Z` is bounded with the level constants of `TRLevel` (`μ ≤ Z_w/T`, `muL d A n = e^{-1-Adπ²/n²}/n^d`) |
+| `claimU`, `claimU_level` | Claim U: `|f̂(ξ)|(1 − β̂'(ξ)) ≤ 2κX` | matches, explicit constant |
+| `Sseq`, `exists_level` | the iteration `S_{i+1} = S_i ∪ proj(Net_i)` and the energy pigeonhole | some `i < I` has `∑_j‖s_{i+1,j} − s_{i,j}‖² ≤ (4/I + 8ζ)ϖX` |
+| `dirichlet`, `bohr_card`, `exists_k₀_B` | Step 4: `k₀ ≤ n^{|S|}`, Bohr set `B`, `|B| ≥ (H+1)/n^{|S|}` | matches |
+| `stab_shift` | (‡): `e^{-ε_S} s(x) ≤ s(x + Qm)` on the local Bohr set | `ε_S = 1/1000` fixed |
+| `GoodAt`, `card_badP_small`, `card_good_ge` | Step 5: all but `δX` of the `P₀` have `≥ (1−ε₀)φ(Q)` good units | `ε_G = 10⁻⁶` fixed; uses `ϖ(W)φ(Wk₀) = Wk₀` when the primes of `k₀` divide `W` (`varpi_mul_totient`) |
+| `tr1_level` | Step 6 (TR1): `τ r_Q(N) ≤ monoCount` ⇒ `τhX/(24Q₀) ≤ ∑_j s⋆s(N)` | colour of a unit `u` = first `j` with `s_j(p_u) ≥ (1−2δ)ϖ/3` (`colourOf`); margin `(e^{-ε_S}·0.98/3)² − 4√ε_G − ε_G ≥ 1/12` (`margin_ge`); `r_Q(2y)ϖ² ≥ Q/2` (`rQ_mul_varpi_sq_ge`) |
+| `tr2_level` | Step 7 (TR2) | at most `δX` points with `|f⋆f − s⋆s| > c*X` |
+| `tr_fixed` | Lemma TR at scale `X` | conclusion: `∃ i < I, θ((1−3δ)X − 1)(1 − 2/W) − δX ≤ #{N < 2X even : c*_i X ≤ ∑_j f_j⋆f_j(N)}`. The prime-free core enters as the hypothesis `hcore` (density `θ` of even classes mod `W k₀` with `τ_f(Q₀) r_Q ≤ monoCount`), discharged in `target` by `hcore_of_prop36`. All hypotheses on `X` are explicit size conditions |
+| `TRPar`, `exists_TRPar` | the choice of constants | every inequality used is a field; `exists_TRPar` builds them level by level (`ldseq`), the only non-explicit choice being `(A, n_B)` from `exists_A_n` (`e^{-Aρ²}/μ² ≤ ε` via `x^k/k! ≤ e^x`) |
+| `hcore_of_prop36` | Prop 3.6 applied at `Q = W_L k₀` | `Q = (W_{L₁} s)(R r)` with `k₀ = s r` split at `L₁` and `W_L = W_{L₁} R` (`WL_split`); `D = W_{L₁}(K+1)`, so `τ = tauD D` depends only on the level |
+| `fcol`, `colourParts_fcol`, `sum_rconv_fcol_le` | `f_j = Λ'·1[col = j]` and `∑_j f_j⋆f_j(N) ≤ log²N · r_mono(N)` | on `ZMod (W M')` with `2X < W M'`, so `a + b ≡ N` forces `a + b = N` |
+| `target : Target` | Main Theorem from (R) and Lemma P | `δ = δ'/10`, `M' = X²`, `X = ⌊Z/2⌋`, `L` large in terms of the constants and `4/δ'`, `c = min_{i<I} c*_i / 2`. `c` and `Z₀` do not depend on the colouring. Uses Lemma P at the single `L` chosen |
+
+Note on elaboration: `attribute [local irreducible] PiL L1` in `TRMain.lean` stops Lean from trying to evaluate `Π(L₁)` (a product over the primes up to `1.86·10²³`) during some definitional checks on strict inequalities. It changes no statement.

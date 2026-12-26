@@ -110,3 +110,35 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.Kernel.sum_betaK_exp_sub_one_le
 #print axioms RamseyGoldbach.Kernel.sum_tail_betaK_le
 #print axioms RamseyGoldbach.Kernel.one_sub_hatK_add_le
+
+-- PR 19: Lemma TR, Steps 1 and 2
+#print axioms RamseyGoldbach.restriction_grid
+#print axioms RamseyGoldbach.TR.ft_sm
+#print axioms RamseyGoldbach.TR.sm_shift_le
+#print axioms RamseyGoldbach.TR.sm_shift_ge
+#print axioms RamseyGoldbach.TR.sum_mul_sm
+#print axioms RamseyGoldbach.TR.ft_inversion
+#print axioms RamseyGoldbach.TR.norm_conv_betaK_le
+#print axioms RamseyGoldbach.TR.ft_gb
+#print axioms RamseyGoldbach.TR.gb_conv_le
+#print axioms RamseyGoldbach.TR.sm_lamG_le
+#print axioms RamseyGoldbach.TR.sm_lamG_ge
+#print axioms RamseyGoldbach.TR.sum_norm_ft_cube_le
+#print axioms RamseyGoldbach.TR.norm_ft_sub_le
+#print axioms RamseyGoldbach.TR.exists_net
+#print axioms RamseyGoldbach.TR.card_mul_le_sum
+#print axioms RamseyGoldbach.TR.net_card_le
+#print axioms RamseyGoldbach.TR.energy_step
+#print axioms RamseyGoldbach.TR.claimU_level
+#print axioms RamseyGoldbach.TR.exists_level
+#print axioms RamseyGoldbach.TR.exists_k₀_B
+#print axioms RamseyGoldbach.TR.stab_shift
+#print axioms RamseyGoldbach.TR.card_badP_small
+#print axioms RamseyGoldbach.TR.tr1_level
+#print axioms RamseyGoldbach.TR.tr2_level
+#print axioms RamseyGoldbach.TR.tr_fixed
+#print axioms RamseyGoldbach.TR.exists_TRPar
+#print axioms RamseyGoldbach.TR.hcore_of_prop36
+#print axioms RamseyGoldbach.TR.sum_rconv_fcol_le
+#print axioms RamseyGoldbach.TR.target
+#check (RamseyGoldbach.TR.target : RamseyGoldbach.Target)
