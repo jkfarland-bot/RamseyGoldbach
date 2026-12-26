@@ -17,3 +17,7 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.Fourier.energy_eq
 #print axioms reflection_ineq
 #print axioms RamseyGoldbach.Fourier.ft_unitInd
+#print axioms unitEnergy_prod
+#print axioms unitEnergy_mul
+#print axioms unitPairs_primePow
+#print axioms unitEnergy_primePow

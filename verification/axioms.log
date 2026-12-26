@@ -13,3 +13,7 @@
 'RamseyGoldbach.Fourier.energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.reflection_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.Fourier.ft_unitInd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.unitEnergy_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.unitEnergy_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.unitPairs_primePow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.unitEnergy_primePow' depends on axioms: [propext, Classical.choice, Quot.sound]
