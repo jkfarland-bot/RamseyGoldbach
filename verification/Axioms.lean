@@ -190,3 +190,8 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.duality_core
 #print axioms RamseyGoldbach.gtProp47_of_41
 #print axioms RamseyGoldbach.targetR_of_GT41_minor
+#print axioms RamseyGoldbach.sqrt_qfN_sum_le
+#print axioms RamseyGoldbach.card_level_le
+#print axioms RamseyGoldbach.dyadic_step
+#print axioms RamseyGoldbach.gtProp41_of_42set
+#print axioms RamseyGoldbach.targetR_of_GT42set_minor

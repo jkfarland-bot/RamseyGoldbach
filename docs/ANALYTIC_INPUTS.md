@@ -96,3 +96,13 @@ done by hand at `p = 3`, `q = 3/2`. So the remaining hypothesis can be taken to 
 proof is the core of Proposition 4.1: the estimate (4.2) for sets `B` (smooth cutoff, Poisson summation, the
 counting (4.4)–(4.5), divisor moments) and the dyadic step (4.2) ⇒ (4.1). The arithmetic it uses (expansion,
 `|w(q)| ≪ q^{ε−1}`, `β_R ≪ N^ε` via `β_R(n) ≤ R τ(n)²`) is already proved.
+
+**Update (SelbergDyadic.lean).** The dyadic step is proved: `gtProp41_of_42set : GTProp42set → GTProp41`, where
+`GTProp42set` is (4.2) at `ε = 1/6`: for `‖f‖ ≤ 1`, `N⁻¹∑_{n≤N} ‖∑_{b<N} f(b)e(bn/N)‖² β_R(n) ≤ C |supp f|^{7/6}`.
+The proof (`dyadic_step`, any weight `β ≥ 0`) normalises by `M = (∑‖f‖^{3/2})^{2/3}`, splits `f` into level
+pieces `2^{-(j+1)} < ‖f(b)‖/M ≤ 2^{-j}` (each has support `≤ 2^{3(j+1)/2}`), and sums the pieces with the weighted
+Minkowski inequality `√Q(∑F_j) ≤ ∑√Q(F_j)`; the series is geometric with ratio `2^{-1/8}`, giving constant
+`C·(2^{7/8}/(1−2^{−1/8}))²`. So the theorem now rests on
+`targetR_of_GT42set_minor : GTProp42set → LemmaPMinor → MainTheorem gammaR`: Green–Tao's set estimate (4.2) and
+the minor-arc part of Lemma P. What is left of (R) is the analytic core of (4.2): smooth cutoff, Poisson
+summation, the counting (4.4)–(4.5) and divisor moments.
