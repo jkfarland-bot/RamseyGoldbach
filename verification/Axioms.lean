@@ -23,3 +23,8 @@ open RamseyGoldbach
 #print axioms unitEnergy_primePow
 #print axioms energyRatio_eq_prod
 #print axioms energyRatio_le_exp
+#print axioms Sparse.mean_nu
+#print axioms Sparse.mean_nconv_nu_sq
+#print axioms Sparse.mean_sq_sub_one
+#print axioms Sparse.measure_nconv_gt_two_le
+#print axioms Sparse.mean_abs_sub_one_le

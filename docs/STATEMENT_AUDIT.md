@@ -27,3 +27,14 @@ Every definition in `RamseyGoldbach/` compared line by line with `NOTE_THETA3_v1
 
 `verification/axioms.log`: every proved theorem uses only `propext`, `Classical.choice`, `Quot.sound`.
 No `sorry`, `admit`, `axiom` or `native_decide` in the sources.
+
+## SparseWeight.lean (fact F1)
+
+| Lean | Paper | Check |
+|---|---|---|
+| `nu N x = if IsUnit x then N/φ(N) else 0` | `ν = 1_U · N/φ(N)` on `ZMod N` | matches; `NeZero N` so `N ≥ 1` |
+| `nconv f g z = N⁻¹ ∑ₓ f x g(z-x)` | normalised convolution `(f⋆g)(z) = 𝔼ₓ f(x)g(z-x)` | matches |
+| `mean_nu : 𝔼ν = 1` | mean of `ν` is 1 | non-vacuous: holds for every `N ≥ 1` |
+| `mean_sq_sub_one : 𝔼(ν⋆ν-1)² = energyRatio N - 1` | (F1) `𝔼(ν⋆ν-1)² = η` | `energyRatio N = ∏(1+(p-1)⁻³)` by `energyRatio_eq_prod`; `N=2`: `η = 1` (`ν⋆ν` = 0 or 2 on `ZMod 2`) |
+| `measure_nconv_gt_two_le` | `μ{ν⋆ν > 2} ≤ η` | Chebyshev, strict `>` as in the note |
+| `mean_abs_sub_one_le` | `𝔼|ν⋆ν-1| ≤ √η` | Cauchy–Schwarz |
