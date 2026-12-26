@@ -164,3 +164,17 @@ No `sorry`, `admit`, `axiom` or `native_decide` in the sources.
 | `rcore`: `≥ 1/3 + pp c'/2 − 2001 ε₀ − τ|R| − η^{1/2} − η − e₆` | Step 5 | the `(2/3)ε₀` of `(**)` and `1000(1+c')ε₀` of bad fibres are bounded by `2001ε₀` |
 | `Prop36`: `Q = W·Q₂`, `W.Coprime Q₂`, `4 ∣ W ≤ D`, primes of `W` `≤ L₁`, of `Q₂` `> L₁`; `Γ` units with `(1−ε₀)φ(Q) ≤ |Γ|`; `g : ZMod Q → Fin 3` | Proposition 3.6 | the note's "`W` = the `L₁`-smooth part" is replaced by the equivalent prime conditions. `g` is total but only read on `Γ`. Constants `eps0 = Π(L₁)c'K₀/128`, `Kpop = Π(L₁)c'/16`, `tauD D = K/(2D)` exactly as in the note. Conclusion: `(1/3 + γ)|E_Q| ≤ #{c ∈ E_Q : τ(D) r_Q(c) ≤ monoCount Γ g c}`, with `monoCount` = ordered pairs `(u,u') ∈ Γ²`, `u+u' = c`, `g u = g u'`, and `r_Q(c)` = ordered unit pairs. Matches |
 | `prop36 : Prop36` | | needs only `Π(L₁) ≥ 10⁻¹⁴` (`PiL_L1_ge`): margin `0.2187 Π c' ≥ 3.3·10⁻²¹` against errors `≤ 1.1·10⁻²¹` (`gain_arith`) |
+
+### PR 18: Lemma K (`Kernel.lean`)
+
+| Lean | Note (s.4.1) | Check |
+|---|---|---|
+| `absZ t`, `nrm x = absZ x / M`, `ssq x = sin²(π·vma(x)/M)` on `ZMod M` | `|t|`, `‖θt‖`, `sin²(πθt)` on `ℤ` | **setting changed**: the transfer will run on a cyclic group `ZMod M` with `M` much larger than the support (no wrap-around), so all sums are finite. A frequency `θ ∈ ℝ/ℤ` becomes `θ/M` with `θ ∈ ZMod M`, and `‖θt‖ = nrm (θ * t)` |
+| `wK S A T t = exp(-|t|/T - A ∑_{θ∈S} ssq(θt))` | `w(t)` | same formula |
+| `betaK = (w ⋆ w)/(∑ w)²` | `β = w/∑w` | **deviation**: the convolution square. Then `β̂ = ŵ²/(∑w)² ≥ 0` (`ft_betaK`, `hatK_nonneg`) with no Jacobi–Anger / Bessel step, which was the one non-blind line of the note's proof |
+| `betaK_pos`, `betaK_neg`, `sum_betaK` | (a) | matches |
+| `ft_betaK`, `hatK_nonneg`, `hatK_le_one`, `sum_hatK`, `betaK_zero_le`, `Zw_ge` | (b), (K0) | `∑_ξ β̂(ξ) = M β(0)` is the discrete `∫β̂ = β(0)`. `β(0) ≤ 1/∑w`. `Zw_ge` is the Dirichlet box bound with a free box count `n` (the note fixes `n = ⌈2√d/ρ⌉`), stated for `1 ≤ T`, `2T ≤ M` |
+| `betaK_shift`, `betaK_shift_ge` with `omegaK k = |k|/T + πA∑‖θk‖` | (c) | same `ω`; passes from `w` to `w⋆w` termwise |
+| `sum_bad_betaK_le` | (d) | bound `2e^{-Aρ²}(2+4T)²/(∑w)²` for `S' ⊆ S`, `T' ≥ 2T` (the square costs `ρ → ρ/2` and a second factor `∑w`). Lemma TR will choose `A` so that this is `≤ ρ` |
+| `one_sub_hatK_le`, `one_sub_hatK_add_le` | (d) "hence" and the Lipschitz step of TR Step 2 | `1-β̂(θ) ≤ 2(πρ + mass off the Bohr set)`; `1-β̂(ξ+η) ≤ 2(1-β̂(ξ)) + 4π(|η|/M)∑β|t|` |
+| `sum_betaK_absZ_le`, `sum_betaK_exp_sub_one_le`, `sum_tail_betaK_le` | (e) and Step 3 (3) | explicit constants: `4T(2+4T)/∑w`, `8T(2+8T)(2+4T)/(T'(∑w)²)`, `2e^{-V/(4T)}(2+4T)/∑w` |
