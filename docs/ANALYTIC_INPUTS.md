@@ -213,3 +213,6 @@ MainTheorem gammaR`, and in fact on its minor arcs: `targetR_of_minor : LemmaPMi
 `Λ_{>V} = μ_{≤U} * log − μ_{≤U} * Λ_{≤V} * ζ + μ_{>U} * Λ_{>V} * ζ`, a ring identity from `μ * ζ = 1` and
 `Λ * ζ = log`. Next: the Type I bound for the first two terms and the Type II (bilinear, Cauchy–Schwarz) bound for
 the third, then Vinogradov's `∑_{n≤X} Λ(n)e(nα) ≪ (X q^{-1/2} + X^{4/5} + (Xq)^{1/2}) log⁴ X`.
+Step 2 is proved too (`TypeI.lean`): `‖∑_{m<M} e(mθ)‖ ≤ min(M, 1/(2‖θ‖))` (`norm_geom_eAdd_le_card`,
+`norm_geom_eAdd_le_dist`, via `‖e(θ) − 1‖ = 2|sin πθ| ≥ 4‖θ‖`). Next: `∑_{d≤U} min(X/d, 1/‖dα‖) ≪ (X/q + U + q) log(qX)`
+for `|α − a/q| ≤ 1/q²`, then the Type I and Type II sums.

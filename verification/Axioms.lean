@@ -257,3 +257,8 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.truncLe_add_truncGt
 #print axioms RamseyGoldbach.vaughan
 #print axioms RamseyGoldbach.vaughan_apply
+#print axioms RamseyGoldbach.norm_eAdd_sub_one
+#print axioms RamseyGoldbach.four_dist_le_norm_eAdd_sub_one
+#print axioms RamseyGoldbach.norm_geom_eAdd_le
+#print axioms RamseyGoldbach.norm_geom_eAdd_le_card
+#print axioms RamseyGoldbach.norm_geom_eAdd_le_dist

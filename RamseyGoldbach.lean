@@ -76,5 +76,6 @@ import RamseyGoldbach.SelbergCount
 import RamseyGoldbach.SmallQ
 import RamseyGoldbach.WithR
 import RamseyGoldbach.Vaughan
+import RamseyGoldbach.TypeI
 import RamseyGoldbach.LemmaPZero
 import RamseyGoldbach.LemmaPMajor
