@@ -48,8 +48,8 @@ theorem BoxSys.sum_rho_diag (S : BoxSys R) {c b₀ : R} (hb₀ : IsUnit b₀) (h
     have hxu := (mem_unitsF R).mp hx
     by_cases hxx : x + x = c
     · have : c - x = x := by rw [← hxx]; ring
-      rw [if_pos hxx, this, S.diag x hxu]; ring
-    · rw [if_neg hxx, S.offdiag x (c - x) b₀ hb₀ (by rw [add_sub_cancel, hc])
+      rw [ite_eq_left hxx, this, S.diag x hxu]; ring
+    · rw [ite_eq_right hxx, S.offdiag x (c - x) b₀ hb₀ (by rw [add_sub_cancel, hc])
         (fun h => hxx ((eq_sub_iff_add_eq).mp h)), zero_mul]
   · intro x _ hx
     have hxu : ¬ IsUnit x := fun h => hx ((mem_unitsF R).mpr h)
@@ -216,7 +216,7 @@ theorem step1 (S : BoxSys R) (col : R → ZMod N → Fin 3) {c : R} (hc : c ∈ 
   have hpt : ∀ z, I z ≤ if z ∈ covSet col c then nconv (nu N) (nu N) z else 0 := fun z => by
     by_cases hz : CovR col c z
     · have : z ∈ covSet col c := by simp [covSet, hz]
-      rw [if_pos this]
+      rw [ite_eq_left this]
       calc I z ≤ K * ∑ b, rho S.w S.B b (c - b) * nconv (nu N) (nu N) z :=
             mul_le_mul_of_nonneg_left (sum_le_sum fun b _ => mul_le_mul_of_nonneg_left
               (sum_nconv_fib_le col b (c - b) z) (S.rho_nonneg' _ _)) hK.le
@@ -225,7 +225,7 @@ theorem step1 (S : BoxSys R) (col : R → ZMod N → Fin 3) {c : R} (hc : c ∈ 
             show K * (1 / K * _) = _
             field_simp
     · have : z ∉ covSet col c := by simp [covSet, hz]
-      rw [if_neg this]
+      rw [ite_eq_right this]
       apply le_of_eq
       simp only [I]
       rw [sum_eq_zero, mul_zero]
@@ -243,9 +243,9 @@ theorem step1 (S : BoxSys R) (col : R → ZMod N → Fin 3) {c : R} (hc : c ∈ 
     calc ∑ z ∈ covSet col c, I z + ∑ z ∈ univ.filter (fun z => z ∉ covSet col c), I z
         ≤ ∑ z ∈ covSet col c, nconv (nu N) (nu N) z + 0 := by
           gcongr with z hz z hz
-          · have := hpt z; rwa [if_pos hz] at this
+          · have := hpt z; rwa [ite_eq_left hz] at this
           · refine sum_nonpos fun z hz => ?_
-            have := hpt z; rwa [if_neg (mem_filter.mp hz).2] at this
+            have := hpt z; rwa [ite_eq_right (mem_filter.mp hz).2] at this
       _ = _ := add_zero _
   have h2 := mean_restrict_nconv_nu_le (N := N) (covSet col c)
   linarith
@@ -504,12 +504,12 @@ theorem core (S : BoxSys R) (hk : S.k₀ = 2) (hpp : 0 ≤ S.pp) (col : R → ZM
     rw [← sum_filter_add_sum_filter_not U (fun x => ∃ j, 23 / 24 < mean (fib col j x))]
     have h1 : ∑ x ∈ H, f x ≥ ∑ x ∈ H, -e6 N := sum_le_sum fun x hx => by
       have := fibre_bound col hN6 he hv x
-      rwa [if_pos (mem_filter.mp hx).2] at this
+      rwa [ite_eq_left (mem_filter.mp hx).2] at this
     have h2 : ∑ x ∈ U.filter (fun x => ¬ ∃ j, 23 / 24 < mean (fib col j x)), f x ≥
         ∑ x ∈ U.filter (fun x => ¬ ∃ j, 23 / 24 < mean (fib col j x)), cW :=
       sum_le_sum fun x hx => by
         have := fibre_bound col hN6 he hv x
-        rwa [if_neg (mem_filter.mp hx).2] at this
+        rwa [ite_eq_right (mem_filter.mp hx).2] at this
     rw [sum_const, nsmul_eq_mul] at h1 h2
     have hcard := card_filter_add_card_filter_not
       (s := U) (fun x => ∃ j, 23 / 24 < mean (fib col j x))

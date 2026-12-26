@@ -132,18 +132,18 @@ theorem rho_pair (x y : R) :
         simp only [ind]
         by_cases h : x = c - t
         · have h' : t = c - x := by rw [h]; ring
-          rw [if_pos h, if_pos h', mul_one]
+          rw [ite_eq_left h, ite_eq_left h', mul_one]
         · have h' : ¬ t = c - x := fun h' => h (by rw [h']; ring)
-          rw [if_neg h, if_neg h', mul_zero]
+          rw [ite_eq_right h, ite_eq_right h', mul_zero]
       simp only [e1]
       rw [sum_comm]
       simp only [sum_ite_eq', mem_unitsF, true_and]
       by_cases hx : IsUnit x
       · simp only [hx, ite_true]
-        rw [sum_congr rfl fun c hc => if_pos ((isUnit_sub_iff I hI1 hc).mpr hx), sum_const,
+        rw [sum_congr rfl fun c hc => ite_eq_left ((isUnit_sub_iff I hI1 hc).mpr hx), sum_const,
           nsmul_one]
       · simp only [hx, ite_false]
-        exact sum_eq_zero fun c hc => if_neg (fun h => hx ((isUnit_sub_iff I hI1 hc).mp h))
+        exact sum_eq_zero fun c hc => ite_eq_right (fun h => hx ((isUnit_sub_iff I hI1 hc).mp h))
     · have : ∀ t c, ind x (c - t) * ind y (c - t) = 0 := fun t c => by
         simp only [ind]; split_ifs with h1 h2 <;> simp_all
       simp [this, hxy]
@@ -179,8 +179,8 @@ theorem margin_pair (hI : I.Nonempty) (x : R) :
       · by_cases h2 : z = c - t <;> simp [h1, h2, hne]
     have h3 : (if x = c - t then (1 : ℝ) else 0) = if t = c - x then 1 else 0 := by
       by_cases h : x = c - t
-      · rw [if_pos h, if_pos (e2.mp h)]
-      · rw [if_neg h, if_neg (fun h' => h (e2.mpr h'))]
+      · rw [ite_eq_left h, ite_eq_left (e2.mp h)]
+      · rw [ite_eq_right h, ite_eq_right (fun h' => h (e2.mpr h'))]
     rw [h12, h3]
     push_cast; ring
   rw [sum_congr rfl inner]
@@ -194,9 +194,9 @@ theorem margin_pair (hI : I.Nonempty) (x : R) :
     rw [sum_comm]
     simp only [sum_ite_eq', mem_unitsF]
     by_cases hx : IsUnit x
-    · rw [sum_congr rfl fun c hc => if_pos ((isUnit_sub_iff I hI1 hc).mpr hx)]
+    · rw [sum_congr rfl fun c hc => ite_eq_left ((isUnit_sub_iff I hI1 hc).mpr hx)]
       simp [hx]
-    · rw [sum_congr rfl fun c hc => if_neg (fun h => hx ((isUnit_sub_iff I hI1 hc).mp h))]
+    · rw [sum_congr rfl fun c hc => ite_eq_right (fun h => hx ((isUnit_sub_iff I hI1 hc).mp h))]
       simp [hx]
   simp_rw [mul_add, sum_add_distrib, ← mul_sum]
   rw [S1, S2]

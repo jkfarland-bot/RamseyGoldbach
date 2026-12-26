@@ -101,7 +101,7 @@ theorem unitMomentNat_mul {m n : ℕ} (hm : m ≠ 0) (hn : n ≠ 0) (h : m.Copri
   haveI : NeZero m := ⟨hm⟩
   haveI : NeZero n := ⟨hn⟩
   unfold unitMomentNat
-  rw [dif_neg (mul_ne_zero hm hn), dif_neg hm, dif_neg hn]
+  rw [dite_eq_right (mul_ne_zero hm hn), dite_eq_right hm, dite_eq_right hn]
   exact unitMoment_mul h k
 
 theorem unitMomentNat_one (k : ℕ) : unitMomentNat k 1 = 1 := by
@@ -144,7 +144,7 @@ theorem momentRatio_primePow {p b : ℕ} (hp : p.Prime) (hb : 0 < b) (j : ℕ) :
   have hp2 := hp.two_le
   have hE := unitMoment_primePow (p := p) hb (j + 1)
   unfold momentRatio unitMomentNat momentLocal
-  rw [dif_neg (pow_ne_zero _ hp.ne_zero), Nat.totient_prime_pow hp hb]
+  rw [dite_eq_right (pow_ne_zero _ hp.ne_zero), Nat.totient_prime_pow hp hb]
   obtain ⟨c, rfl⟩ : ∃ c, b = c + 1 := ⟨b - 1, by omega⟩
   simp only [Nat.add_sub_cancel] at hE ⊢
   generalize unitMoment (ZMod (p ^ (c + 1))) (j + 1) = E at hE ⊢

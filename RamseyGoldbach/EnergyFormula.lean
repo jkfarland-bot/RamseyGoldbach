@@ -25,7 +25,7 @@ theorem unitEnergyNat_mul {m n : ℕ} (hm : m ≠ 0) (hn : n ≠ 0) (h : m.Copri
   haveI : NeZero m := ⟨hm⟩
   haveI : NeZero n := ⟨hn⟩
   unfold unitEnergyNat
-  rw [dif_neg (mul_ne_zero hm hn), dif_neg hm, dif_neg hn]
+  rw [dite_eq_right (mul_ne_zero hm hn), dite_eq_right hm, dite_eq_right hn]
   exact unitEnergy_mul h
 
 theorem unitEnergyNat_one : unitEnergyNat 1 = 1 := by
@@ -63,7 +63,7 @@ theorem energyRatio_primePow {p b : ℕ} (hp : p.Prime) (hb : 0 < b) :
   have hp2 := hp.two_le
   have hE := unitEnergy_primePow (p := p) hb
   unfold energyRatio unitEnergyNat
-  rw [dif_neg (pow_ne_zero _ hp.ne_zero), Nat.totient_prime_pow hp hb]
+  rw [dite_eq_right (pow_ne_zero _ hp.ne_zero), Nat.totient_prime_pow hp hb]
   obtain ⟨c, rfl⟩ : ∃ c, b = c + 1 := ⟨b - 1, by omega⟩
   simp only [Nat.add_sub_cancel] at hE ⊢
   generalize unitEnergy (ZMod (p ^ (c + 1))) = E at hE ⊢

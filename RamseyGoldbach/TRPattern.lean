@@ -22,7 +22,7 @@ theorem abs_sum_mul_le_sqrt {ι : Type*} (B : Finset ι) (a c : ι → ℝ) :
   exact sum_mul_sq_le_sq_mul_sq B a c
 
 theorem pattern_sum {ι : Type*} (B : Finset ι) (s e s' e' : ι → ℝ) {b ϖ ε : ℝ}
-    (hb : 0 ≤ b) (hϖ : 0 ≤ ϖ) (hε : 0 ≤ ε)
+    (hb : 0 ≤ b) (hε : 0 ≤ ε)
     (hs : ∀ t ∈ B, b ≤ s t) (hs' : ∀ t ∈ B, b ≤ s' t)
     (hs2 : ∀ t ∈ B, s t ≤ 2 * ϖ) (hs2' : ∀ t ∈ B, s' t ≤ 2 * ϖ)
     (he : ∑ t ∈ B, e t ^ 2 ≤ ε * ϖ ^ 2 * B.card) (he' : ∑ t ∈ B, e' t ^ 2 ≤ ε * ϖ ^ 2 * B.card) :

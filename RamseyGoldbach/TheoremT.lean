@@ -234,7 +234,7 @@ theorem theoremT_split {M W Q : ℕ} [NeZero M] (hWQ : W * Q = M) (hcop : W.Copr
   obtain ⟨col, hcol⟩ : ∃ col : ZMod W → ZMod Q → Fin 3,
       ∀ b x (h : IsUnit (e.symm (b, x))), col b x = g h.unit :=
     ⟨fun b x => if h : IsUnit (e.symm (b, x)) then g h.unit else 0,
-      fun b x h => by simp only [dif_pos h]⟩
+      fun b x h => by simp only [dite_eq_left h]⟩
   have hcore := core S hk (le_trans hPiL0 hppL) col hQ6 (small_he hQp) (small_hv hQp)
   have herr := small_err hQp (N := Q)
   -- the even classes
@@ -261,9 +261,9 @@ theorem theoremT_split {M W Q : ℕ} [NeZero M] (hWQ : W * Q = M) (hcop : W.Copr
       unfold coverCount
       refine card_le_card_of_injOn (fun p => e.symm p) ?_ ?_
       · intro p hp
-        simp only [coe_filter, mem_product, mem_univ, and_true, Set.mem_setOf_eq] at hp
+        simp only [coe_filter, mem_product, mem_univ, and_true, Set.mem_ofPred_eq] at hp
         obtain ⟨hp1, b, x, hb, hb', hx, hx', hcol'⟩ := hp
-        simp only [coe_filter, Set.mem_setOf_eq]
+        simp only [coe_filter, Set.mem_ofPred_eq]
         refine ⟨(hE _).mpr (by simpa using hp1), ?_⟩
         have hu : IsUnit (e.symm (b, x)) := (Prod.isUnit_iff.mpr ⟨hb, hx⟩).map e.symm
         have hv : IsUnit (e.symm (p.1 - b, p.2 - x)) :=

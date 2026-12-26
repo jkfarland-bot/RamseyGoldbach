@@ -74,7 +74,7 @@ theorem sum_norm_le_of_restr {X : ℕ} {f : ℕ → ℂ} (hsupp : ∀ n, f n ≠
   · rw [h, norm_zero]; split_ifs with hp
     · exact Real.log_nonneg (by exact_mod_cast hp.one_lt.le)
     · rfl
-  · rw [if_pos (hsupp n h).1]; exact hlog n
+  · rw [ite_eq_left (hsupp n h).1]; exact hlog n
 
 theorem expSum_lipschitz {X : ℕ} {f : ℕ → ℂ} (hsupp : ∀ n, f n ≠ 0 → n.Prime ∧ n ≤ X)
     (hlog : ∀ n, ‖f n‖ ≤ Real.log n) (a b : ℝ) :

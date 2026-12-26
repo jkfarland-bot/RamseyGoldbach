@@ -71,7 +71,7 @@ theorem chain_energy (f : ZMod N → ℝ) :
   rw [show c₁ + t + c₄ - c₁ = c₄ + t by ring, show c₁ + t + c₄ - (c₁ + t) = c₄ by ring]
   ring
 
-open Fourier ComplexConjugate
+open RamseyGoldbach.Fourier ComplexConjugate
 
 /-- `1 - s²(1 - Re z) ≤ Re z^s` for `|z| = 1`, `s = 2`. -/
 theorem re_sq_ge {z : ℂ} (hz : ‖z‖ = 1) : 1 - 4 * (1 - z.re) ≤ (z ^ 2).re := by

@@ -14,7 +14,7 @@ with `Λ ≥ ∑|f|`, `m_bad` the mass of `β'` off the Bohr set of radius `ρ`,
 
 namespace RamseyGoldbach.TR
 
-open Finset Real Kernel Fourier
+open Finset Real Kernel RamseyGoldbach.Fourier
 
 variable {W M' : ℕ} [NeZero W] [NeZero M']
 
@@ -58,7 +58,7 @@ theorem claimU {X : ℕ} (f : Fin 3 → ZMod (W * M') → ℝ) {κ Λ : ℝ} (h�
           mul_le_mul (hnorm.trans (hΛ j)) e3 (by linarith) hΛ0
       _ ≤ _ := le_add_of_nonneg_left hκX
   · have hlt : ‖ft (fun x => (f j x : ℂ)) ξ‖ < κ * X := by
-      by_contra h; push_neg at h; exact hξ ((mem_specSet f).mpr ⟨j, h⟩)
+      by_contra h; push Not at h; exact hξ ((mem_specSet f).mpr ⟨j, h⟩)
     calc ‖ft (fun x => (f j x : ℂ)) ξ‖ * (1 - hatK S' A' T' (proj ξ))
         ≤ ‖ft (fun x => (f j x : ℂ)) ξ‖ := mul_le_of_le_one_right (norm_nonneg _) (by linarith)
       _ ≤ κ * X := hlt.le

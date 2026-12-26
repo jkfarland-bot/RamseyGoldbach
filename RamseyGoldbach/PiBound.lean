@@ -28,7 +28,7 @@ theorem prod_blk_dvd (n : ℕ) : ∏ p ∈ blk n, p ∣ Nat.centralBinom n := by
 theorem card_blk_le (k : ℕ) : k * (blk (2 ^ k)).card ≤ 2 ^ (k + 1) := by
   have h1 : (2 ^ k) ^ (blk (2 ^ k)).card ≤ ∏ p ∈ blk (2 ^ k), p := by
     rw [← prod_const]
-    exact prod_le_prod' fun p hp => by
+    exact prod_le_prod fun p hp => by
       rw [blk, mem_filter, mem_Ioc] at hp; omega
   have h2 := Nat.le_of_dvd (Nat.centralBinom_pos _) (prod_blk_dvd (2 ^ k))
   have h3 := Nat.centralBinom_le_four_pow (2 ^ k)
@@ -122,7 +122,7 @@ theorem block_total :
     rw [mul_sum]
     refine sum_congr rfl fun k hk => ?_
     rw [mem_Icc] at hk
-    rw [if_neg (by omega), if_neg (by omega)]
+    rw [ite_eq_right (by omega), ite_eq_right (by omega)]
   rw [h3]
   have := harmonic_tail
   norm_num at this ⊢

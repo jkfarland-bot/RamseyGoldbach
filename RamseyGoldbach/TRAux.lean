@@ -42,14 +42,14 @@ theorem rQ_eq_unitPairs {Q : ℕ} [NeZero Q] (c : ZMod Q) : rQ c = unitPairs (ZM
   unfold rQ unitPairs
   refine card_nbij' (fun p => p.1) (fun u => (u, c - u)) ?_ ?_ ?_ ?_
   · intro p hp
-    simp only [coe_filter, mem_product, Box.mem_unitsF, Set.mem_setOf_eq, mem_univ, true_and] at hp ⊢
+    simp only [coe_filter, mem_product, Box.mem_unitsF, Set.mem_ofPred_eq, mem_univ, true_and] at hp ⊢
     have : c - p.1 = p.2 := by rw [← hp.2]; ring
     rw [this]; exact hp.1
   · intro u hu
-    simp only [coe_filter, mem_product, Box.mem_unitsF, Set.mem_setOf_eq, mem_univ, true_and] at hu ⊢
+    simp only [coe_filter, mem_product, Box.mem_unitsF, Set.mem_ofPred_eq, mem_univ, true_and] at hu ⊢
     exact ⟨hu, by ring⟩
   · intro p hp
-    simp only [coe_filter, mem_product, Box.mem_unitsF, Set.mem_setOf_eq] at hp
+    simp only [coe_filter, mem_product, Box.mem_unitsF, Set.mem_ofPred_eq] at hp
     have : c - p.1 = p.2 := by rw [← hp.2]; ring
     exact Prod.ext rfl this
   · intro u _; rfl

@@ -240,3 +240,11 @@ Note on elaboration: `attribute [local irreducible] PiL L1` in `TRMain.lean` sto
 | `theta2_le_half`, `thetaK_le_third (hk : 4 ≤ k)`, `thetaK_le_four_fifteenths (hk : 8 ≤ k)` | ceilings for `θ_k` | each says `¬ LowerEvenDensityGe (monoSums col) δ` for every `δ` above the bound, for one explicit colouring; `liftCol` puts a `m`-colouring inside `Fin k` without changing `monoSums` (`monoSums_liftCol`). Exceptions `4, 6, 10` are counted |
 | `UpperEvenDensityGe`, `exists_class_upper` | Corollary 2 | union lower density `δ` ⇒ **some** class has **upper** even density `≥ δ/3`. Not a lower-density statement for a fixed class |
 | `exists_class_upper_of_target` | | under (R) and Lemma P, with `δ = 1/3 + γ_R` |
+
+### PR 20 (cont.): cleanup
+
+| Lean | Change | Check |
+|---|---|---|
+| `sm_lamG_ge`, `sum_sm_f_ge`, `sum_sl_pu_ge`, `tr1_level`, `tr_fixed` | dropped `hVM : 2(X/W + V) < M'` (never used); `targetR` no longer proves it | statements only got weaker hypotheses; `target`, `targetR` unchanged |
+| `sm_lamG_le`, `sm_lamG_ge` (`hT`, `hA`), `sum_sl_pu_ge` (`hk₀`), `claimU_level`, `tr2_level` (`hWX`, `hsupp`), `margin_ge`, `pair_bound`, `tr1_at`, `pattern_sum` (`hϖ`, `hδ0`), `sum_betaK_le_pair` (`hG`, `hH`), `tau_mul_le`, `theoremW_piece` (`he0`), `evenCount_mod_le` (`hm`) | unused hypotheses removed | same conclusions |
+| all files | deprecated names (`if_pos` → `ite_eq_left`, `Set.mem_setOf_eq` → `Set.mem_ofPred_eq`, `push_neg` → `push Not`, …); `open Fourier` → `open RamseyGoldbach.Fourier` | no statement changes |

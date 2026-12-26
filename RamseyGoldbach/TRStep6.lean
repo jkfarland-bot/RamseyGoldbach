@@ -41,18 +41,18 @@ theorem pu_add_pu {P₀ N : ℕ} (hN1 : 2 * P₀ ≤ N) (hN2 : N < 2 * P₀ + Q)
   have hQ : (0 : ℤ) < Q := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne Q)
   push_cast at hm
   have hm1 : m ≤ 0 := by
-    by_contra h; push_neg at h
+    by_contra h; push Not at h
     have : (Q : ℤ) ≤ Q * m := by nlinarith
     omega
   have hm2 : -1 ≤ m := by
-    by_contra h; push_neg at h
+    by_contra h; push Not at h
     have : (Q : ℤ) * m ≤ -(Q * 2) := by nlinarith
     omega
   refine ⟨-m, by omega, by linarith⟩
 
 /-- **Step 6 at one pair.** -/
 theorem pair_bound {s e : ZMod Nn → ℝ} {D : Finset ℤ} {B : Finset ℤ} {a ϖ ε ε' : ℝ} {P₀ N : ℕ}
-    (ha : 0 ≤ a) (hϖ : 0 ≤ ϖ) (hε' : 0 ≤ ε')
+    (ha : 0 ≤ a) (hε' : 0 ≤ ε')
     (hstab : ∀ d ∈ D, ∀ x, exp (-ε) * s x ≤ s (x + ((Q * d : ℤ) : ZMod Nn)))
     (hD1 : ∀ t ∈ B, t ∈ D) (hD2 : ∀ t ∈ B, ∀ k : ℤ, (k = 0 ∨ k = 1) → -k - t ∈ D)
     (hs2 : ∀ x, s x ≤ 2 * ϖ) (hN1 : 2 * P₀ ≤ N) (hN2 : N < 2 * P₀ + Q) {u v : ZMod Q}
@@ -72,7 +72,7 @@ theorem pair_bound {s e : ZMod Nn → ℝ} {D : Finset ℤ} {B : Finset ℤ} {a 
   simp_rw [hpt]
   have hea : 0 ≤ exp (-ε) * a := mul_nonneg (exp_pos _).le ha
   refine pattern_sum B (fun t => s (ptG Nn Q P₀ u t)) (fun t => e (ptG Nn Q P₀ u t))
-    (fun t => s (ptG Nn Q P₀ v (-k - t))) (fun t => e (ptG Nn Q P₀ v (-k - t))) hea hϖ hε'
+    (fun t => s (ptG Nn Q P₀ v (-k - t))) (fun t => e (ptG Nn Q P₀ v (-k - t))) hea hε'
     (fun t ht => ?_) (fun t ht => ?_) (fun t _ => hs2 _) (fun t _ => hs2 _) hgu (hgv k hk)
   · rw [ptG_shift]
     exact (mul_le_mul_of_nonneg_left hu (exp_pos _).le).trans (hstab t (hD1 t ht) _)
@@ -89,15 +89,15 @@ theorem monoCount_eq_sum (Γ : Finset (ZMod Q)) (g : ZMod Q → Fin 3) (c : ZMod
     unfold monoCount
     refine card_nbij' (fun p => p.1) (fun u => (u, c - u)) ?_ ?_ ?_ ?_
     · intro p hp
-      simp only [coe_filter, mem_product, Set.mem_setOf_eq] at hp ⊢
+      simp only [coe_filter, mem_product, Set.mem_ofPred_eq] at hp ⊢
       obtain ⟨⟨h1, h2⟩, h3, h4⟩ := hp
       have : p.2 = c - p.1 := by rw [← h3]; ring
       exact ⟨h1, this ▸ h2, this ▸ h4⟩
     · intro u hu
-      simp only [coe_filter, mem_product, Set.mem_setOf_eq] at hu ⊢
+      simp only [coe_filter, mem_product, Set.mem_ofPred_eq] at hu ⊢
       exact ⟨⟨hu.1, hu.2.1⟩, by ring, hu.2.2⟩
     · intro p hp
-      simp only [coe_filter, mem_product, Set.mem_setOf_eq] at hp
+      simp only [coe_filter, mem_product, Set.mem_ofPred_eq] at hp
       have : p.2 = c - p.1 := by rw [← hp.2.1]; ring
       exact Prod.ext rfl this.symm
     · intro u _; rfl
@@ -118,7 +118,7 @@ theorem monoCount_eq_sum (Γ : Finset (ZMod Q)) (g : ZMod Q → Fin 3) (c : ZMod
 /-- **(TR1) at one base point.** -/
 theorem tr1_at {s e : Fin 3 → ZMod Nn → ℝ} (hG : ∀ j x, 0 ≤ s j x + e j x)
     {D B : Finset ℤ} {a ϖ ε ε' : ℝ} {P₀ H : ℕ}
-    (ha : 0 ≤ a) (hϖ : 0 ≤ ϖ) (hε' : 0 ≤ ε') (hwrap : Q * (2 * H + 1) ≤ Nn) (hB : ∀ t ∈ B, |t| ≤ H)
+    (ha : 0 ≤ a) (hε' : 0 ≤ ε') (hwrap : Q * (2 * H + 1) ≤ Nn) (hB : ∀ t ∈ B, |t| ≤ H)
     (hstab : ∀ j, ∀ d ∈ D, ∀ x, exp (-ε) * s j x ≤ s j (x + ((Q * d : ℤ) : ZMod Nn)))
     (hD1 : ∀ t ∈ B, t ∈ D) (hD2 : ∀ t ∈ B, ∀ k : ℤ, (k = 0 ∨ k = 1) → -k - t ∈ D)
     (hs2 : ∀ j x, s j x ≤ 2 * ϖ) (Γ : Finset (ZMod Q)) (g : ZMod Q → Fin 3)
@@ -134,7 +134,7 @@ theorem tr1_at {s e : Fin 3 → ZMod Nn → ℝ} (hG : ∀ j x, 0 ≤ s j x + e 
   rw [← nsmul_eq_mul, ← sum_const]
   refine sum_le_sum fun u hu => ?_
   obtain ⟨huΓ, hvΓ, hgu, hgv⟩ := mem_filter.mp hu
-  refine pair_bound ha hϖ hε' (hstab j) hD1 hD2 (hs2 j) hN1 hN2 (u := u) (v := (N : ZMod Q) - u)
+  refine pair_bound ha hε' (hstab j) hD1 hD2 (hs2 j) hN1 hN2 (u := u) (v := (N : ZMod Q) - u)
     (by ring) (hgu ▸ hcol u huΓ) (hgv ▸ hcol _ hvΓ) ((hgood u huΓ j).1) ((hgood _ hvΓ j).2)
 
 end RamseyGoldbach.TR

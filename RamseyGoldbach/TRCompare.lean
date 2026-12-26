@@ -12,7 +12,7 @@ If `ĝ` is dominated by `f̂` frequency-wise (as for `g = sm β f` with `0 ≤ �
 
 namespace RamseyGoldbach.TR
 
-open Finset Fourier
+open Finset RamseyGoldbach.Fourier
 
 variable {N : ℕ} [NeZero N]
 

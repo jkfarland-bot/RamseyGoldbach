@@ -14,7 +14,7 @@ transfer is `tr_fixed`, and the constants are `exists_TRPar`.
 
 namespace RamseyGoldbach.TR
 
-open Finset Real Fourier
+open Finset Real RamseyGoldbach.Fourier
 
 /- `PiL L1` and `L1` are closed terms that Lean must never try to evaluate (a product over the
 primes up to `1.86 · 10²³`); some defeq checks on strict inequalities otherwise attempt it. -/
@@ -260,13 +260,6 @@ theorem targetR_uniform (hR : RestrictionR) (δ' : ℝ) (hδ'0 : 0 < δ') (hδ'1
       obtain ⟨-, -, -, t4, -⟩ := hterms i hi
       rw [div_le_iff₀ (by positivity)] at t4
       push_cast; linarith)
-    (by
-      have h1 : X / W ≤ X := Nat.div_le_self _ _
-      have h2 : ⌈p.δ * ((X : ℝ) / W) / 2⌉₊ ≤ X := by
-        refine Nat.ceil_le.mpr ?_
-        have : p.δ * ((X : ℝ) / W) / 2 ≤ X / W := by nlinarith
-        linarith
-      nlinarith)
     (θ := 1 / 3 + gammaR) (by have := gammaR_nonneg; positivity)
     (fun i hi k₀ hk1 hkQ inst Γ g' hΓ hcard => by
       rw [hpτ]

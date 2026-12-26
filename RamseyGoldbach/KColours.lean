@@ -124,7 +124,7 @@ theorem evenCount_monoSums_col2_le (Z : ℕ) : evenCount (monoSums col2) Z ≤ 1
         (evenCount_union_le _ _ _).trans (by gcongr; exact evenCount_union_le _ _ _)
     _ ≤ (Z / (2 * 2) + 1) + 0 + 1 := by
         gcongr
-        · exact evenCount_mod_le 2 2 (by norm_num) Z
+        · exact evenCount_mod_le 2 2 Z
         · exact (evenCount_odd Z).le
         · exact (evenCount_finite_le (Set.finite_singleton 4) Z).trans (by simp)
     _ = 1 * (Z / (2 * 2)) + 2 := by ring
@@ -173,8 +173,8 @@ theorem evenCount_monoSums_col4_le (Z : ℕ) : evenCount (monoSums col4) Z ≤ 2
         exact evenCount_union_le _ _ _
     _ ≤ (Z / (2 * 6) + 1) + (Z / (2 * 6) + 1) + 0 + 3 := by
         gcongr
-        · exact evenCount_mod_le 6 2 (by norm_num) Z
-        · exact evenCount_mod_le 6 10 (by norm_num) Z
+        · exact evenCount_mod_le 6 2 Z
+        · exact evenCount_mod_le 6 10 Z
         · exact (evenCount_odd Z).le
         · exact (evenCount_finite_le (Set.toFinite {4, 6, 10}) Z).trans (by
             simp only [Set.Finite.toFinset_insert, Set.Finite.toFinset_singleton]
@@ -236,7 +236,7 @@ theorem evenCount_res60_le (Z : ℕ) : evenCount {N | N % (2 * 30) ∈ res60} Z 
       calc _ ≤ evenCount {N | N % (2 * 30) = r} Z + evenCount (⋃ r ∈ s, {N | N % (2 * 30) = r}) Z :=
             evenCount_union_le _ _ _
         _ ≤ (Z / (2 * 30) + 1) + s.card * (Z / (2 * 30) + 1) :=
-            add_le_add (evenCount_mod_le 30 r (by norm_num) Z) ih
+            add_le_add (evenCount_mod_le 30 r Z) ih
         _ = (s.card + 1) * (Z / (2 * 30) + 1) := by ring
   rw [h]
   exact (key res60).trans (by simp [res60])

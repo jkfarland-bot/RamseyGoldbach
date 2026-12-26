@@ -17,7 +17,7 @@ For `f ≥ 0` on `G = ZMod (W M')`, `s = sm β f` and `g = sm β' f` (two kernel
 
 namespace RamseyGoldbach.TR
 
-open Finset Real Kernel Fourier
+open Finset Real Kernel RamseyGoldbach.Fourier
 
 variable {W M' : ℕ} [NeZero W] [NeZero M']
 

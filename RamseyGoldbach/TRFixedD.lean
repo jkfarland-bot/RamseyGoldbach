@@ -9,10 +9,10 @@ import RamseyGoldbach.TRFixedC
 
 namespace RamseyGoldbach.TR
 
-open Finset Real Kernel Fourier
+open Finset Real Kernel RamseyGoldbach.Fourier
 
 /-- The numerical margin of Step 6. -/
-theorem margin_ge {δ ϖ : ℝ} (hδ0 : 0 ≤ δ) (hδ1 : δ ≤ 1 / 100) (hϖ : 0 ≤ ϖ) :
+theorem margin_ge {δ ϖ : ℝ} (hδ1 : δ ≤ 1 / 100) :
     ϖ ^ 2 / 12 ≤ (exp (-εS) * ((1 - 2 * δ) * ϖ / 3)) ^ 2 - 4 * √εG * ϖ ^ 2 - εG * ϖ ^ 2 := by
   have hG : √εG = 1 / 1000 := by
     rw [show εG = (1 / 1000) ^ 2 by unfold εG; norm_num]; exact sqrt_sq (by norm_num)
@@ -53,7 +53,7 @@ theorem tr1_level (p : TRPar) {L X : ℕ} {f : Fin 3 → ZMod (W * M') → ℝ}
     (hBcard : p.h i * ((X : ℝ) / W) / p.Q0 i ≤ Bs.card)
     (hwrap : W * k₀ * (2 * ⌊p.h i * ((X : ℝ) / W)⌋₊ + 1) ≤ W * M')
     (hY : 2 * (p.Q0 i : ℝ) + 6 ≤ p.δ * ((X : ℝ) / W))
-    (hNn : X + W * k₀ < W * M') (hVM : 2 * (X / W + ⌈p.δ * ((X : ℝ) / W) / 2⌉₊) < M')
+    (hNn : X + W * k₀ < W * M')
     {P₀ : ℕ} (hP1 : p.δ * X ≤ P₀) (hP2 : (P₀ : ℝ) ≤ (1 - p.δ) * X)
     (Γ : Finset (ZMod (W * k₀))) (hΓ : ∀ u ∈ Γ, IsUnit u)
     (hgood : ∀ u ∈ Γ, GoodAt (W * M') (W * k₀) P₀
@@ -141,7 +141,7 @@ theorem tr1_level (p : TRPar) {L X : ℕ} {f : Fin 3 → ZMod (W * M') → ℝ}
       ((pu (W * k₀) P₀ u : ℕ) : ZMod (W * M'))) a) ((pu (W * k₀) P₀ u : ℕ) : ZMod (W * M')) := by
     intro u hu
     refine le_colourOf (s := fun j => sl p X f i j ((pu (W * k₀) P₀ u : ℕ) : ZMod (W * M'))) ?_
-    have := sum_sl_pu_ge p hf hW2 hWX hXM hB hP hsupp hsum hR hX hi hlv hk₀ hkQ hY hNn hVM
+    have := sum_sl_pu_ge p hf hW2 hWX hXM hB hP hsupp hsum hR hX hi hlv hkQ hY hNn
       hP1 hP2 (hΓ u hu)
     rw [ha]; linarith
   have hG : ∀ j x, 0 ≤ sl p X f i j x + (sl p X f (i + 1) j x - sl p X f i j x) := by
@@ -149,7 +149,7 @@ theorem tr1_level (p : TRPar) {L X : ℕ} {f : Fin 3 → ZMod (W * M') → ℝ}
     rw [add_sub_cancel]
     exact sm_nonneg (fun t => (betaK_pos _ _ _ t).le) (hf.nonneg j) x
   have ha0 : 0 ≤ a := by rw [ha]; have := p.hδ1; have := hϖ.le; nlinarith
-  have hmain := tr1_at (Q := W * k₀) (Nn := W * M') hG ha0 hϖ.le (by unfold εG; norm_num) hwrap
+  have hmain := tr1_at (Q := W * k₀) (Nn := W * M') hG ha0 (by unfold εG; norm_num) hwrap
     (fun t ht => (hBs t ht).1) hstab hD1 hD2 (fun j x => sl_le p hf hWL hW2 hWX hXM hB hP hsupp hsum hR hX hlv j x)
     Γ _ hcol hgood hN1 hN2
   have hrc : ∀ j, rconv (fun x => sl p X f i j x + (sl p X f (i + 1) j x - sl p X f i j x))
@@ -158,7 +158,7 @@ theorem tr1_level (p : TRPar) {L X : ℕ} {f : Fin 3 → ZMod (W * M') → ℝ}
   simp only [hrc] at hmain
   refine le_trans ?_ hmain
   -- lower bound
-  have hm := margin_ge hδ0.le hδ1 hϖ.le
+  have hm := margin_ge (ϖ := varpi W) hδ1
   have hk0 : k₀ ≠ 0 := by omega
   have hprimes : ∀ q, q.Prime → q ∣ k₀ → q ∣ W := fun q hq hqk =>
     hWQ0 q hq ((Nat.le_of_dvd (by omega) hqk).trans hkQ)

@@ -14,7 +14,7 @@ import RamseyGoldbach.TRFixedD
 
 namespace RamseyGoldbach.TR
 
-open Finset Real Kernel Fourier
+open Finset Real Kernel RamseyGoldbach.Fourier
 
 open Classical in
 /-- Each even class mod `Q` (`2 ∣ Q`) has a representative `N` in the window, and it is even. -/
@@ -124,7 +124,7 @@ open Classical in
 theorem card_good_ge {Q : ℕ} [NeZero Q] (P : ZMod Q → Prop) {ε₀ : ℝ}
     (h : ¬ ε₀ * (Nat.totient Q : ℝ) < #((Box.unitsF (ZMod Q)).filter fun u => ¬ P u)) :
     (1 - ε₀) * (Nat.totient Q : ℝ) ≤ #((Box.unitsF (ZMod Q)).filter P) := by
-  push_neg at h
+  push Not at h
   have h1 := card_filter_add_card_filter_not (s := Box.unitsF (ZMod Q)) P
   have h2 : (Box.unitsF (ZMod Q)).card = Nat.totient Q := by
     rw [Box.card_unitsF_eq, ZMod.card_units_eq_totient]

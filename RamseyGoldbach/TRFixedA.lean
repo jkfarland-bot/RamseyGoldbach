@@ -12,7 +12,7 @@ parts `s_{i,j} = sm β_i f_j`. Some `i < I` has `∑_j ‖s_{i+1,j} - s_{i,j}‖
 
 namespace RamseyGoldbach.TR
 
-open Finset Real Kernel Fourier
+open Finset Real Kernel RamseyGoldbach.Fourier
 
 variable {W M' : ℕ} [NeZero W] [NeZero M'] (p : TRPar)
 

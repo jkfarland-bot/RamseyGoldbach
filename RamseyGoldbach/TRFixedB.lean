@@ -13,7 +13,7 @@ With `G_j = s_{i+1,j}` the dense models: Claim U gives `|f̂_j - Ĝ_j| ≤ 2κ_i
 
 namespace RamseyGoldbach.TR
 
-open Finset Real Kernel Fourier
+open Finset Real Kernel RamseyGoldbach.Fourier
 
 variable {W M' : ℕ} [NeZero W] [NeZero M'] (p : TRPar) {L X : ℕ} {f : Fin 3 → ZMod (W * M') → ℝ}
 
@@ -26,8 +26,8 @@ theorem rad_le {N X : ℕ} {κ : ℝ} (hκ : 0 ≤ κ) (hX : 0 < X) :
     _ = κ * N / X := by field_simp
 
 /-- **Claim U at level `i+1`.** -/
-theorem claimU_level (hsupp : ∀ j x, f j x ≠ 0 → x.val ≤ X) (hsum : ∀ j, ∑ x, |f j x| ≤ 2 * X)
-    (hX : 1 ≤ X) (hWX : W ≤ X) {B : ℝ} {i : ℕ} (hi : i ≤ p.I)
+theorem claimU_level (hsum : ∀ j, ∑ x, |f j x| ≤ 2 * X)
+    (hX : 1 ≤ X) {B : ℝ} {i : ℕ} (hi : i ≤ p.I)
     (hlv : LevelOK p W M' L X B (i + 1))
     (hcard : (Sseq X f p.κ (i + 1)).card ≤ p.d (i + 1)) (j : Fin 3) (ξ : ZMod (W * M')) :
     ‖ft (fun x => (f j x : ℂ)) ξ‖ * (1 - hatK (Sseq X f p.κ (i + 1)) (p.A (i + 1)) (Tl p W X (i + 1)) (proj ξ)) ≤
@@ -92,14 +92,14 @@ end RamseyGoldbach.TR
 
 namespace RamseyGoldbach.TR
 
-open Finset Real Kernel Fourier
+open Finset Real Kernel RamseyGoldbach.Fourier
 
 variable {W M' : ℕ} [NeZero W] [NeZero M'] (p : TRPar) {L X : ℕ} {f : Fin 3 → ZMod (W * M') → ℝ}
 
 /-- **(TR2) at level `i`.** -/
 theorem tr2_level (hsupp : ∀ j x, f j x ≠ 0 → x.val ≤ X) (hsum : ∀ j, ∑ x, |f j x| ≤ 2 * X)
     (hR : ∀ j, ∑ ξ, ‖ft (fun x => (f j x : ℂ)) ξ‖ ^ 3 ≤ p.C * (W * M' : ℕ) * X ^ 2)
-    (hX : 1 ≤ X) (hWX : W ≤ X) {B : ℝ} {i : ℕ} (hi : i ≤ p.I)
+    (hX : 1 ≤ X) {B : ℝ} {i : ℕ} (hi : i ≤ p.I)
     (hlv : LevelOK p W M' L X B (i + 1)) :
     (#(univ.filter fun z : ZMod (W * M') => ∃ j, p.cstar i * X <
         |rconv (f j) z - rconv (sl p X f (i + 1) j) z|) : ℝ) ≤ p.δ * X := by
@@ -113,7 +113,7 @@ theorem tr2_level (hsupp : ∀ j x, f j x ≠ 0 → x.val ≤ X) (hsum : ∀ j, 
       |rconv (f j) z - rconv (sl p X f (i + 1) j) z|) : ℝ) ≤ 8 * p.κ i * p.C * X / p.cstar i ^ 2 := by
     intro j
     have hconv := sum_norm_conv_sm_sq_le (S := Sseq X f p.κ (i + 1)) (A := p.A (i + 1))
-      (T := Tl p W X (i + 1)) (f j) (claimU_level p hsupp hsum hX hWX hi hlv hcard j)
+      (T := Tl p W X (i + 1)) (f j) (claimU_level p hsum hX hi hlv hcard j)
     simp only [conv_ofReal] at hconv
     have hV : ∑ z, (rconv (f j) z - rconv (sl p X f (i + 1) j) z) ^ 2 ≤ 8 * p.κ i * p.C * X ^ 3 := by
       have e : ∀ z, ‖(rconv (f j) z : ℂ) - (rconv (sm (betaK (Sseq X f p.κ (i + 1)) (p.A (i + 1))

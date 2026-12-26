@@ -53,7 +53,7 @@ noncomputable def cW : ℝ := 1 / 4000
 `theoremW_ineq` are separated by the numerical condition `hnum`. -/
 theorem theoremW_piece {m μ e v a b ml mh : ℝ} (hml0 : 0 ≤ ml) (hml : ml ≤ m) (hmh : m ≤ mh)
     (hmh1 : mh ≤ 1) (ha : a ≤ μ) (hb : μ ≤ b) (ha4 : 1 / 4 ≤ a) (hb1 : b ≤ 1)
-    (he0 : 0 ≤ e) (he : e ≤ 1 / 1000000) (hv : v ≤ 5 / 1000000) (hcon : μ < m + cW)
+    (he : e ≤ 1 / 1000000) (hv : v ≤ 5 / 1000000) (hcon : μ < m + cW)
     (W : m * (μ * (1 - μ) * (μ ^ 2 - ((24 * μ + 1) / 28) ^ 2)) ≤
       (1 + m + m ^ 2) * (m * μ - m ^ 2 + cW + e) + m ^ 2 * cW + v)
     (hnum : (1 + mh + mh ^ 2) * (mh * cW + cW + 1 / 1000000) + mh ^ 2 * cW + 5 / 1000000 <
@@ -123,20 +123,20 @@ theorem theoremW (hN6 : N.Coprime 6) {a : ZMod N → ℝ} (h0 : ∀ x, 0 ≤ a x
   rcases le_or_gt μ (3581 / 10000) with h1' | h1'
   · exact theoremW_piece (a := 3322 / 10000) (b := 3581 / 10000) (ml := 333 / 1000)
       (mh := 17943 / 50000) (by norm_num) hm1 (by linarith) (by norm_num) hμlo h1' (by norm_num)
-      (by norm_num) he0 he hv hcon W (by rw [hcW]; norm_num)
+      (by norm_num) he hv hcon W (by rw [hcW]; norm_num)
   rcases le_or_gt μ (4881 / 10000) with h2' | h2'
   · exact theoremW_piece (a := 3581 / 10000) (b := 4881 / 10000) (ml := 7157 / 20000)
       (mh := 24443 / 50000) (by norm_num) (by have := hml _ h1'.le; rw [hcW] at this; linarith)
-      (by linarith) (by norm_num) h1'.le h2' (by norm_num) (by norm_num) he0 he hv hcon W
+      (by linarith) (by norm_num) h1'.le h2' (by norm_num) (by norm_num) he hv hcon W
       (by rw [hcW]; norm_num)
   rcases le_or_gt μ (8263 / 10000) with h3' | h3'
   · exact theoremW_piece (a := 4881 / 10000) (b := 8263 / 10000) (ml := 9757 / 20000)
       (mh := 41353 / 50000) (by norm_num) (by have := hml _ h2'.le; rw [hcW] at this; linarith)
-      (by linarith) (by norm_num) h2'.le h3' (by norm_num) (by norm_num) he0 he hv hcon W
+      (by linarith) (by norm_num) h2'.le h3' (by norm_num) (by norm_num) he hv hcon W
       (by rw [hcW]; norm_num)
   · exact theoremW_piece (a := 8263 / 10000) (b := 9588 / 10000) (ml := 16521 / 20000)
       (mh := 23 / 24) (by norm_num) (by have := hml _ h3'.le; rw [hcW] at this; linarith)
-      hm2 (by norm_num) h3'.le hμhi (by norm_num) (by norm_num) he0 he hv hcon W
+      hm2 (by norm_num) h3'.le hμhi (by norm_num) (by norm_num) he hv hcon W
       (by rw [hcW]; norm_num)
 
 end RamseyGoldbach.Sparse

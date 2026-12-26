@@ -44,7 +44,7 @@ theorem one_le_of_not_good {P₀ : ℕ} {e : Fin 3 → ZMod Nn → ℝ} {B : Fin
     1 ≤ patTotal Nn Q P₀ e B u / (ε' * ϖ ^ 2 * B.card) := by
   rw [le_div_iff₀ hc, one_mul]
   unfold GoodAt at hu
-  push_neg at hu
+  push Not at hu
   obtain ⟨j, hj⟩ := hu
   have hle : ∀ j, ∑ t ∈ B, e j (ptG Nn Q P₀ u t) ^ 2 + ∑ t ∈ B, e j (ptG Nn Q P₀ u (-0 - t)) ^ 2 +
       ∑ t ∈ B, e j (ptG Nn Q P₀ u (-1 - t)) ^ 2 ≤ patTotal Nn Q P₀ e B u := fun j =>

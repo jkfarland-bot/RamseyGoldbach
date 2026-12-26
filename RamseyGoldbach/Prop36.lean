@@ -121,13 +121,13 @@ theorem rQ_eq (c : ZMod Q) :
   simp only at hcu
   by_cases hA : IsUnit u ∧ IsUnit (c - u)
   · have a1 := hu.mp hA.1; have a2 := hcu.mp hA.2
-    rw [if_pos hA, if_pos ⟨a1.1, a2.1⟩, if_pos ⟨a1.2, a2.2⟩, one_mul]
-  · rw [if_neg hA]
+    rw [ite_eq_left hA, ite_eq_left ⟨a1.1, a2.1⟩, ite_eq_left ⟨a1.2, a2.2⟩, one_mul]
+  · rw [ite_eq_right hA]
     by_cases h1 : IsUnit (e u).1 ∧ IsUnit ((e c).1 - (e u).1)
     · by_cases h2 : IsUnit (e u).2 ∧ IsUnit ((e c).2 - (e u).2)
       · exact absurd ⟨hu.mpr ⟨h1.1, h2.1⟩, hcu.mpr ⟨h1.2, h2.2⟩⟩ hA
-      · rw [if_neg h2, mul_zero]
-    · rw [if_neg h1, zero_mul]
+      · rw [ite_eq_right h2, mul_zero]
+    · rw [ite_eq_right h1, zero_mul]
 
 end split
 
@@ -232,7 +232,7 @@ theorem sum_betaF_le (hWN : W.Coprime N) (hQ : W * N = Q) {ε : ℝ}
     by_cases hx : IsUnit x
     · by_cases hm : e.symm (b, x) ∈ Γ
       · simp [hm]
-      · simp only [hm, not_false_eq_true, if_true, hx, and_self, nu_of_unit hx]
+      · simp only [hm, not_false_eq_true, ite_true, hx, and_self, nu_of_unit hx]
         have : (N : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne N
         field_simp
     · unfold nu; simp [hx]
@@ -244,8 +244,8 @@ theorem sum_betaF_le (hWN : W.Coprime N) (hQ : W * N = Q) {ε : ℝ}
       rw [sum_filter]
       refine sum_congr rfl fun b _ => ?_
       by_cases hb : IsUnit b
-      · rw [if_pos hb]; simp [hb]
-      · rw [if_neg hb]; simp [hb]
+      · rw [ite_eq_left hb]; simp [hb]
+      · rw [ite_eq_right hb]; simp [hb]
     rw [h1, sum_split e (fun p => if IsUnit p.1 ∧ IsUnit p.2 ∧ e.symm p ∉ Γ then (1 : ℝ) else 0)]
     refine sum_congr rfl fun u _ => ?_
     have hu := isUnit_symm_iff e (e u)
@@ -293,7 +293,7 @@ theorem PiL_le_one (L : ℕ) : PiL L ≤ 1 := by
     linarith
 
 
-theorem tau_mul_le {K D W : ℝ} (hK : 0 ≤ K) (hD : 0 < D) (hWD : W ≤ D) (hW : 0 ≤ W) :
+theorem tau_mul_le {K D W : ℝ} (hK : 0 ≤ K) (hD : 0 < D) (hWD : W ≤ D) :
     K / (2 * D) * W ≤ K / 2 := by
   rw [div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) (by norm_num)]
   nlinarith
@@ -339,7 +339,7 @@ theorem prop36 : Prop36 := by
   have hK0 : 0 ≤ Kpop := by unfold Kpop; rw [hc']; positivity
   have hτ : 0 ≤ tauD D := by unfold tauD; positivity
   have hτW : tauD D * Fintype.card (ZMod W) ≤ Kpop / 2 := by
-    rw [ZMod.card]; unfold tauD; exact tau_mul_le hK0 hD hWDr (Nat.cast_nonneg _)
+    rw [ZMod.card]; unfold tauD; exact tau_mul_le hK0 hD hWDr
   have h2τ : 2 * tauD D * Fintype.card (ZMod W) ≤ cW := by
     have : Kpop ≤ cW := by
       unfold Kpop; rw [hcP, hc']
@@ -393,8 +393,8 @@ theorem prop36 : Prop36 := by
         #{c ∈ evenClasses Q | tauD D * rQ c ≤ monoCount Γ g c} := by
       refine card_le_card_of_injOn (fun p => e.symm p) ?_ ?_
       · intro p hp
-        simp only [coe_filter, mem_product, mem_univ, and_true, Set.mem_setOf_eq] at hp
-        simp only [coe_filter, Set.mem_setOf_eq]
+        simp only [coe_filter, mem_product, mem_univ, and_true, Set.mem_ofPred_eq] at hp
+        simp only [coe_filter, Set.mem_ofPred_eq]
         have he' : e (e.symm p) = p := RingEquiv.apply_symm_apply e p
         refine ⟨(hE _).mpr (by rw [he']; exact hp.1), hpop _ (by rw [he']; exact hp.2)⟩
       · intro p _ q _ h

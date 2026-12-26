@@ -191,7 +191,7 @@ noncomputable def oddSys : BoxSys (ZMod (p ^ e)) where
       rcases hx with rfl | rfl
       · exact (mem_unitsF _).mp ω.1.2
       · exact hI1_ppow p e he _ ((mem_unitsF _).mp ω.1.2) _ ω.2.2
-  marg x hx := by rw [margin_odd p e he hp2, if_pos hx]
+  marg x hx := by rw [margin_odd p e he hp2, ite_eq_left hx]
   sumE c _ := by
     set A : ℝ := ((unitsF (ZMod (p ^ e))).card : ℝ) with hA
     set Ic : ℝ := ((Ip p e he).card : ℝ) with hIc
@@ -466,7 +466,7 @@ noncomputable def twoSys : BoxSys (ZMod (2 ^ a)) where
     · exact (mem_unitsF _).mp ω.1.2
     · exact hI1_two a ha _ ((mem_unitsF _).mp ω.1.2) _ ω.2.2
   marg x hx := by
-    rw [margin_pair _ (hI1_two a ha) (hI2_two a ha) (I4_nonempty a ha), if_pos hx]
+    rw [margin_pair _ (hI1_two a ha) (hI2_two a ha) (I4_nonempty a ha), ite_eq_left hx]
   sumE c hc := by
     have hcu : ¬ IsUnit c := (mem_evensF_two a ha c).mp hc
     set A : ℝ := ((unitsF (ZMod (2 ^ a))).card : ℝ) with hA
@@ -506,7 +506,7 @@ noncomputable def twoSys : BoxSys (ZMod (2 ^ a)) where
     · have S1 : ∑ x, i1 x = 0 := by
         refine sum_eq_zero fun x _ => ?_
         simp only [i1]
-        rw [if_neg]
+        rw [ite_eq_right]
         rintro ⟨h1, h2⟩
         exact two_mul_not_mem_I4 a ha h2 (by rw [two_mul, ← h1]; exact hc4)
       simp only [S1, jc, hc4, ite_true]
@@ -537,7 +537,7 @@ noncomputable def twoSys : BoxSys (ZMod (2 ^ a)) where
   card₀ ω _ := Finset.card_pair (hI2_two a ha _ ((mem_unitsF _).mp ω.1.2) _ ω.2.2).symm
   ev x hx := by
     have hm := margin_pair _ (hI1_two a ha) (hI2_two a ha) (I4_nonempty a ha) x
-    rw [if_pos hx] at hm
+    rw [ite_eq_left hx] at hm
     rw [← hm]
     unfold margin
     refine sum_congr rfl fun ω _ => ?_
