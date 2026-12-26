@@ -146,3 +146,9 @@ over prime powers) and `max_{n≤N} τ(n) ≤ C_δ N^δ` (`tauMax_le_rpow`). So 
 is `|B| ≤ (R T_N²)⁶ ≪_δ N^{3/10+δ}`, inside the `|B|² ≤ N` that Green–Tao's small-set argument uses.
 Also `totient_ge_rpow` (`φ(n) ≥ c_δ n^{1−δ}`) and so Green–Tao's (3.4), `abs_selW_le_rpow`: `|w(q)| ≤ C_δ q^{δ−1}`
 uniformly in `R ≥ 1`.
+
+**Update (large `q`).** `large_q_part`: for `N > 2R⁴`, the terms of the count with `q ≥ X` contribute at most
+`C X^{δ−1} (∑_b |f(b)|)²` (each pair meets at most one fraction, `sum_near_le_one`, and `|w(q)| ≤ C q^{δ−1}`).
+With `X = |B|` and `|f| ≤ 1` on `B` this is `C |B|^{1+δ}`, as in Green–Tao. **What is left of (R)** is now only the
+small-`q` part of (4.4), i.e. (4.5): `∑_{q<|B|} q^{δ−1} #{(b, b', a) : ‖(b−b')/N + a/q‖ ≤ 1/(6N)} ≪ |B|^{7/6}`, which
+Green–Tao prove by Hölder and the moments `E_{0<|n|≤N/2} d_{|B|}(n)^m ≪_m |B|^ε` of the restricted divisor function.

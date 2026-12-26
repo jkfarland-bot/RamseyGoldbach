@@ -214,3 +214,5 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.tauMax_le_rpow
 #print axioms RamseyGoldbach.totient_ge_rpow
 #print axioms RamseyGoldbach.abs_selW_le_rpow
+#print axioms RamseyGoldbach.sum_near_le_one
+#print axioms RamseyGoldbach.large_q_part

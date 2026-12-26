@@ -325,4 +325,75 @@ theorem abs_selW_le_rpow {δ : ℝ} (hδ : 0 < δ) :
           rw [← Real.rpow_add hq0, ← Real.rpow_add hq0]; congr 1; push_cast; ring
   · rw [selW_eq_zero_of_not_squarefree R hsq, abs_zero]; positivity
 
+open Classical in
+/-- Each pair `(b, b')` meets at most one fraction: `∑_{q ≤ R²} ∑_{a ∈ (ℤ/q)^*} 1[‖(b − b')/N + a/q‖ ≤ 1/(6N)] ≤ 1`
+when `N > 2R⁴`. -/
+theorem sum_near_le_one {N R : ℕ} (hN : 2 * R ^ 4 < N) (b b' : ℕ) :
+    ∑ q ∈ Icc 1 (R ^ 2), ∑ a ∈ (range q).filter (fun a => Nat.Coprime a q),
+      (if ∃ m : ℤ, |((b : ℝ) - b') / N + a / q - m| ≤ 1 / (6 * N) then (1 : ℝ) else 0) ≤ 1 := by
+  have hN0 : (0 : ℝ) < N := by
+    have : 0 < N := by omega
+    exact_mod_cast this
+  set θ : ℝ := -(((b : ℝ) - b') / N)
+  have hcard := card_near_fractions_le_one hN θ
+  have hsum : ∑ q ∈ Icc 1 (R ^ 2), ∑ a ∈ (range q).filter (fun a => Nat.Coprime a q),
+      (if ∃ m : ℤ, |((b : ℝ) - b') / N + a / q - m| ≤ 1 / (6 * N) then (1 : ℝ) else 0) ≤
+      (((Icc 1 (R ^ 2)).sigma (fun q => (range q).filter (fun a => Nat.Coprime a q ∧
+        ∃ m : ℤ, |θ - a / q - m| ≤ 1 / N))).card : ℝ) := by
+    rw [card_sigma]
+    push_cast
+    refine sum_le_sum fun q _ => ?_
+    rw [← sum_filter, sum_const, nsmul_one, filter_filter]
+    refine Nat.cast_le.mpr (card_le_card fun a ha => ?_)
+    simp only [mem_filter] at ha ⊢
+    obtain ⟨ha1, ha2, m, hm⟩ := ha
+    refine ⟨ha1, ha2, -m, ?_⟩
+    have e : θ - a / q - ((-m : ℤ) : ℝ) = -(((b : ℝ) - b') / N + a / q - m) := by
+      simp only [θ]; push_cast; ring
+    rw [e, abs_neg]
+    refine hm.trans ?_
+    rw [div_le_div_iff₀ (by positivity) hN0]; nlinarith
+  exact hsum.trans (by exact_mod_cast hcard)
+
+open Classical in
+/-- **The large-`q` part of (4.4)**: the terms with `q ≥ X` contribute at most `C X^{δ−1} (∑_b |f(b)|)²`. -/
+theorem large_q_part {N R : ℕ} (hN : 2 * R ^ 4 < N) (f : ℕ → ℂ) {X C δ : ℝ} (hX : 1 ≤ X) (hδ : δ ≤ 1)
+    (hC : 0 ≤ C) (hw : ∀ q : ℕ, 1 ≤ q → |selW R q| ≤ C * (q : ℝ) ^ (δ - 1)) :
+    ∑ b ∈ range N, ∑ b' ∈ range N, ‖f b‖ * ‖f b'‖ *
+      ∑ q ∈ (Icc 1 (R ^ 2)).filter (fun q : ℕ => X ≤ (q : ℝ)), |selW R q| *
+        ∑ a ∈ (range q).filter (fun a => Nat.Coprime a q),
+          (if ∃ m : ℤ, |((b : ℝ) - b') / N + a / q - m| ≤ 1 / (6 * N) then (1 : ℝ) else 0) ≤
+      C * X ^ (δ - 1) * (∑ b ∈ range N, ‖f b‖) ^ 2 := by
+  have hX0 : (0 : ℝ) < X := by linarith
+  have hper : ∀ b b' : ℕ, ∑ q ∈ (Icc 1 (R ^ 2)).filter (fun q : ℕ => X ≤ (q : ℝ)), |selW R q| *
+      ∑ a ∈ (range q).filter (fun a => Nat.Coprime a q),
+        (if ∃ m : ℤ, |((b : ℝ) - b') / N + a / q - m| ≤ 1 / (6 * N) then (1 : ℝ) else 0) ≤ C * X ^ (δ - 1) := by
+    intro b b'
+    have hind : ∀ q, 0 ≤ ∑ a ∈ (range q).filter (fun a => Nat.Coprime a q),
+        (if ∃ m : ℤ, |((b : ℝ) - b') / N + a / q - m| ≤ 1 / (6 * N) then (1 : ℝ) else 0) :=
+      fun q => sum_nonneg fun a _ => by split_ifs <;> norm_num
+    calc _ ≤ ∑ q ∈ (Icc 1 (R ^ 2)).filter (fun q : ℕ => X ≤ (q : ℝ)), C * X ^ (δ - 1) *
+          ∑ a ∈ (range q).filter (fun a => Nat.Coprime a q),
+            (if ∃ m : ℤ, |((b : ℝ) - b') / N + a / q - m| ≤ 1 / (6 * N) then (1 : ℝ) else 0) := by
+          refine sum_le_sum fun q hq => mul_le_mul_of_nonneg_right ?_ (hind q)
+          simp only [mem_filter, mem_Icc] at hq
+          refine (hw q hq.1.1).trans (mul_le_mul_of_nonneg_left ?_ hC)
+          exact Real.rpow_le_rpow_of_nonpos hX0 hq.2 (by linarith)
+      _ ≤ ∑ q ∈ Icc 1 (R ^ 2), C * X ^ (δ - 1) *
+          ∑ a ∈ (range q).filter (fun a => Nat.Coprime a q),
+            (if ∃ m : ℤ, |((b : ℝ) - b') / N + a / q - m| ≤ 1 / (6 * N) then (1 : ℝ) else 0) :=
+          sum_le_sum_of_subset_of_nonneg (filter_subset _ _) fun q _ _ =>
+            mul_nonneg (by positivity) (hind q)
+      _ ≤ C * X ^ (δ - 1) * 1 := by rw [← mul_sum]; gcongr; exact sum_near_le_one hN b b'
+      _ = C * X ^ (δ - 1) := mul_one _
+  calc _ ≤ ∑ b ∈ range N, ∑ b' ∈ range N, ‖f b‖ * ‖f b'‖ * (C * X ^ (δ - 1)) :=
+        sum_le_sum fun b _ => sum_le_sum fun b' _ =>
+          mul_le_mul_of_nonneg_left (hper b b') (by positivity)
+    _ = C * X ^ (δ - 1) * (∑ b ∈ range N, ‖f b‖) ^ 2 := by
+        rw [sq, sum_mul_sum, mul_sum]
+        refine sum_congr rfl fun b _ => ?_
+        rw [mul_sum]
+        refine sum_congr rfl fun b' _ => ?_
+        ring
+
 end RamseyGoldbach

@@ -208,3 +208,5 @@ TR.targetR : TargetR
 'RamseyGoldbach.tauMax_le_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.totient_ge_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.abs_selW_le_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.sum_near_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.large_q_part' depends on axioms: [propext, Classical.choice, Quot.sound]
