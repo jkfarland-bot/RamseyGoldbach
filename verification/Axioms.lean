@@ -182,3 +182,6 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.selYC_eq
 #print axioms RamseyGoldbach.abs_selE_le
 #print axioms RamseyGoldbach.abs_selW_le
+#print axioms RamseyGoldbach.restrictionSel_of_GT
+#print axioms RamseyGoldbach.selBeta_le
+#print axioms RamseyGoldbach.targetR_of_GT_minor

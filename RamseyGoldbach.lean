@@ -64,5 +64,6 @@ import RamseyGoldbach.RestrictionSel
 import RamseyGoldbach.SelbergMean
 import RamseyGoldbach.SelbergFourier
 import RamseyGoldbach.SelbergCoeff
+import RamseyGoldbach.SelbergGT
 import RamseyGoldbach.LemmaPZero
 import RamseyGoldbach.LemmaPMajor

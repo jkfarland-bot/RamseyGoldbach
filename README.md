@@ -52,8 +52,9 @@ The baseline is `1/3`, the truth is at most `1/2`, and the statement fails for a
 | **Selberg weights**: `|λ_d| ≤ 1`, `y_m = μ(m)/(φ(m)G(R))`, `∑ λλ/[d₁,d₂] = 1/G(R)`, and the mean `∑_{n≤N} β_R(n) ≤ N + R³` (Green–Tao's Lemma 4.1): the first steps toward `RestrictionSel` | `SelbergMean.lean` | **proved** (standard axioms) |
 | **Fourier expansion of `β_R`** (Green–Tao Prop. 3.1(iii)–(iv)): `β_R(n) = ∑_{q ≤ R²} w(q) c_q(n)` with Ramanujan sums `c_q`, `w(1) = 1`, `w(q) = 0` for non-squarefree `q` and for `q > R²` | `SelbergFourier.lean` | **proved** (standard axioms) |
 | **Fourier coefficients of `β_R` are small**: `|w(q)| ≤ τ(q)³/φ(q)` for squarefree `q` (Green–Tao (7.12)/(3.4) in a slightly weaker form, still `≪ q^{ε−1}`) | `SelbergCoeff.lean` | **proved** (standard axioms) |
+| **(R) from Green–Tao's Proposition 4.2 verbatim**: `restrictionSel_of_GT : GTProp42 → RestrictionSel` (with `a_n = f(n)/β_R(n)` and the mean bound), so `targetR_of_GT_minor : GTProp42 → LemmaPMinor → MainTheorem gammaR`; also `β_R(n) ≤ R τ(n)²` | `SelbergGT.lean` | **proved** (standard axioms); `GTProp42` is a published theorem not yet in Lean |
 | **Lemma P on the major arcs** with `L`-smooth denominators (including `ξ = 0` and `|ξ| ≤ D/Y`), from Mathlib's prime number theorem in progressions | `LemmaPZero.lean`, `LemmaPMajor.lean` | **proved** (standard axioms) |
-| **What is left**: `targetR_of_Sel_minor : RestrictionSel → LemmaPMinor → MainTheorem gammaR` (Green–Tao's restriction estimate for the Selberg majorant and the minor-arc part of Lemma P) | `LemmaPMajor.lean` | **proved** (standard axioms); the two hypotheses open |
+| **What is left**: `targetR_of_GT_minor : GTProp42 → LemmaPMinor → MainTheorem gammaR` (Green–Tao's Proposition 4.2, stated word for word, and the minor-arc part of Lemma P); also `targetR_of_Sel_minor` with `RestrictionSel` | `LemmaPMajor.lean` | **proved** (standard axioms); the two hypotheses open |
 
 All proved results use only the standard axioms (`verification/axioms.log`). See `docs/STATEMENT_AUDIT.md`.
 

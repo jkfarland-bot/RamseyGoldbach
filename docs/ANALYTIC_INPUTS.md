@@ -72,3 +72,16 @@ states what is left of the whole theorem.
 So Lemma P waits on Siegel–Walfisz (zero-free regions, the explicit formula, Siegel's theorem) in
 Mathlib or a companion library. The parts not depending on it (bounded `q`; Vaughan's identity and the
 Type I/II bounds) can be done first.
+
+## Update: (R) is now a published statement, word for word
+
+`SelbergGT.lean` states `GTProp42`, Green–Tao's Proposition 4.2 (4.8) at `p = 3` with `R = ⌊N^{1/20}⌋`,
+multiplied out (`∫₀¹ |∑_{n≤N} a_n β_R(n) e(nθ)|³ ≤ C N² (E|a_n|²β_R(n))^{3/2}` for all complex `a_n`), and proves
+`restrictionSel_of_GT : GTProp42 → RestrictionSel`. So the whole theorem now rests on
+`targetR_of_GT_minor : GTProp42 → LemmaPMinor → MainTheorem gammaR`.
+
+Of Green–Tao's proof of Proposition 4.2, the arithmetic inputs are now in Lean: `|λ_d| ≤ 1`, the mean
+(Lemma 4.1), the crude bound (3.2) as `β_R(n) ≤ R τ(n)²`, the Fourier expansion (3.3), the vanishing (iv) and
+the coefficient bound (3.4) as `|w(q)| ≤ τ(q)³/φ(q)`. What is not yet in Lean is the analytic argument of their
+§4: the dyadic reduction (4.2) ⇒ (4.1), the smooth cutoff with nonnegative Fourier transform and Poisson
+summation, the counting (4.4)–(4.5) with the divisor bound, and the duality from (4.1) to (4.7)–(4.8).
