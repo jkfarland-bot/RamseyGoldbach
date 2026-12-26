@@ -163,3 +163,11 @@ hypothesis), so
 `∑_{b,b'∈B} ∑_{q≤R², q<|B|} q^{−11/12} #{a ∈ (ℤ/q)^* : ‖(b−b')/N + a/q‖ ≤ 1/(6N)} ≤ C|B|^{7/6}`. No analysis is left
 on the (R) side: what remains is this count (Green–Tao: Poisson back to a sum over `n`, Hölder, and the moments of
 `d_{|B|}`), and Lemma P's minor arcs.
+
+**Route for `GTSmallQ` (not yet in Lean).** The count is elementary with the slack in `7/6`. (i) Majorise
+`1[‖θ‖ ≤ 1/(6N)] ≤ (4/N) F_N(θ)` (`fej_ge`), expand `F_N` and sum over `a` with `ramC_eq_sum_eAdd`: the count is
+`≤ (4/N²) ∑_{|t|<N} (N−|t|) |∑_{b∈B} e(tb/N)|² ∑_{q<X} q^{−11/12} c_q(t)`, `X = |B|`. (ii) `|c_q(t)| ≤ τ(q)·gcd(q, t)`
+gives `∑_{q<X} q^{−11/12}|c_q(t)| ≪_η X^{1/12+η} d_X(t)`, `d_X(t) = #{q < X : q ∣ t}`. (iii) `t = 0` contributes
+`≪ X^{1/12+η} |B|³/N`, fine for `|B| ≤ N^{1/2}`. (iv) For `t ≠ 0`, Hölder with `p` near 1, `∑_t |Σ_B(t)|^{2p} ≤
+|B|^{2p−2}·2N|B|` (Parseval), and the moments `N⁻¹∑_{0<t<N} d_X(t)^m ≤ ∑_{q_1,…,q_m<X} 1/lcm(q_i) ≤
+∑_{l<X^m} τ(l)^m/l ≪_η X^η` (divisor bound). Total `≪ |B|^{9/8+η}`, below `|B|^{7/6}`.
