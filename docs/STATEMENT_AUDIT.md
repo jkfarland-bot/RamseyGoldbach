@@ -117,3 +117,17 @@ No `sorry`, `admit`, `axiom` or `native_decide` in the sources.
 | `box_bound` | `mono(B) ≥ 1/3 − (2/3) avg_B β`, and `≥ Tt²/12 + 1/32` on two-point boxes with a big point | gain written as `(1/64)·#(B ∩ big) ≤ 1/32`, which is what is averaged |
 | `mono_bound (hmarg) (Ω₀) (h2 : |B ω| = 2 on Ω₀) (hev)` | `(**)`: `𝔼_c P_c ≥ 1/3 − (2/3)ε₀ + Π'h/32` | `hev` = "on the event of (M4) (probability `Π'`) each point is uniform on `U`", stated as `∑_{ω∈Ω₀} w ω 1[x∈B ω]/2 = Π'/|U|`. `h = #{x ∈ U : ∃ j, α_j x > 23/24}/|U|`, matching "share `h` of `U_W` with `m_b > 23/24`". `avg β` is over `U` exactly. Hypotheses are satisfiable (Lemma M) |
 
+### PR 15: Lemma M (`BoxSys.lean`, `LocalGen.lean`, `LemmaM.lean`)
+
+| Lean | Paper | Check |
+|---|---|---|
+| `BoxSys R`: weights `w ≥ 0`, `∑ w = 1`, nonempty boxes of units | random box `B ⊂ U_{W'}` | boxes are finsets in any finite commutative ring `R`, so the CRT step is a ring product |
+| `marg`: `margin w B x = 1/|U|` for units `x` | (M2) `x`, `y` uniform on `U_{W'}` | matches (one point; `y` by symmetry of `ρ`) |
+| `sumE`: `∑_x ρ(x, c−x) = 1/|E|` for `c ∈ E = 2R` | (M1) `x+y` uniform on `E_{W'}` | matches; `evensF R` = image of doubling, which is `E_{W'}` for even `W'` |
+| `offdiag`: `x + y = 2b`, `b` a unit, `x ≠ y` ⇒ `ρ(x,y) = 0`; `diag`: `ρ(b,b) = 1/|R|` | (M3) `x+y ∈ 2U` iff `x = y`, conditional law uniform on the two diagonal pairs | Lean gives the pointwise values. Uniform on the diagonal pairs follows from `ρ(b,b)` being constant; "two pairs" follows from (M1) with `|E| = |R|/2`. The converse "`x = y` ⇒ `x+y ∈ 2U`" is trivial |
+| `card₀`, `ev`, `pp`: event `Ω₀`, `|B| = k₀` on it, `∑_{Ω₀} w 1[x∈B]/k₀ = pp/|U|` | (M4) probability `∏(1−2/l)`; on it `B` has two points, each uniform | `lemmaM` gives `k₀ = 2` and `pp = ∏_{l ∈ W.primeFactors.erase 2}(1 − 2/l)`, exactly the odd primes of `W`. Summing `ev` over `x` shows the event has weight `pp` |
+| `oddSys p e` (`p` odd prime, `e ≥ 1`) | odd `l^e`: point branch `1−2/l`, pair branch `2/l` with `c ∈ lℤ/l^e` | matches. `c` is uniform on the residues `≡ 0 mod p`, and `t` is uniform on the units |
+| `twoSys a` (`a ≥ 2`) | `2^a`: `t` odd, `c` uniform on `4ℤ/2^a`, `B₂ = {t, c−t}` | matches |
+| `BoxSys.prod`, `BoxSys.transport`, `ZMod.chineseRemainder` | "product over CRT coordinates, independently" | the weights multiply and the boxes are products. Every property is proved multiplicative, and is carried along the ring isomorphism |
+| `lemmaM (W) [NeZero W] (hW : 4 ∣ W)` | Lemma M with `a ≥ 2` | `W = 2^k m`, `m` odd, `k ≥ 2` derived from `4 ∣ W`. `lemmaM_odd` is by induction over coprime factorisations (`Nat.recOnPosPrimePosCoprime`; the case `m = 1` is a one-box system on `ZMod 1`) |
+
