@@ -54,3 +54,8 @@ open RamseyGoldbach
 #print axioms Sparse.mean3_mul_ge
 #print axioms Sparse.chain_bound
 #print axioms Sparse.chain_bound_pop
+#print axioms Sparse.chain_energy
+#print axioms Sparse.ft_multiple_ge
+#print axioms Sparse.kneser_three
+#print axioms Sparse.theoremW_ineq
+#print axioms Sparse.theoremW
