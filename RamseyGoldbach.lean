@@ -57,3 +57,5 @@ import RamseyGoldbach.TRParExists
 import RamseyGoldbach.TRCore
 import RamseyGoldbach.TRColour
 import RamseyGoldbach.TRMain
+import RamseyGoldbach.KColours
+import RamseyGoldbach.SingleClassPos

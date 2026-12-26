@@ -149,3 +149,8 @@ open RamseyGoldbach
 #check (RamseyGoldbach.TR.targetR : RamseyGoldbach.TargetR)
 #print axioms RamseyGoldbach.TR.An_spec
 #print axioms RamseyGoldbach.TR.targetR_uniform
+#print axioms RamseyGoldbach.theta2_le_half
+#print axioms RamseyGoldbach.thetaK_le_third
+#print axioms RamseyGoldbach.thetaK_le_four_fifteenths
+#print axioms RamseyGoldbach.exists_class_upper
+#print axioms RamseyGoldbach.exists_class_upper_of_target

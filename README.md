@@ -46,6 +46,8 @@ The baseline is `1/3`, the truth is at most `1/2`, and the statement fails for a
 | **Assembly**: Prop 3.6 at `Q = W_L k₀` (smooth/rough split), colour parts `f_j = Λ'·1[col = j]`, `∑_j f_j⋆f_j(N) ≤ log²N · r_mono(N)`, Lemma P ⇒ fibre uniformity | `TRCore.lean`, `TRColour.lean`, `TRMain.lean` | **proved** |
 | `Target`: (R) ∧ Lemma P ⇒ Main Theorem (`target : Target`) | `TRMain.lean` | **proved** (standard axioms) |
 | **Larger gain** `targetR : TargetR`: the same with `γ_R = (9/20)Π(10¹⁶)·2.5·10⁻⁴ ≥ 6.889·10⁻⁸` (634 × the note's γ), via a piecewise Theorem W and `L₁ = 10¹⁶`; see `docs/GAIN.md` | `TheoremW.lean`, `PiBound.lean`, `Prop36.lean`, `TRMain.lean` | **proved** (standard axioms) |
+| **More colours**: `θ₂ ≤ 1/2`, `θ_k ≤ 1/3` (k ≥ 4), `θ_k ≤ 4/15` (k ≥ 8) by residue colourings; lower bounds for `k ≥ 4` need a new core input, see `docs/K_COLOURS.md` | `KColours.lean` | **proved** (standard axioms) |
+| **Single class**: some class `Cᵢ + Cᵢ` has upper even density `≥ (1/3 + γ_R)/3` under (R) and Lemma P | `SingleClassPos.lean` | **proved** (standard axioms) |
 
 All proved results use only the standard axioms (`verification/axioms.log`). See `docs/STATEMENT_AUDIT.md`.
 

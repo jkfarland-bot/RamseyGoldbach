@@ -216,7 +216,7 @@ The analytic inputs enter only through the two named hypotheses of `Target` (`Re
 
 Note on elaboration: `attribute [local irreducible] PiL L1` in `TRMain.lean` stops Lean from trying to evaluate `Π(L₁)` (a product over the primes up to `1.86·10²³`) during some definitional checks on strict inequalities. It changes no statement.
 
-### PR 21: larger gain (`targetR : TargetR`)
+### PR 20: larger gain (`targetR : TargetR`)
 
 | Lean | Note | Check |
 |---|---|---|
@@ -230,3 +230,13 @@ Note on elaboration: `attribute [local irreducible] PiL L1` in `TRMain.lean` sto
 | `theoremT : TheoremT gammaR`, `theoremT_note : TheoremT gammaNote` | Theorem T | the residue theorem also gets the larger gain |
 | `AAn`, `nAn`, `An_spec`; `Annext := (AAn …, nAn …)` | choice of `(A, n_B)` | replaces `Classical.epsilon`; the witness is the one the old existence proof built |
 | `LemmaPAt L XP`, `targetR_uniform` | Z₀ of the Main Theorem | `LemmaPAt L XP` is the body of `LemmaP` at one `L` with threshold `XP`. Conclusion is the count of `MainTheorem gammaR` for every `Z ≥ 2(B + XP) + 2 + ⌈3/δ'⌉`, where `L, c, B` are chosen before `XP` and the colouring. `targetR` now follows from it |
+
+### PR 20 (cont.): more colours and the single-class form
+
+| Lean | Note | Check |
+|---|---|---|
+| `col2`, `col4`, `col8` (in `KColours.lean`) | residue colourings | `col4 p = 2·[p ≡ 3 (4)] + [p ≡ 2 (3)]`, `col8` adds `[p mod 5 ∈ {3,4}]`. Total functions on ℕ; only their values on primes matter |
+| `res_col2`, `res_col4`, `res_col8` | | finite checks on all residue pairs mod 60 that primes can take (`OK60`), by `decide` (kernel, no `native_decide`) |
+| `theta2_le_half`, `thetaK_le_third (hk : 4 ≤ k)`, `thetaK_le_four_fifteenths (hk : 8 ≤ k)` | ceilings for `θ_k` | each says `¬ LowerEvenDensityGe (monoSums col) δ` for every `δ` above the bound, for one explicit colouring; `liftCol` puts a `m`-colouring inside `Fin k` without changing `monoSums` (`monoSums_liftCol`). Exceptions `4, 6, 10` are counted |
+| `UpperEvenDensityGe`, `exists_class_upper` | Corollary 2 | union lower density `δ` ⇒ **some** class has **upper** even density `≥ δ/3`. Not a lower-density statement for a fixed class |
+| `exists_class_upper_of_target` | | under (R) and Lemma P, with `δ = 1/3 + γ_R` |
