@@ -30,6 +30,7 @@ The baseline is `1/3`, the truth is at most `1/2`, and the statement fails for a
 | Lemma E-pop: for `0 ≤ d ≤ ν`, `m = 𝔼d`, `C = {d⋆d ≥ τ}`: `m² ≤ mμ(C) + τ + ((1+η)η)^{1/4}` | `EPop.lean` | **proved** |
 | Lemma V (structural): `𝔼𝒮 = m`, `𝔼𝒮² = 𝔼 a(x)a(x')g(x−x')³`, `Var 𝒮 ≤ m²(𝔼w−1) + ((1+η)Var w)^{1/2}`, `w = g³` | `LemmaV.lean` | **proved** |
 | Lemma V (explicit): `𝔼g^k = ∏_p (1+u)^{k-1}(u+(1-u)^k)`; for primes `> L ≥ 2`, `Var 𝒮 ≤ m²(e^{4s}−1) + (e^s(e^{26s}−1))^{1/2}`, `s = (1/8)(k₀⁻³+k₀⁻²/2)` | `Moments.lean` | **proved** |
+| Theorem W steps (a)–(b): `Q = 𝔼 𝒮·I`, `Q ≥ mP − (Var 𝒮)^{1/2}`, R-pop normalised; for `C = C_τ`: `mP ≤ (1+m+m²)(mμ − m² + τ + e) + m²τ + (Var 𝒮)^{1/2}` | `WReflection.lean` | **proved** |
 | Theorem T (prime-free core: `inf_M m₃(M) > 1/3`) | — | in progress (roadmap below) |
 | `Target`: (R) ∧ Lemma P ⇒ Main Theorem | — | roadmap below |
 

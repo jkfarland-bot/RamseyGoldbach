@@ -49,3 +49,8 @@ open RamseyGoldbach
 #print axioms momentLocal_five_bounds
 #print axioms Sparse.mean_gnu_pow
 #print axioms Sparse.lemmaV_explicit
+#print axioms Sparse.quad_change
+#print axioms Sparse.qChain_eq
+#print axioms Sparse.mean3_mul_ge
+#print axioms Sparse.chain_bound
+#print axioms Sparse.chain_bound_pop

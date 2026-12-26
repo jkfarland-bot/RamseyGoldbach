@@ -85,3 +85,13 @@ No `sorry`, `admit`, `axiom` or `native_decide` in the sources.
 | `momentLocal_two_bounds (3 ≤ p)` | `ŵ(0) − 1 ≤ A_V = exp(3S₃ + S₃/L) − 1` | Lean: `f₃ − 1 ≤ 4u³`, so `𝔼w − 1 ≤ exp(4S₃) − 1`. Slightly weaker constant than the note's `3 + 1/L`; harmless (L₀ is not binding) |
 | `momentLocal_five_bounds (3 ≤ p)` | `Σ ≤ exp(6S₃+2S₃/L)(exp(9(1+1/L)⁴S₃) − 1)` | Lean: `f₆ − 1 ≤ 26u³` (true maximum of `(f₆−1)/u³` on `u ≤ 1/2` is `23.32`), so `Var w ≤ 𝔼w² − 1 ≤ exp(26S₃) − 1`. Different shape, same order `O(S₃)` |
 | `lemmaV_explicit (2 ≤ L) (all prime factors > L) (0 ≤ a ≤ ν)` | `Var 𝒮 ≤ m²A_V + B_V = O(1/L)` | explicit, uniform in `N` and exponents; non-vacuous: right side → 0 as `L → ∞` since `s3Bound L → 0` |
+
+## WReflection.lean (Theorem W, steps (a)–(b))
+
+| Lean | Paper | Check |
+|---|---|---|
+| `chainW c d c₁ t c₄ = c(c₁)c(c₁+t)c(c₄+t)d(c₄)` | event `c₁, c₂, c₃ ∈ C`, `c₁−c₂+c₃ ∉ C` with `t = c₂−c₁`, `c₄ = c₁−c₂+c₃` | `c₂ = c₁+t`, `c₃ = c₄+t`: matches |
+| `quad_change` | "the inner x-average of Q is 𝒮(c₁,t,c₄) and (c₁,t,c₄) is uniform on G³" | exact identity; substitution `y₁ = c₁−x`, `y₂ = x+t`, `y₃ = c₄−x` |
+| `mean3_mul_ge (0 ≤ I ≤ 1)` | `Q ≥ mP − (Var 𝒮)^{1/2}` | Cauchy–Schwarz on `G³`, uses `𝔼I² ≤ 1` |
+| `qChain_le` | Lemma R-pop `Q ≤ (1+m+m²)β_C + m²τ` | normalised from PR 2's `reflection_ineq`; the `m²τ` term appears as `m²·T`, `T = 𝔼 1_D a⋆a` |
+| `chain_bound_pop (0 ≤ a ≤ ν) (0 ≤ τ)` | (a): `β_C ≤ mμ − m² + τ + (2η)^{1/4}`, then (b) | the note writes (a) under `μ ≤ m + c'` as `β_C ≤ mc' + τ + (2η)^{1/4}`; Lean keeps `μ` symbolic, so this follows by substituting. `T ≤ τ` because `a⋆a < τ` on `D` |
