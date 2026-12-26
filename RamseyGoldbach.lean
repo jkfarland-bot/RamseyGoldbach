@@ -8,3 +8,4 @@ import RamseyGoldbach.Fourier
 import RamseyGoldbach.Reflection
 import RamseyGoldbach.Ramanujan
 import RamseyGoldbach.SparseEnergy
+import RamseyGoldbach.EnergyFormula

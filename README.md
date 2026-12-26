@@ -22,7 +22,8 @@ The baseline is `1/3`, the truth is at most `1/2`, and the statement fails for a
 | Fourier toolkit on `ZMod N` (convolution theorem, Parseval, additive energy) | `Fourier.lean` | **proved** |
 | Lemma R-pop (reflection inequality, any finite abelian group) | `Reflection.lean` | **proved** |
 | Ramanujan sums, Möbius form: `ft 1_U (k) = Σ_{d∣N} μ(d)(N/d)[dk = 0]` | `Ramanujan.lean` | **proved** |
-| Energy of the units: `E(ZMod N) = Σ_z J(z)²` multiplicative (CRT), exact at prime powers (gives `‖ν⋆ν‖² = ∏(1+(l-1)⁻³) = 1+η`) | `SparseEnergy.lean` | **proved** |
+| Energy of the units: `E(ZMod N) = Σ_z J(z)²` multiplicative (CRT), exact at prime powers | `SparseEnergy.lean` | **proved** |
+| `𝔼(ν⋆ν)² = N·E/φ(N)⁴ = ∏_{p∣N}(1+(p-1)⁻³) = 1+η` and `1+η ≤ exp(S₃)` | `EnergyFormula.lean` | **proved** |
 | Theorem T (prime-free core: `inf_M m₃(M) > 1/3`) | — | in progress (roadmap below) |
 | `Target`: (R) ∧ Lemma P ⇒ Main Theorem | — | roadmap below |
 
@@ -42,7 +43,7 @@ states them as named hypotheses and does not assume anything else:
 
 **Phase 2: Theorem T (prime-free, no hypotheses).** In order:
 1. Fourier analysis on `ZMod n`: Plancherel, convolution, additive energy (**done**); the fourth-moment facts (F1)–(F3).
-2. The weight `ν = 1_U |G|/|U|` on a sparse group (all prime factors `> L`): Ramanujan sums (Möbius form **done**; closed form `c_N(k) = μ(q)φ(N)/φ(q)` next), then `η = ∏(1 + u_l³) - 1` and its bound.
+2. The weight `ν = 1_U |G|/|U|` on a sparse group (all prime factors `> L`): Ramanujan sums (Möbius form **done**; closed form `c_N(k) = μ(q)φ(N)/φ(q)` next), then `η = ∏(1 + u_l³) - 1` and `η ≤ exp(S₃) - 1` (**done**); the explicit bound on `S₃` for primes `> L` remains.
 3. Lemma E-pop and the reflection inequality Lemma R-pop (R-pop **done**).
 4. Lemma V (variance of the three-weight average).
 5. Theorem W, the weak sparse Kneser theorem `μ(C_{K₀}(A)) ≥ m + c'` for `L ≥ L₀`.

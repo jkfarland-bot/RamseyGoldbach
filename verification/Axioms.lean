@@ -21,3 +21,5 @@ open RamseyGoldbach
 #print axioms unitEnergy_mul
 #print axioms unitPairs_primePow
 #print axioms unitEnergy_primePow
+#print axioms energyRatio_eq_prod
+#print axioms energyRatio_le_exp
