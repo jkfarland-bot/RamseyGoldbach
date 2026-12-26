@@ -40,3 +40,8 @@
 'RamseyGoldbach.Sparse.mean3_triS_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.Sparse.mean3_triS_sub_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.Sparse.lemmaV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.momentRatio_eq_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.momentLocal_two_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.momentLocal_five_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.Sparse.mean_gnu_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.Sparse.lemmaV_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]

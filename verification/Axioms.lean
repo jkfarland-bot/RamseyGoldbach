@@ -44,3 +44,8 @@ open RamseyGoldbach
 #print axioms Sparse.mean3_triS_sq
 #print axioms Sparse.mean3_triS_sub_sq
 #print axioms Sparse.lemmaV
+#print axioms momentRatio_eq_prod
+#print axioms momentLocal_two_bounds
+#print axioms momentLocal_five_bounds
+#print axioms Sparse.mean_gnu_pow
+#print axioms Sparse.lemmaV_explicit

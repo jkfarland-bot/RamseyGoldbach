@@ -75,3 +75,13 @@ No `sorry`, `admit`, `axiom` or `native_decide` in the sources.
 | `mean3_triS_sq` | `𝔼𝒮² = 𝔼_{x,x'} a(x)a(x')g(x−x')³` | holds for every `a` |
 | `lemmaV (0 ≤ a ≤ ν)` | `Var 𝒮 ≤ m²A_V + B_V` | Lean gives the exact intermediate `m²(𝔼w−1) + ((1+η)·Var w)^{1/2}` with `w = g³`; `𝔼w = ŵ(0)` and `Var w = ∑_{χ≠0} ŵ(χ)² = Σ`. The bounds `𝔼w − 1 ≤ A_V` and `Σ ≤ …` by local factors `w_l`, `ω_l` are the next step |
 | proof route | Fourier, `∑|â|²ŵ ≤ (∑|â|⁴)^{1/2} Σ^{1/2}` | physical space: `∑ a a' (w−𝔼w)(x−x') = ⟨a⋆ã, w−𝔼w⟩` (`sum_pair`), Cauchy–Schwarz, `‖a⋆ã‖² ≤ N³(1+η)` (`sum_sq_sconv_refl_le`). Does not use `ŵ ≥ 0` |
+
+## Moments.lean (Lemma V, local factors)
+
+| Lean | Paper | Check |
+|---|---|---|
+| `momentLocal j p = p^j((p−1)^{j+1} + (p−1)(p−2)^{j+1})/(p−1)^{2(j+1)}` | local factor of `𝔼g^{j+1}` | equals `(1+u)^j(u + (1−u)^{j+1})`, `u = 1/(p−1)`; for `j = 2`: `1 + 3u³ + u⁴ − u⁵` = the note's `w_l` (`momentLocal_two_eq`) |
+| `momentRatio_eq_prod (hN : N ≠ 0)` | `ŵ(0) = ∏ w_l` (and `∑_χ ŵ² = ∏(w_l² + (l−1)ω_l²)`) | Lean uses `𝔼g⁶ = ∏ f₆(l)` directly, which is the same number by Parseval; prime powers allowed (`b ≥ 1` arbitrary, value independent of `b`) |
+| `momentLocal_two_bounds (3 ≤ p)` | `ŵ(0) − 1 ≤ A_V = exp(3S₃ + S₃/L) − 1` | Lean: `f₃ − 1 ≤ 4u³`, so `𝔼w − 1 ≤ exp(4S₃) − 1`. Slightly weaker constant than the note's `3 + 1/L`; harmless (L₀ is not binding) |
+| `momentLocal_five_bounds (3 ≤ p)` | `Σ ≤ exp(6S₃+2S₃/L)(exp(9(1+1/L)⁴S₃) − 1)` | Lean: `f₆ − 1 ≤ 26u³` (true maximum of `(f₆−1)/u³` on `u ≤ 1/2` is `23.32`), so `Var w ≤ 𝔼w² − 1 ≤ exp(26S₃) − 1`. Different shape, same order `O(S₃)` |
+| `lemmaV_explicit (2 ≤ L) (all prime factors > L) (0 ≤ a ≤ ν)` | `Var 𝒮 ≤ m²A_V + B_V = O(1/L)` | explicit, uniform in `N` and exponents; non-vacuous: right side → 0 as `L → ∞` since `s3Bound L → 0` |
