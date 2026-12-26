@@ -216,3 +216,6 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.abs_selW_le_rpow
 #print axioms RamseyGoldbach.sum_near_le_one
 #print axioms RamseyGoldbach.large_q_part
+#print axioms RamseyGoldbach.two_R4_lt
+#print axioms RamseyGoldbach.gtProp42small_of_smallQ
+#print axioms RamseyGoldbach.targetR_of_smallQ_minor

@@ -210,3 +210,6 @@ TR.targetR : TargetR
 'RamseyGoldbach.abs_selW_le_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.sum_near_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.large_q_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.two_R4_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.gtProp42small_of_smallQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.targetR_of_smallQ_minor' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -71,5 +71,6 @@ import RamseyGoldbach.SelbergRamanujan
 import RamseyGoldbach.SelbergFractions
 import RamseyGoldbach.DivisorBound
 import RamseyGoldbach.SelbergCutoff
+import RamseyGoldbach.SelbergCount
 import RamseyGoldbach.LemmaPZero
 import RamseyGoldbach.LemmaPMajor

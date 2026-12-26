@@ -152,3 +152,14 @@ uniformly in `R ≥ 1`.
 With `X = |B|` and `|f| ≤ 1` on `B` this is `C |B|^{1+δ}`, as in Green–Tao. **What is left of (R)** is now only the
 small-`q` part of (4.4), i.e. (4.5): `∑_{q<|B|} q^{δ−1} #{(b, b', a) : ‖(b−b')/N + a/q‖ ≤ 1/(6N)} ≪ |B|^{7/6}`, which
 Green–Tao prove by Hölder and the moments `E_{0<|n|≤N/2} d_{|B|}(n)^m ≪_m |B|^ε` of the restricted divisor function.
+
+**Update (SelbergCount.lean).** The pieces are assembled: `gtProp42small_of_smallQ : GTSmallQ → GTProp42small`
+(cutoff `qfN_le_count` with `K = (R²)!`, large `q` with `X = |B|` and `δ = 1/12`, and the small `q` from the
+hypothesis), so
+
+`targetR_of_smallQ_minor : GTSmallQ → LemmaPMinor → MainTheorem gammaR`.
+
+`GTSmallQ` is Green–Tao's (4.5) in a purely combinatorial form: for `B ⊆ [0, N)` with `|B| ≤ (R T_N²)⁶`,
+`∑_{b,b'∈B} ∑_{q≤R², q<|B|} q^{−11/12} #{a ∈ (ℤ/q)^* : ‖(b−b')/N + a/q‖ ≤ 1/(6N)} ≤ C|B|^{7/6}`. No analysis is left
+on the (R) side: what remains is this count (Green–Tao: Poisson back to a sum over `n`, Hölder, and the moments of
+`d_{|B|}`), and Lemma P's minor arcs.
