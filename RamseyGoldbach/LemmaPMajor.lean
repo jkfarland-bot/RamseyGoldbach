@@ -41,7 +41,7 @@ theorem eAdd_int (k : ℤ) : eAdd k = 1 := by
   exact Complex.exp_int_mul_two_pi_mul_I k
 
 /-- **Lemma P on a major arc** `|ξ − a/q| ≤ D/Y` whose denominator `q` has all prime factors `≤ L`. -/
-theorem lemmaP_major (L : ℕ) (hL : 3 ≤ L) {ε D : ℝ} (hε : 0 < ε) (hD : 0 ≤ D) {q : ℕ} (hq : 1 ≤ q)
+theorem lemmaP_major (L : ℕ) (_hL : 3 ≤ L) {ε D : ℝ} (hε : 0 < ε) (hD : 0 ≤ D) {q : ℕ} (hq : 1 ≤ q)
     (hqL : ∀ p, p.Prime → p ∣ q → p ≤ L) :
     ∃ XP : ℕ, ∀ X : ℕ, XP ≤ X → ∀ b : ℕ, 1 ≤ b → b ≤ WL L → Nat.Coprime b (WL L) →
       ∀ (a : ℤ) (β : ℝ), |β| * ((X : ℝ) / WL L) ≤ D →

@@ -95,8 +95,8 @@ theorem sum_moebius_coprime {q l : ℕ} (hq : Squarefree q) :
   have hq0 := hq.ne_zero
   have hgq : Nat.gcd q l ∣ q := Nat.gcd_dvd_left q l
   by_cases h : q ∣ l
-  · rw [if_pos h, Nat.gcd_eq_left h, Nat.div_self (Nat.pos_of_ne_zero hq0)]; simp
-  · rw [if_neg h, sum_divisors_moebius_eq_zero]
+  · rw [ite_eq_left h, Nat.gcd_eq_left h, Nat.div_self (Nat.pos_of_ne_zero hq0)]; simp
+  · rw [ite_eq_right h, sum_divisors_moebius_eq_zero]
     intro h1
     apply h
     have : Nat.gcd q l = q := by
@@ -133,9 +133,9 @@ theorem selW_eq_sum_e (R : ℕ) {q : ℕ} (hq : Squarefree q) :
     simp only [coprime_lcm_iff]
     by_cases ha : Nat.Coprime e a
     · by_cases hb : Nat.Coprime e b
-      · rw [if_pos ⟨ha, hb⟩, if_pos ha, if_pos hb]
-      · rw [if_neg (fun h => hb h.2), if_neg hb]; simp
-    · rw [if_neg (fun h => ha h.1), if_neg ha]; simp
+      · rw [ite_eq_left ⟨ha, hb⟩, ite_eq_left ha, ite_eq_left hb]
+      · rw [ite_eq_right (fun h => hb h.2), ite_eq_right hb]; simp
+    · rw [ite_eq_right (fun h => ha h.1), ite_eq_right ha]; simp
   rw [sum_congr rfl fun a ha => sum_congr rfl fun b hb => h1 a ha b hb]
   rw [sum_congr rfl fun a _ => sum_comm, sum_comm]
   refine sum_congr rfl fun e _ => ?_
@@ -154,8 +154,8 @@ theorem sum_moebius_dvd_both {e : ℕ} (he : e ≠ 0) (a : ℕ) :
     exact ⟨fun ⟨⟨h1, _⟩, h2⟩ => ⟨⟨h1, h2⟩, Nat.gcd_ne_zero_left he⟩, fun ⟨⟨h1, h2⟩, _⟩ => ⟨⟨h1, he⟩, h2⟩⟩
   rw [hset]
   by_cases h : Nat.Coprime e a
-  · rw [if_pos h, show Nat.gcd e a = 1 from h]; simp
-  · rw [if_neg h, sum_divisors_moebius_eq_zero h]
+  · rw [ite_eq_left h, show Nat.gcd e a = 1 from h]; simp
+  · rw [ite_eq_right h, sum_divisors_moebius_eq_zero h]
 
 theorem selY_eq_zero_of_lt {R m : ℕ} (hm : R < m) : selY R m = 0 := by
   unfold selY
@@ -184,18 +184,18 @@ theorem selYC_eq {R k e : ℕ} (hR : 1 ≤ R) (he : Squarefree e) (hk : k ∈ Ic
         exact ⟨fun h => hkf.mul_dvd_of_dvd_of_dvd h.1 h.2,
           fun h => ⟨(dvd_mul_right k f).trans h, (dvd_mul_left f k).trans h⟩⟩
       by_cases hka : k ∣ a
-      · rw [if_pos hka]
+      · rw [ite_eq_left hka]
         have : (if Nat.Coprime e a then selLam R a else 0) / a =
             (∑ f ∈ e.divisors, (if f ∣ a then (moebius f : ℝ) else 0)) * (selLam R a / a) := by
           rw [hs]; split_ifs <;> simp
         rw [this, sum_mul]
         refine sum_congr rfl fun f hf => ?_
         by_cases hfa : f ∣ a
-        · rw [if_pos hfa, if_pos ((hc f hf).mp ⟨hka, hfa⟩)]
-        · rw [if_neg hfa, if_neg (fun h => hfa ((hc f hf).mpr h).2)]; simp
-      · rw [if_neg hka]
+        · rw [ite_eq_left hfa, ite_eq_left ((hc f hf).mp ⟨hka, hfa⟩)]
+        · rw [ite_eq_right hfa, ite_eq_right (fun h => hfa ((hc f hf).mpr h).2)]; simp
+      · rw [ite_eq_right hka]
         refine (sum_eq_zero fun f hf => ?_).symm
-        rw [if_neg (fun h => hka ((hc f hf).mpr h).1), mul_zero]
+        rw [ite_eq_right (fun h => hka ((hc f hf).mpr h).1), mul_zero]
     rw [sum_congr rfl hpt, sum_comm]
     refine sum_congr rfl fun f _ => ?_
     rw [← mul_sum, sum_filter]
@@ -405,7 +405,7 @@ theorem sum_totient_gcd_le (R : ℕ) {q : ℕ} (hq : Squarefree q) :
     refine (sum_le_sum hpt).trans ?_
     have hinj : Set.InjOn (fun k => k / g) ↑S := by
       intro k hk k' hk' heq
-      simp only [hSdef, coe_filter, Set.mem_setOf_eq, mem_Icc] at hk hk'
+      simp only [hSdef, coe_filter, Set.mem_ofPred_eq, mem_Icc] at hk hk'
       have h1 : g ∣ k := hk.2 ▸ Nat.gcd_dvd_right q k
       have h2 : g ∣ k' := hk'.2 ▸ Nat.gcd_dvd_right q k'
       simp only at heq

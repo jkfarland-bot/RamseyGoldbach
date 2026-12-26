@@ -52,10 +52,10 @@ theorem sum_ramC_divisors {l : ℕ} (hl : l ≠ 0) (n : ℕ) :
         exact ⟨m, by rw [Nat.mul_assoc, ← hm, Nat.mul_div_cancel' hel]⟩
       · exact Nat.mul_ne_zero he0.ne' (fun h => by subst h; exact hk0 (Nat.eq_zero_of_zero_dvd hkd))
     · rintro ⟨q, e⟩ hx
-      simp only [mem_coe, mem_sigma, mem_filter, Nat.mem_divisors] at hx
+      simp only [mem_sigma, mem_filter, Nat.mem_divisors] at hx
       simp only [Nat.mul_div_cancel' hx.2.1.1]
     · rintro ⟨e, k⟩ hx
-      simp only [mem_coe, mem_sigma, mem_filter, Nat.mem_divisors] at hx
+      simp only [mem_sigma, mem_filter, Nat.mem_divisors] at hx
       have he0 : 0 < e := Nat.pos_of_dvd_of_pos hx.1.1.1 (Nat.pos_of_ne_zero hl)
       simp only [Nat.mul_div_cancel_left k he0]
     · rintro ⟨q, e⟩ hx
@@ -168,7 +168,7 @@ theorem selW_eq_zero_of_lt (R : ℕ) {q : ℕ} (hq : R ^ 2 < q) : selW R q = 0 :
   unfold selW
   rw [sum_eq_zero fun a ha => sum_eq_zero fun b hb => ?_, mul_zero]
   have ha1 := mem_Icc.mp ha; have hb1 := mem_Icc.mp hb
-  rw [if_neg]
+  rw [ite_eq_right]
   intro h
   have hl0 : 0 < Nat.lcm a b := Nat.lcm_pos (by omega) (by omega)
   have : q ≤ a * b := (Nat.le_of_dvd hl0 h).trans

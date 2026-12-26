@@ -137,10 +137,10 @@ theorem sum_moebius_multiples {t m : ℕ} (ht : Squarefree t) (hmt : m ∣ t) (h
       rw [Nat.mul_div_cancel_left k hmpos]
       exact ⟨(Nat.mul_dvd_mul_iff_left hmpos).mp hd1, right_ne_zero_of_mul hd2⟩
     · intro k hk
-      simp only [mem_filter, Nat.mem_divisors, mem_coe] at hk ⊢
+      simp only [mem_filter, Nat.mem_divisors] at hk ⊢
       exact ⟨⟨Nat.mul_dvd_mul_left m hk.1, Nat.mul_ne_zero hm0 hk.2⟩, dvd_mul_right m k⟩
     · intro d hd
-      simp only [mem_filter, mem_coe] at hd
+      simp only [mem_filter] at hd
       exact Nat.mul_div_cancel' hd.2
     · intro k _
       exact Nat.mul_div_cancel_left k hmpos
@@ -233,9 +233,9 @@ theorem selG_mul_selY {R : ℕ} (hR : 1 ≤ R) (m : ℕ) :
   rw [sum_sigma']
   refine sum_nbij' (fun x => ⟨x.1 * x.2, x.1⟩) (fun x => ⟨x.2, x.1 / x.2⟩) ?_ ?_ ?_ ?_ ?_
   · rintro ⟨d, q⟩ hx
-    simp only [mem_sigma, mem_filter, mem_Icc, mem_coe] at hx
+    simp only [mem_sigma, mem_filter, mem_Icc] at hx
     obtain ⟨⟨⟨hd1, hdR⟩, hmd⟩, ⟨hq1, hqR⟩, hcop⟩ := hx
-    simp only [mem_coe, mem_sigma, mem_filter, mem_Icc, Nat.mem_divisors]
+    simp only [mem_sigma, mem_filter, mem_Icc, Nat.mem_divisors]
     have hd0 : 0 < d := by omega
     rw [Nat.mul_div_cancel_left q hd0]
     refine ⟨⟨Nat.one_le_iff_ne_zero.mpr (Nat.mul_ne_zero (by omega) (by omega)), ?_⟩,
@@ -243,18 +243,18 @@ theorem selG_mul_selY {R : ℕ} (hR : 1 ≤ R) (m : ℕ) :
     calc d * q ≤ d * (R / d) := Nat.mul_le_mul_left d hqR
       _ ≤ R := Nat.mul_div_le R d
   · rintro ⟨t, d⟩ hx
-    simp only [mem_coe, mem_sigma, mem_filter, mem_Icc, Nat.mem_divisors] at hx
+    simp only [mem_sigma, mem_filter, mem_Icc, Nat.mem_divisors] at hx
     obtain ⟨⟨ht1, htR⟩, ⟨⟨hdt, -⟩, hmd⟩, hcop⟩ := hx
-    simp only [mem_coe, mem_sigma, mem_filter, mem_Icc]
+    simp only [mem_sigma, mem_filter, mem_Icc]
     have hd0 : 0 < d := Nat.pos_of_dvd_of_pos hdt (by omega)
     have hdle : d ≤ t := Nat.le_of_dvd (by omega) hdt
     exact ⟨⟨⟨hd0, by omega⟩, hmd⟩, ⟨Nat.div_pos hdle hd0, Nat.div_le_div_right htR⟩, hcop⟩
   · rintro ⟨d, q⟩ hx
-    simp only [mem_coe, mem_sigma, mem_filter, mem_Icc] at hx
+    simp only [mem_sigma, mem_filter, mem_Icc] at hx
     have hd0 : 0 < d := by omega
     simp only [Nat.mul_div_cancel_left q hd0]
   · rintro ⟨t, d⟩ hx
-    simp only [mem_coe, mem_sigma, mem_filter, mem_Icc, Nat.mem_divisors] at hx
+    simp only [mem_sigma, mem_filter, mem_Icc, Nat.mem_divisors] at hx
     simp only [Nat.mul_div_cancel' hx.2.1.1.1]
   · rintro ⟨d, q⟩ hx
     simp only [mem_sigma, mem_filter, mem_Icc] at hx
@@ -268,7 +268,7 @@ theorem selY_eq {R m : ℕ} (hR : 1 ≤ R) (hm : m ∈ Icc 1 R) :
     selY R m = (moebius m : ℝ) / (Nat.totient m * selG R) := by
   have hG := selG_one_le hR
   have h := selG_mul_selY hR m
-  rw [sum_congr rfl fun t ht => selI_eq (m := m) (mem_Icc.mp ht).1, sum_ite_eq' , if_pos hm] at h
+  rw [sum_congr rfl fun t ht => selI_eq (m := m) (mem_Icc.mp ht).1, sum_ite_eq' , ite_eq_left hm] at h
   have hG0 : selG R ≠ 0 := by linarith
   rw [mul_comm, ← div_div, div_right_comm, ← h]
   field_simp
