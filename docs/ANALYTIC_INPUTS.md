@@ -177,3 +177,6 @@ bound (`DivisorMoments.lean`): `dX_moment_le`: for every `m` and `η > 0`, `∑_
 `∑ d_X^m ≤ N ∑_{q_i ≤ X} 1/lcm(q_i) ≤ N ∑_{l ≤ X^m} τ(l)^m/l` (`sum_dX_pow_le`, `sum_inv_lcm_le`). Left for
 `GTSmallQ`: steps (i) (Fejér majorant of the count and the `t`-expansion), (ii) the `q`-sum bound, (iii) and the
 Hölder step of (iv).
+Step (ii)'s `q`-sum is also proved: `sum_gcd_rpow_le`: `∑_{q≤X} q^{δ−1} gcd(q, t) ≤ δ⁻¹ X^δ d_X(t)` for `0 < δ ≤ 1`
+(with `sum_rpow_le`: `∑_{k≤K} k^{δ−1} ≤ K^δ/δ`, by Bernoulli). Left for `GTSmallQ`: step (i) (Fejér majorant and
+the expansion in `t`), the `t = 0` term (iii), and the Hölder step joining Parseval to `dX_moment_le`.

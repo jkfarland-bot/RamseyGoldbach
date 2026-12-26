@@ -223,3 +223,6 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.sum_dX_pow_le
 #print axioms RamseyGoldbach.sum_inv_lcm_le
 #print axioms RamseyGoldbach.dX_moment_le
+#print axioms RamseyGoldbach.rpow_step
+#print axioms RamseyGoldbach.sum_rpow_le
+#print axioms RamseyGoldbach.sum_gcd_rpow_le

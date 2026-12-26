@@ -49,7 +49,7 @@ theorem sum_inv_lcm_le (X m : ℕ) :
     have hdvd : univ.lcm f ∣ ∏ i, f i := Finset.lcm_dvd_prod _ _
     have hprod_pos : 0 < ∏ i, f i := prod_pos fun i _ => hpos i
     have hprod_le : ∏ i, f i ≤ X ^ m := by
-      calc ∏ i, f i ≤ ∏ _i : Fin m, X := prod_le_prod' fun i _ => (mem_Icc.mp (hf i)).2
+      calc ∏ i, f i ≤ ∏ _i : Fin m, X := prod_le_prod fun i _ => (mem_Icc.mp (hf i)).2
         _ = X ^ m := by rw [prod_const, card_univ, Fintype.card_fin]
     have hl0 : univ.lcm f ≠ 0 := by
       intro h0; rw [h0] at hdvd; exact hprod_pos.ne' (Nat.eq_zero_of_zero_dvd hdvd)
@@ -138,5 +138,108 @@ theorem dX_moment_le (m : ℕ) {η : ℝ} (hη : 0 < η) :
         gcongr
         exact (sum_inv_lcm_le X m).trans (hsumY.trans hfinal)
     _ = Cτ ^ m * (1 + 1 / δ) * N * (X : ℝ) ^ η := by ring
+
+/-- `δ k^{δ−1} ≤ k^δ − (k − 1)^δ` for `k ≥ 1`, `0 < δ ≤ 1` (Bernoulli). -/
+theorem rpow_step {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ ≤ 1) {k : ℕ} (hk : 1 ≤ k) :
+    δ * (k : ℝ) ^ (δ - 1) ≤ (k : ℝ) ^ δ - ((k : ℝ) - 1) ^ δ := by
+  have hk0 : (0 : ℝ) < k := by exact_mod_cast hk
+  have hb := rpow_one_add_le_one_add_mul_self (s := -(1 / (k : ℝ))) (p := δ)
+    (by rw [neg_le_neg_iff, div_le_one hk0]; exact_mod_cast hk) hδ0.le hδ1
+  have e1 : ((k : ℝ) - 1) = (k : ℝ) * (1 + -(1 / (k : ℝ))) := by field_simp; ring
+  have e2 : (k : ℝ) ^ (δ - 1) = (k : ℝ) ^ δ / k := Real.rpow_sub_one hk0.ne' δ
+  rw [e1, Real.mul_rpow hk0.le (by
+    have : (1 : ℝ) / k ≤ 1 := by rw [div_le_one hk0]; exact_mod_cast hk
+    linarith), e2]
+  have hkδ : 0 ≤ (k : ℝ) ^ δ := Real.rpow_nonneg hk0.le δ
+  have := mul_le_mul_of_nonneg_left hb hkδ
+  have e3 : (k : ℝ) ^ δ * (1 + δ * -(1 / (k : ℝ))) = (k : ℝ) ^ δ - δ * ((k : ℝ) ^ δ / k) := by ring
+  linarith
+
+/-- `∑_{k ≤ K} k^{δ−1} ≤ K^δ / δ` for `0 < δ ≤ 1`. -/
+theorem sum_rpow_le {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ ≤ 1) (K : ℕ) :
+    ∑ k ∈ Icc 1 K, (k : ℝ) ^ (δ - 1) ≤ (K : ℝ) ^ δ / δ := by
+  induction K with
+  | zero => simp [Real.zero_rpow hδ0.ne']
+  | succ K ih =>
+    rw [sum_Icc_succ_top (by omega)]
+    have hs := rpow_step hδ0 hδ1 (k := K + 1) (by omega)
+    push_cast at hs ⊢
+    rw [add_sub_cancel_right] at hs
+    rw [le_div_iff₀ hδ0] at ih ⊢
+    rw [add_mul]
+    nlinarith
+
+/-- **Step (ii)**: `∑_{q ≤ X} q^{δ−1} gcd(q, t) ≤ δ⁻¹ X^δ d_X(t)`. -/
+theorem sum_gcd_rpow_le {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ ≤ 1) (X t : ℕ) :
+    ∑ q ∈ Icc 1 X, (q : ℝ) ^ (δ - 1) * Nat.gcd q t ≤ (X : ℝ) ^ δ / δ * dX X t := by
+  classical
+  -- `gcd(q, t)` is one of the common divisors `e ≤ X`
+  have h1 : ∀ q ∈ Icc 1 X, (q : ℝ) ^ (δ - 1) * Nat.gcd q t ≤
+      ∑ e ∈ (Icc 1 X).filter (· ∣ t), (if e ∣ q then (e : ℝ) * (q : ℝ) ^ (δ - 1) else 0) := by
+    intro q hq
+    have hq1 := mem_Icc.mp hq
+    have hg1 : 1 ≤ Nat.gcd q t := Nat.gcd_pos_of_pos_left t (by omega)
+    have hgmem : Nat.gcd q t ∈ (Icc 1 X).filter (· ∣ t) :=
+      mem_filter.mpr ⟨mem_Icc.mpr ⟨hg1, (Nat.le_of_dvd (by omega) (Nat.gcd_dvd_left q t)).trans hq1.2⟩,
+        Nat.gcd_dvd_right q t⟩
+    have := single_le_sum (f := fun e => if e ∣ q then (e : ℝ) * (q : ℝ) ^ (δ - 1) else 0)
+      (fun e _ => by split_ifs <;> positivity) hgmem
+    simp only [Nat.gcd_dvd_left, ite_true] at this
+    linarith
+  calc ∑ q ∈ Icc 1 X, (q : ℝ) ^ (δ - 1) * Nat.gcd q t
+      ≤ ∑ q ∈ Icc 1 X, ∑ e ∈ (Icc 1 X).filter (· ∣ t), (if e ∣ q then (e : ℝ) * (q : ℝ) ^ (δ - 1) else 0) :=
+        sum_le_sum h1
+    _ = ∑ e ∈ (Icc 1 X).filter (· ∣ t), ∑ q ∈ Icc 1 X, (if e ∣ q then (e : ℝ) * (q : ℝ) ^ (δ - 1) else 0) :=
+        sum_comm
+    _ ≤ ∑ e ∈ (Icc 1 X).filter (· ∣ t), (X : ℝ) ^ δ / δ := by
+        refine sum_le_sum fun e he => ?_
+        have he1 := (mem_Icc.mp (mem_filter.mp he).1)
+        have he0 : (0 : ℝ) < e := by exact_mod_cast he1.1
+        -- reindex `q = e k`
+        have hre : ∑ q ∈ Icc 1 X, (if e ∣ q then (e : ℝ) * (q : ℝ) ^ (δ - 1) else 0) =
+            ∑ k ∈ Icc 1 (X / e), (e : ℝ) * ((e * k : ℕ) : ℝ) ^ (δ - 1) := by
+          rw [← sum_filter]
+          refine sum_nbij' (fun q => q / e) (fun k => e * k) ?_ ?_ ?_ ?_ ?_
+          · intro q hq
+            obtain ⟨hq1, hdq⟩ := mem_filter.mp hq
+            obtain ⟨k, rfl⟩ := hdq
+            have := mem_Icc.mp hq1
+            rw [Nat.mul_div_cancel_left _ (by omega)]
+            refine mem_Icc.mpr ⟨?_, ?_⟩
+            · rcases Nat.eq_zero_or_pos k with h | h
+              · rw [h, mul_zero] at this; omega
+              · exact h
+            · exact (Nat.le_div_iff_mul_le (by omega)).mpr (by rw [mul_comm]; exact this.2)
+          · intro k hk
+            have := mem_Icc.mp hk
+            refine mem_filter.mpr ⟨mem_Icc.mpr ⟨?_, ?_⟩, dvd_mul_right e k⟩
+            · exact Nat.mul_pos (by omega) this.1
+            · have := (Nat.le_div_iff_mul_le (by omega)).mp this.2; rw [mul_comm]; exact this
+          · intro q hq
+            obtain ⟨-, hdq⟩ := mem_filter.mp hq
+            exact Nat.mul_div_cancel' hdq
+          · intro k _
+            exact Nat.mul_div_cancel_left _ (by omega)
+          · intro q hq
+            obtain ⟨-, hdq⟩ := mem_filter.mp hq
+            rw [Nat.mul_div_cancel' hdq]
+        rw [hre]
+        have hsum := sum_rpow_le hδ0 hδ1 (X / e)
+        have hXe : ((X / e : ℕ) : ℝ) ≤ (X : ℝ) / e := Nat.cast_div_le
+        calc ∑ k ∈ Icc 1 (X / e), (e : ℝ) * ((e * k : ℕ) : ℝ) ^ (δ - 1)
+            = (e : ℝ) ^ δ * ∑ k ∈ Icc 1 (X / e), (k : ℝ) ^ (δ - 1) := by
+              rw [mul_sum]
+              refine sum_congr rfl fun k _ => ?_
+              push_cast
+              rw [Real.mul_rpow he0.le (Nat.cast_nonneg _), ← mul_assoc]
+              congr 1
+              rw [Real.rpow_sub_one he0.ne']; field_simp
+          _ ≤ (e : ℝ) ^ δ * (((X / e : ℕ) : ℝ) ^ δ / δ) := by gcongr
+          _ ≤ (e : ℝ) ^ δ * (((X : ℝ) / e) ^ δ / δ) := by
+              gcongr
+          _ = (X : ℝ) ^ δ / δ := by
+              rw [Real.div_rpow (Nat.cast_nonneg _) he0.le]
+              field_simp
+    _ = (X : ℝ) ^ δ / δ * dX X t := by rw [sum_const, nsmul_eq_mul, dX]; ring
 
 end RamseyGoldbach
