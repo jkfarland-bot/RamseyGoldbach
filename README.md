@@ -28,6 +28,7 @@ The baseline is `1/3`, the truth is at most `1/2`, and the statement fails for a
 | `S₃ = ∑_{l∈T}(l-1)⁻³ ≤ (1/8)(k₀⁻³+k₀⁻²/2)`, `k₀=⌈L/2⌉`, primes `> L ≥ 2`; so `1+η ≤ exp(that)` | `CubeSum.lean` | **proved** |
 | (F2): for `0 ≤ d ≤ ν`: `‖d⋆d‖₂² ≤ 1+η`, `‖d⋆ν−𝔼d‖₂² ≤ ((1+η)η)^{1/2}` (≤ `(2η)^{1/2}` if `η ≤ 1`), `μ{d⋆ν > 𝔼d+s} ≤ ((1+η)η)^{1/2}/s²` | `SparseF2.lean` | **proved** |
 | Lemma E-pop: for `0 ≤ d ≤ ν`, `m = 𝔼d`, `C = {d⋆d ≥ τ}`: `m² ≤ mμ(C) + τ + ((1+η)η)^{1/4}` | `EPop.lean` | **proved** |
+| Lemma V (structural): `𝔼𝒮 = m`, `𝔼𝒮² = 𝔼 a(x)a(x')g(x−x')³`, `Var 𝒮 ≤ m²(𝔼w−1) + ((1+η)Var w)^{1/2}`, `w = g³` | `LemmaV.lean` | **proved** (local-factor evaluation of `𝔼w`, `Var w` next) |
 | Theorem T (prime-free core: `inf_M m₃(M) > 1/3`) | — | in progress (roadmap below) |
 | `Target`: (R) ∧ Lemma P ⇒ Main Theorem | — | roadmap below |
 

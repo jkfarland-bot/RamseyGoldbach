@@ -36,3 +36,7 @@
 'RamseyGoldbach.Sparse.mean_nconv' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.Sparse.epop' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.Sparse.epop_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.Sparse.mean3_triS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.Sparse.mean3_triS_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.Sparse.mean3_triS_sub_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.Sparse.lemmaV' depends on axioms: [propext, Classical.choice, Quot.sound]
