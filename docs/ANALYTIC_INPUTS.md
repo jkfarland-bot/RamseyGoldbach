@@ -117,3 +117,8 @@ rather than `|B| ≤ R^{ε}`. Their small-set argument (smooth cutoff, Poisson, 
 of the restricted divisor function `d_{|B|}`) uses the size of `B` only to bound the `n = 0` term `N⁻¹|B|³` by
 `|B|`, i.e. it needs `|B|² ≤ N`. Our range meets this for large `N` because `τ(n) = N^{o(1)}`; that divisor
 bound is not yet in Lean.)
+
+**Update (SelbergRamanujan.lean).** Ramanujan sums as exponential sums, `ramC_eq_sum_eAdd`:
+`c_q(n) = ∑_{a<q, (a,q)=1} e(an/q)` (from the Möbius form `ft_unitInd` of `Ramanujan.lean`), and hence Green–Tao's
+form (3.3) of the expansion, `selBeta_expand_exp`: `β_R(n) = ∑_{q≤R²} w(q) ∑_{a∈(ℤ/q)^*} e(an/q)` for `n ≥ 1`.
+This is the expansion their small-set argument starts from.

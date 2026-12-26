@@ -67,5 +67,6 @@ import RamseyGoldbach.SelbergCoeff
 import RamseyGoldbach.SelbergGT
 import RamseyGoldbach.SelbergDyadic
 import RamseyGoldbach.SelbergLarge
+import RamseyGoldbach.SelbergRamanujan
 import RamseyGoldbach.LemmaPZero
 import RamseyGoldbach.LemmaPMajor

@@ -200,3 +200,6 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.qfN_le_of_le
 #print axioms RamseyGoldbach.gtProp42set_of_small
 #print axioms RamseyGoldbach.targetR_of_GT42small_minor
+#print axioms RamseyGoldbach.ramC_eq_ft
+#print axioms RamseyGoldbach.ramC_eq_sum_eAdd
+#print axioms RamseyGoldbach.selBeta_expand_exp
