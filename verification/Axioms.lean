@@ -165,3 +165,7 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.lemmaP_major
 #print axioms RamseyGoldbach.lemmaP_of_minor
 #print axioms RamseyGoldbach.targetR_of_GY_minor
+#print axioms RamseyGoldbach.selG_ge
+#print axioms RamseyGoldbach.selBeta_prime
+#print axioms RamseyGoldbach.restrictionR_of_Sel
+#print axioms RamseyGoldbach.targetR_of_Sel_minor

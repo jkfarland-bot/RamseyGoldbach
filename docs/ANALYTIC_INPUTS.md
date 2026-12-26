@@ -19,21 +19,21 @@ The theorem is proved in Lean from two named hypotheses, (R) `RestrictionR` and 
 The standard proof of restriction for the primes needs **no `L`-functions**. One proves the estimate
 for a majorant built from truncated divisor sums and lets the primes inherit it.
 
-* **Done (this PR):** `RestrictionGY.lean` states `RestrictionGY`, the exponent-3 restriction estimate
-  for functions bounded by the Goldston–Yıldırım majorant
-  `ν_R(n) = (∑_{d∣n, d≤R} μ(d) log(R/d))² / log R`, `R = ⌊X^{1/4}⌋`, and proves
-  `restrictionR_of_GY : RestrictionGY → RestrictionR` (primes `p > R` have `ν_R(p) = log R ≥ (log p)/8`;
-  primes `≤ R` are negligible). Hence `targetR_of_GY : RestrictionGY → LemmaP → MainTheorem gammaR`.
-* **Left:** a proof of `RestrictionGY`, following Green (Ann. Math. 2005, §4–6) or Green–Tao (2006):
-  1. the mean `∑_{n≤N} ν_R(n) ≪ N` (an Euler-product computation; the Selberg sieve file has the
-     main-term machinery);
-  2. the Fourier transform of `ν_R` near `a/q`: `ν_R` is a combination of indicators of progressions
-     `d₁d₂ ∣ n`, so `ν̂_R` is explicit; it is small unless `q` is small (Ramanujan sums are already in
-     `Ramanujan.lean`);
-  3. Bourgain's large-spectrum argument: for `|f| ≤ ν_R`, the number of `δ`-large Fourier coefficients
-     is `≪ δ^{-2-ε}`, which gives the `L^p` bound for every `p > 2`, in particular `p = 3`.
-  Each step is elementary. Our estimate is several weeks of Lean. The exact form of `RestrictionGY`
-  (level `X^{1/4}`, no `W`-trick) should be checked against the papers before that work starts.
+* **Done (this PR):** `RestrictionSel.lean` defines the Selberg sieve majorant
+  `β_R(n) = G(R)(∑_{d∣n, d≤R} λ_d)²` exactly as Green–Tao (2006, arXiv:math/0405581, (7.11), (8.2)), states
+  `RestrictionSel` (their Proposition 4.2 at `p = 3`, `R = ⌊N^{1/20}⌋`, for `|f| ≤ β_R`), and proves
+  `restrictionR_of_Sel : RestrictionSel → RestrictionR`: on primes `p > R`, `β_R(p) = G(R) ≥ (1/2)log(R+1)`
+  (`selG_ge`), so `log p ≤ 40 β_R(p)`; primes `≤ R` are negligible.
+* An earlier version used the Goldston–Yıldırım majorant (`RestrictionGY.lean`). Green–Tao remark (§8)
+  that its restriction estimate is *not* established in their paper, so that hypothesis is not from the
+  literature; it is kept only as an example of the reduction.
+* **Left:** a proof of `RestrictionSel`, following Green–Tao (2006, §3–4 and §7):
+  1. the Fourier expansion `β_R(n) = ∑_{q ≤ R²} ∑_{a ∈ (ℤ/q)*} w(a/q) e(−an/q)` with
+     `|w(a/q)| ≤ 3^{ω(q)}/φ(q)`-type bounds and `w = 0` for non-squarefree `q` (their Proposition 3.1,
+     proved in §7 following Ramaré–Ruzsa; Ramanujan sums are already in `Ramanujan.lean`);
+  2. the mean `E β_R = O(1)` (their Lemma 4.1);
+  3. the Tomas–Stein / large-spectrum argument of §4 (Proposition 4.1, then duality for 4.2).
+  Each step is elementary (no `L`-functions). Our estimate is several weeks of Lean.
 
 ## Lemma P: needs Siegel–Walfisz
 

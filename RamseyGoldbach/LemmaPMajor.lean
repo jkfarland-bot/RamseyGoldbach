@@ -2,7 +2,7 @@
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
 import RamseyGoldbach.LemmaPZero
-import RamseyGoldbach.RestrictionGY
+import RamseyGoldbach.RestrictionSel
 
 /-!
 # Lemma P on the major arcs with `L`-smooth denominators
@@ -203,5 +203,10 @@ theorem lemmaP_of_minor (h : LemmaPMinor) : LemmaP := by
 /-- The improved target from the majorant restriction estimate and the minor-arc part of Lemma P. -/
 theorem targetR_of_GY_minor (hGY : RestrictionGY) (hmin : LemmaPMinor) : MainTheorem gammaR :=
   targetR_of_GY hGY (lemmaP_of_minor hmin)
+
+/-- **What is left of the whole theorem**: the Selberg-majorant restriction estimate (Green–Tao 2006,
+Proposition 4.2) and the minor-arc part of Lemma P. -/
+theorem targetR_of_Sel_minor (hS : RestrictionSel) (hmin : LemmaPMinor) : MainTheorem gammaR :=
+  targetR_of_Sel hS (lemmaP_of_minor hmin)
 
 end RamseyGoldbach

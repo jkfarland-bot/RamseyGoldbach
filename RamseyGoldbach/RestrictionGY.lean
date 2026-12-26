@@ -12,6 +12,11 @@ smooth majorant of the primes, built from truncated divisor sums, and the primes
 (Green, *Roth's theorem in the primes*, Ann. Math. 2005, §4–6; Green–Tao, *Restriction theory of the Selberg
 sieve, with applications*, J. Théor. Nombres Bordeaux 2006).
 
+**Caution.** Green–Tao (2006, §8) prove the restriction estimate for the *Selberg* majorant and remark that
+the corresponding Fourier information for the Goldston–Yıldırım majorant used here is not established in their
+paper. So `RestrictionGY` is not a statement from the literature; use `RestrictionSel` (`RestrictionSel.lean`),
+which is Green–Tao's Proposition 4.2. This file is kept because the reduction pattern is the same.
+
 This file does the first step: it states the majorant estimate `RestrictionGY` for the Goldston–Yıldırım
 majorant
 `ν_R(n) = (∑_{d ∣ n, d ≤ R} μ(d) log(R/d))² / log R`, at level `R = ⌊X^{1/4}⌋`,
