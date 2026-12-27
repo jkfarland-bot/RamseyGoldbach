@@ -284,3 +284,7 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.ev_minor_ineq
 #print axioms RamseyGoldbach.lemmaP_of_SW_vino
 #print axioms RamseyGoldbach.targetR_of_SW_vino
+#print axioms RamseyGoldbach.vinoBound
+#print axioms RamseyGoldbach.swBound_iff
+#print axioms RamseyGoldbach.lemmaP_of_SW
+#print axioms RamseyGoldbach.targetR_of_SW

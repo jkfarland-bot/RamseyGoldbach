@@ -278,3 +278,7 @@ TR.targetR : TargetR
 'RamseyGoldbach.ev_minor_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.lemmaP_of_SW_vino' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.targetR_of_SW_vino' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.vinoBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.swBound_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.lemmaP_of_SW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.targetR_of_SW' depends on axioms: [propext, Classical.choice, Quot.sound]
