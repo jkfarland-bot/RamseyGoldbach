@@ -14,7 +14,7 @@ with `β(0) B ≤ δ ≤ 1`:
 
 namespace RamseyGoldbach.TR
 
-open Finset Real Kernel Fourier
+open Finset Real Kernel RamseyGoldbach.Fourier
 
 variable {W M' : ℕ} [NeZero W] [NeZero M']
 
@@ -42,7 +42,7 @@ theorem sm_f_le {f : Fin 3 → ZMod (W * M') → ℝ} (hf : ColourParts W M' L X
     sm (betaK S A T) (f j) x ≤ 2 * varpi W := by
   have hT : 0 < T := by linarith
   have h1 := sm_mono (fun t => (betaK_pos S A T t).le) (hf.le j) x
-  have h2 := sm_lamG_le (S := S) L X hWL hW2 hWX hXM hT hA hB hP x
+  have h2 := sm_lamG_le (S := S) (A := A) (T := T) L X hWL hW2 hWX hXM hB hP x
   have h3 : betaK S A T 0 * B ≤ δ := by
     have := betaK_zero_le_mu hT1 hTM hA hn hd (S := S)
     calc betaK S A T 0 * B ≤ 1 / (muL d A n * T) * B := mul_le_mul_of_nonneg_right this hB
@@ -56,15 +56,14 @@ theorem sum_sm_f_ge {f : Fin 3 → ZMod (W * M') → ℝ} (hf : ColourParts W M'
     (hT1 : 1 ≤ T) (hTM : 2 * T ≤ M') (hA : 0 ≤ A) (hn : 0 < n) (hd : S.card ≤ d)
     {B δ : ℝ} (hB : 0 ≤ B) (hP : FibreUniform W L X B)
     (hBδ : B / (muL d A n * T) ≤ δ) (x : ZMod (W * M')) (hcop : Nat.Coprime (x.val % W) W)
-    (V : ℕ) (hV0 : 0 < V) (hV1 : V ≤ x.val / W) (hV2 : x.val / W + V ≤ (X - x.val % W) / W)
-    (hVM : 2 * (X / W + V) < M') :
+    (V : ℕ) (hV0 : 0 < V) (hV1 : V ≤ x.val / W) (hV2 : x.val / W + V ≤ (X - x.val % W) / W) :
     varpi W * (1 - 48 * T / (V * muL d A n) - δ) ≤ ∑ j, sm (betaK S A T) (f j) x := by
   have hT : 0 < T := by linarith
   have hμ := muL_pos d A hn
   rw [← sm_sum]
   have e : (fun y => ∑ j, f j y) = lamG (W := W) (M' := M') L X := funext hf.sum
   rw [e]
-  refine le_trans ?_ (sm_lamG_ge (S := S) L X hW2 hWX hXM hT hA hP x hcop V hV1 hV2 hVM)
+  refine le_trans ?_ (sm_lamG_ge (S := S) L X hW2 hWX hXM hP x hcop V hV1 hV2)
   have hϖ := varpi_pos (W := W) (by omega)
   refine mul_le_mul_of_nonneg_left ?_ hϖ.le
   have htail := sum_tail_le_mu hT1 hTM hA hn hd (S := S) (V : ℝ)

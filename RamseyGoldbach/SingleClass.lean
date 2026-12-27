@@ -42,7 +42,7 @@ theorem classSums_colMod3_subset (i : Fin 3) :
     rintro N ⟨p, q, hp, hq, rfl, h1, h2⟩
     simp only [Set.mem_singleton_iff]
     rcases prime_mod3 hp with a | a | a <;> rcases prime_mod3 hq with b | b | b <;>
-      simp_all [colMod3] <;> omega
+      simp_all [colMod3]
 
 theorem evenCount_inter_even (S : Set ℕ) (Z : ℕ) : evenCount (S ∩ {N | Even N}) Z = evenCount S Z := by
   classical
@@ -53,8 +53,8 @@ theorem evenCount_inter_even (S : Set ℕ) (Z : ℕ) : evenCount (S ∩ {N | Eve
 theorem evenCount_classSums_colMod3_le (i : Fin 3) (Z : ℕ) :
     evenCount (classSums colMod3 i) Z ≤ Z / (2 * 3) + 1 := by
   rcases classSums_colMod3_subset i with h | h | h
-  · rw [← evenCount_inter_even]; exact (evenCount_mono h Z).trans (evenCount_mod_le 3 2 (by norm_num) Z)
-  · rw [← evenCount_inter_even]; exact (evenCount_mono h Z).trans (evenCount_mod_le 3 4 (by norm_num) Z)
+  · rw [← evenCount_inter_even]; exact (evenCount_mono h Z).trans (evenCount_mod_le 3 2 Z)
+  · rw [← evenCount_inter_even]; exact (evenCount_mono h Z).trans (evenCount_mod_le 3 4 Z)
   · exact (evenCount_mono h Z).trans ((evenCount_finite_le (Set.finite_singleton 6) Z).trans (by simp))
 
 /-- **The single-class statement fails.** For the colouring by `p mod 3`, no colour class `Cᵢ` has `Cᵢ + Cᵢ` of

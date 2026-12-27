@@ -84,7 +84,7 @@ theorem evenCount_finite_le {S : Set ℕ} (hS : S.Finite) (Z : ℕ) : evenCount 
   intro N; simp
 
 /-- The even `N ≤ Z` in one residue class `r` modulo `2m` number at most `Z / (2m) + 1`. -/
-theorem evenCount_mod_le (m r : ℕ) (hm : 0 < m) (Z : ℕ) :
+theorem evenCount_mod_le (m r : ℕ) (Z : ℕ) :
     evenCount {N | N % (2 * m) = r} Z ≤ Z / (2 * m) + 1 := by
   classical
   unfold evenCount

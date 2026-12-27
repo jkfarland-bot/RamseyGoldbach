@@ -90,7 +90,7 @@ theorem hcore_of_prop36 {L : ℕ} (hL : L1 ≤ L) (K : ℕ) :
     ∀ k₀ : ℕ, 1 ≤ k₀ → k₀ ≤ K → ∀ _ : NeZero (WL L * k₀),
       ∀ (Γ : Finset (ZMod (WL L * k₀))) (g : ZMod (WL L * k₀) → Fin 3), (∀ u ∈ Γ, IsUnit u) →
       (1 - eps0) * (Nat.totient (WL L * k₀) : ℝ) ≤ Γ.card →
-      (1 / 3 + gammaNote) * ((evenClasses (WL L * k₀)).card : ℝ) ≤
+      (1 / 3 + gammaR) * ((evenClasses (WL L * k₀)).card : ℝ) ≤
         (#{c ∈ evenClasses (WL L * k₀) | tauD (WL L1 * K) * rQ c ≤ monoCount Γ g c} : ℕ) := by
   intro k₀ hk1 hkK _ Γ g hΓ hcard
   obtain ⟨s, r, hsr, hs, hr⟩ := smooth_rough k₀ L1 (by omega)

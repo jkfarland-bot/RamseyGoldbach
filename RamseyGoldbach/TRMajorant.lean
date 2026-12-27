@@ -14,7 +14,7 @@ error is bounded through `β̂ ≥ 0`, `∑ β̂ = M' β(0)` and the Fourier uni
 
 namespace RamseyGoldbach.TR
 
-open Finset Real Kernel Fourier
+open Finset Real Kernel RamseyGoldbach.Fourier
 
 set_option linter.unusedSectionVars false
 
@@ -109,7 +109,7 @@ theorem lamG_nonneg (n : ZMod (W * M')) : 0 ≤ lamG (W := W) (M' := M') L X n :
 theorem LambdaL_eq_zero_of_not_coprime (hWL : ∀ p, p.Prime → p ∣ W → p ≤ L) {b : ℕ}
     (hb : ¬ Nat.Coprime b W) (m : ℕ) : LambdaL L (W * m + b) = 0 := by
   unfold LambdaL
-  rw [if_neg]
+  rw [ite_eq_right]
   rintro ⟨hq, hL⟩
   obtain ⟨p, hp, hpb, hpW⟩ := Nat.Prime.not_coprime_iff_dvd.mp hb
   have hpq : p ∣ W * m + b := dvd_add (dvd_mul_of_dvd_left hpW m) hpb
@@ -139,10 +139,10 @@ theorem lamG_fibre (hWX : W ≤ X) {b : ℕ} (hb : b < W) (hW : 0 < W) (m : ZMod
   have hiff : b + W * m.val ≤ X ↔ m.val ≤ (X - b) / W := by
     rw [Nat.le_div_iff_mul_le hW]; constructor <;> intro h <;> nlinarith [Nat.sub_add_cancel (show b ≤ X by omega)]
   by_cases h : m.val ≤ (X - b) / W
-  · rw [if_pos (hiff.mpr h), if_pos h, if_pos h]
+  · rw [ite_eq_left (hiff.mpr h), ite_eq_left h, ite_eq_left h]
     rw [show b + W * m.val = W * m.val + b by ring]
     field_simp; ring
-  · rw [if_neg (fun h' => h (hiff.mp h')), if_neg h, if_neg h]; ring
+  · rw [ite_eq_right (fun h' => h (hiff.mp h')), ite_eq_right h, ite_eq_right h]; ring
 
 theorem ft_gb (hXM : X < W * M') (hW : 0 < W) (b : ℕ) (ξ : ZMod M') :
     ft (fun m => (gb (W := W) L X b m : ℂ)) ξ =
@@ -205,7 +205,7 @@ theorem gb_conv_le (hXM : X < W * M') (hW : 0 < W) {B : ℝ} {b : ℕ} (hb1 : 1 
 
 /-- **Step 1, upper bound**: `sm β Λ' ≤ ϖ (1 + β(0) B)`. -/
 theorem sm_lamG_le (hWL : ∀ p, p.Prime → p ∣ W → p ≤ L) (hW2 : 2 ≤ W) (hWX : W ≤ X)
-    (hXM : X < W * M') (hT : 0 < T) (hA : 0 ≤ A) {B : ℝ} (hB : 0 ≤ B) (hP : FibreUniform W L X B)
+    (hXM : X < W * M') {B : ℝ} (hB : 0 ≤ B) (hP : FibreUniform W L X B)
     (n : ZMod (W * M')) :
     sm (betaK S A T) (lamG L X) n ≤ varpi W * (1 + betaK S A T 0 * B) := by
   have hW : 0 < W := by omega
@@ -240,9 +240,9 @@ theorem sm_lamG_le (hWL : ∀ p, p.Prime → p ∣ W → p ≤ L) (hW2 : 2 ≤ W
     positivity
 
 /-- **Step 1, lower bound** on a fibre coprime to `W`, at distance `≥ V` from the ends of the domain. -/
-theorem sm_lamG_ge (hW2 : 2 ≤ W) (hWX : W ≤ X) (hXM : X < W * M') (hT : 0 < T) (hA : 0 ≤ A)
+theorem sm_lamG_ge (hW2 : 2 ≤ W) (hWX : W ≤ X) (hXM : X < W * M')
     {B : ℝ} (hP : FibreUniform W L X B) (n : ZMod (W * M')) (hcop : Nat.Coprime (n.val % W) W)
-    (V : ℕ) (hV1 : V ≤ n.val / W) (hV2 : n.val / W + V ≤ (X - n.val % W) / W) (hVM : 2 * (X / W + V) < M') :
+    (V : ℕ) (hV1 : V ≤ n.val / W) (hV2 : n.val / W + V ≤ (X - n.val % W) / W) :
     varpi W * (1 - ∑ t ∈ univ.filter (fun t : ZMod M' => (V : ℝ) < absZ t), betaK S A T t -
       betaK S A T 0 * B) ≤ sm (betaK S A T) (lamG L X) n := by
   have hW : 0 < W := by omega
@@ -268,7 +268,7 @@ theorem sm_lamG_ge (hW2 : 2 ≤ W) (hWX : W ≤ X) (hXM : X < W * M') (hT : 0 < 
             betaK S A T t * domInd (W := W) X b ((q : ZMod M') - t) := by
           refine sum_congr rfl fun t ht => ?_
           have ht' : absZ t ≤ V := by
-            have := (mem_filter.mp ht).2; push_neg at this; exact_mod_cast this
+            have := (mem_filter.mp ht).2; push Not at this; exact_mod_cast this
           have hval : ((q : ZMod M') - t).val ≤ (X - b) / W := by
             have hz : ((q : ZMod M') - t) = (((q : ℤ) - t.valMinAbs : ℤ) : ZMod M') := by
               simp [ZMod.coe_valMinAbs]
@@ -292,7 +292,7 @@ theorem sm_lamG_ge (hW2 : 2 ≤ W) (hWX : W ≤ X) (hXM : X < W * M') (hT : 0 < 
             have h2 : ((q : ℤ) - t.valMinAbs).toNat ≤ Mb := by omega
             rw [ZMod.val_natCast, Nat.mod_eq_of_lt (by omega)]
             exact h2
-          unfold domInd; rw [if_pos hval, mul_one]
+          unfold domInd; rw [ite_eq_left hval, mul_one]
       _ ≤ ∑ t, betaK S A T t * domInd (W := W) X b ((q : ZMod M') - t) := by
           refine sum_le_sum_of_subset_of_nonneg (subset_univ _) fun t _ _ => ?_
           exact mul_nonneg (betaK_pos S A T t).le (by unfold domInd; split_ifs <;> norm_num)

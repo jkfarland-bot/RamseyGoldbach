@@ -12,7 +12,7 @@ import RamseyGoldbach.TRWindows
 
 namespace RamseyGoldbach.TR
 
-open Finset Real Kernel Fourier
+open Finset Real Kernel RamseyGoldbach.Fourier
 
 theorem card_evenClasses_ge {Q : ℕ} [NeZero Q] (hQ : 2 ∣ Q) : Q / 2 ≤ (evenClasses Q).card := by
   classical
@@ -21,7 +21,7 @@ theorem card_evenClasses_ge {Q : ℕ} [NeZero Q] (hQ : 2 ∣ Q) : Q / 2 ≤ (eve
       (fun k hk k' hk' h => ?_)
     · have hk := mem_range.mp hk
       have hlt : 2 * k < Q := by omega
-      simp only [evenClasses, coe_filter, mem_univ, true_and, Set.mem_setOf_eq]
+      simp only [evenClasses, coe_filter, mem_univ, true_and, Set.mem_ofPred_eq]
       rw [ZMod.val_natCast, Nat.mod_eq_of_lt hlt]; exact even_two_mul k
     · have hk := mem_range.mp hk; have hk' := mem_range.mp hk'
       have := congrArg ZMod.val h
@@ -68,7 +68,6 @@ theorem tr_fixed (p : TRPar) {L X : ℕ} {f : Fin 3 → ZMod (W * M') → ℝ}
     (hY : ∀ i ≤ p.I, 2 * (p.Q0 i : ℝ) + 6 ≤ p.δ * ((X : ℝ) / W))
     (hNn : ∀ i ≤ p.I, X + W * p.Q0 i < W * M')
     (hQX : ∀ i ≤ p.I, ((W * p.Q0 i : ℕ) : ℝ) ≤ 2 * p.δ * X)
-    (hVM : 2 * (X / W + ⌈p.δ * ((X : ℝ) / W) / 2⌉₊) < M')
     {θ : ℝ} (hθ : 0 ≤ θ)
     (hcore : ∀ i ≤ p.I, ∀ k₀ : ℕ, 1 ≤ k₀ → k₀ ≤ p.Q0 i → ∀ _ : NeZero (W * k₀),
       ∀ (Γ : Finset (ZMod (W * k₀))) (g : ZMod (W * k₀) → Fin 3), (∀ u ∈ Γ, IsUnit u) →
@@ -157,7 +156,7 @@ theorem tr_fixed (p : TRPar) {L X : ℕ} {f : Fin 3 → ZMod (W * M') → ℝ}
       have hNn' : X + W * k₀ < W * M' := by
         have := hNn i hi; have : W * k₀ ≤ W * p.Q0 i := Nat.mul_le_mul_left _ hkQ'; omega
       have key := tr1_level p hf hWL hW2 hWX hXM hB hP hsupp hsum hR hX hi (hlev i hi) (hhY i hi)
-        (hWQ0 i hi) hk1 hkQ' hkθ Bs hBs hBcard hwr (hY i hi) hNn' hVM hP1 hP2 Γ hΓu
+        (hWQ0 i hi) hk1 hkQ' hkθ Bs hBs hBcard hwr (hY i hi) hNn' hP1 hP2 Γ hΓu
         (fun u hu => (mem_filter.mp hu).2) (p.hτf _).le hNe hN1 hN2 hmono
       have : 4 * p.cstar i * X = p.τf (p.Q0 i) * p.h i * X / (24 * p.Q0 i) := by
         unfold TRPar.cstar; have := p.Q0_pos i
@@ -170,7 +169,7 @@ theorem tr_fixed (p : TRPar) {L X : ℕ} {f : Fin 3 → ZMod (W * M') → ℝ}
   -- TR2
   set Z := univ.filter fun z : ZMod (W * M') => ∃ j, p.cstar i * X <
     |rconv (f j) z - rconv (sl p X f (i + 1) j) z|
-  have hZ : (Z.card : ℝ) ≤ p.δ * X := tr2_level p hsupp hsum hR hX hWX hi (hlev (i + 1) hiI)
+  have hZ : (Z.card : ℝ) ≤ p.δ * X := tr2_level p hsupp hsum hR hX hi (hlev (i + 1) hiI)
   set F := (range (2 * X)).filter fun N : ℕ => Even N ∧
     p.cstar i * X ≤ ∑ j, rconv (f j) (N : ZMod (W * M'))
   have hTF : (T.card : ℝ) ≤ F.card + Z.card := by
@@ -193,7 +192,7 @@ theorem tr_fixed (p : TRPar) {L X : ℕ} {f : Fin 3 → ZMod (W * M') → ℝ}
           rconv (f j) (N : ZMod (W * M')) := by
         intro j
         by_contra hc
-        push_neg at hc
+        push Not at hc
         apply hNZ
         refine mem_filter.mpr ⟨mem_univ _, j, ?_⟩
         rw [abs_sub_comm]

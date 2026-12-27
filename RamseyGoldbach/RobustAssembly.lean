@@ -199,8 +199,8 @@ theorem rstep1 {τ : ℝ} (hτ : 0 ≤ τ) {c : R} (hc : c ∈ evensF R) :
     have h3 : 0 ≤ τ * rR c * nconv (nu N) (nu N) z :=
       mul_nonneg (mul_nonneg hτ (rR_nonneg c)) (hnn z)
     by_cases hz : z ∈ popSet col del τ c
-    · rw [if_pos hz]; linarith [hI2 z]
-    · rw [if_neg hz, zero_add]
+    · rw [ite_eq_left hz]; linarith [hI2 z]
+    · rw [ite_eq_right hz, zero_add]
       simp only [popSet, mem_filter, mem_univ, true_and, not_le] at hz
       linarith [hI1 z]
   have h1 : mean I ≤ (N : ℝ)⁻¹ * ∑ z ∈ popSet col del τ c, nconv (nu N) (nu N) z +
@@ -473,7 +473,7 @@ theorem rcore (hk : S.k₀ = 2) (hpp : 0 ≤ S.pp) (hN6 : N.Coprime 6)
         fun x _ _ => betaF_nonneg del x
     linarith
   -- the fibre sum
-  have hcW : cW = 15 / 10000000 := rfl
+  have hcW : cW = 1 / 4000 := rfl
   have he6 := e6_nonneg (N := N)
   have hf : ∑ x ∈ U, f x ≥ ((U.card : ℝ) - H.card) * cW - Bd.card * (1 + cW) -
       H.card * e6 N - U.card * δ := by

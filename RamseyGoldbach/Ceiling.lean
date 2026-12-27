@@ -31,7 +31,7 @@ theorem evenCount_monoSums_colMod4_le (Z : ℕ) : evenCount (monoSums colMod4) Z
     _ ≤ evenCount {N | N % (2 * 2) = 2} Z + evenCount {4} Z := evenCount_union_le _ _ _
     _ ≤ (Z / (2 * 2) + 1) + 1 := by
         gcongr
-        · exact evenCount_mod_le 2 2 (by norm_num) Z
+        · exact evenCount_mod_le 2 2 Z
         · exact (evenCount_finite_le (Set.finite_singleton 4) Z).trans (by simp)
 
 /-- **Ceiling.** There is a 3-colouring of the primes whose union of monochromatic sumsets does not have lower

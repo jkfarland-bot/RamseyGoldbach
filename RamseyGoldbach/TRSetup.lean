@@ -13,7 +13,7 @@ The smoothing `sm β f (x) = ∑_t β(t) f(x - W t)` has Fourier transform `f̂(
 
 namespace RamseyGoldbach.TR
 
-open Finset Real Kernel Fourier
+open Finset Real Kernel RamseyGoldbach.Fourier
 
 set_option linter.unusedSectionVars false
 

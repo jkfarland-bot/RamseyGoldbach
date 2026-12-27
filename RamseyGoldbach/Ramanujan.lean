@@ -42,8 +42,8 @@ theorem unitInd_eq (x : ZMod N) : unitInd x = ∑ d ∈ N.divisors, if d ∣ x.v
   rw [hset, moebius_sum_divisors]
   unfold unitInd
   by_cases h : IsUnit x
-  · rw [if_pos h, if_pos (by rwa [isUnit_iff_coprime_val, Nat.Coprime] at h)]
-  · rw [if_neg h, if_neg (by rwa [isUnit_iff_coprime_val, Nat.Coprime] at h)]
+  · rw [ite_eq_left h, ite_eq_left (by rwa [isUnit_iff_coprime_val, Nat.Coprime] at h)]
+  · rw [ite_eq_right h, ite_eq_right (by rwa [isUnit_iff_coprime_val, Nat.Coprime] at h)]
 
 /-- The character sum over the multiples of a divisor `d` of `N`. -/
 theorem sum_multiples (d : ℕ) (hd : d ∣ N) (k : ZMod N) :
@@ -90,10 +90,10 @@ theorem sum_multiples (d : ℕ) (hd : d ∣ N) (k : ZMod N) :
     push_cast; rw [nsmul_eq_mul]; ring
   simp_rw [hpow]
   by_cases h0 : (d : ZMod N) * k = 0
-  · rw [if_pos h0]
+  · rw [ite_eq_left h0]
     have : ζ = 1 := by rw [hζ, h0, neg_zero]; exact AddChar.map_zero_eq_one _
     simp [this]
-  · rw [if_neg h0]
+  · rw [ite_eq_right h0]
     have hζ1 : ζ ≠ 1 := by
       intro h
       apply h0

@@ -45,16 +45,26 @@ The baseline is `1/3`, the truth is at most `1/2`, and the statement fails for a
 | **Lemma TR, Steps 3–7 and the fixed scale**: energy increment on the iterated frequency sets, Dirichlet cofactor `k₀ ≤ Q₀` and Bohr set, stability (‡), good units, TR1 per window `[2P₀, 2P₀+Q)` (`Q = W k₀`), TR2 (Chebyshev); `tr_fixed`: many even `N < 2X` have `∑_j f_j⋆f_j(N) ≥ c* X`; the constants exist (`exists_TRPar`) | `TRCompare.lean` … `TRFixedX.lean`, `TRParExists.lean` | **proved** |
 | **Assembly**: Prop 3.6 at `Q = W_L k₀` (smooth/rough split), colour parts `f_j = Λ'·1[col = j]`, `∑_j f_j⋆f_j(N) ≤ log²N · r_mono(N)`, Lemma P ⇒ fibre uniformity | `TRCore.lean`, `TRColour.lean`, `TRMain.lean` | **proved** |
 | `Target`: (R) ∧ Lemma P ⇒ Main Theorem (`target : Target`) | `TRMain.lean` | **proved** (standard axioms) |
+| **Larger gain** `targetR : TargetR`: the same with `γ_R = (9/20)Π(10¹⁶)·2.5·10⁻⁴ ≥ 6.889·10⁻⁸` (634 × the note's γ), via a piecewise Theorem W and `L₁ = 10¹⁶`; see `docs/GAIN.md` | `TheoremW.lean`, `PiBound.lean`, `Prop36.lean`, `TRMain.lean` | **proved** (standard axioms) |
+| **More colours**: `θ₂ ≤ 1/2`, `θ_k ≤ 1/3` (k ≥ 4), `θ_k ≤ 4/15` (k ≥ 8) by residue colourings; lower bounds for `k ≥ 4` need a new core input, see `docs/K_COLOURS.md` | `KColours.lean` | **proved** (standard axioms) |
+| **Single class**: some class `Cᵢ + Cᵢ` has upper even density `≥ (1/3 + γ_R)/3` under (R) and Lemma P | `SingleClassPos.lean` | **proved** (standard axioms) |
+| **(R) from the Selberg sieve majorant**: `RestrictionSel → RestrictionR`, where `RestrictionSel` is Green–Tao's restriction estimate for the Selberg majorant (proved there without `L`-functions); see `docs/ANALYTIC_INPUTS.md` | `RestrictionSel.lean` (and `RestrictionGY.lean`, superseded) | **proved** (standard axioms); `RestrictionSel` itself not yet in Lean |
+| **Selberg weights**: `|λ_d| ≤ 1`, `y_m = μ(m)/(φ(m)G(R))`, `∑ λλ/[d₁,d₂] = 1/G(R)`, and the mean `∑_{n≤N} β_R(n) ≤ N + R³` (Green–Tao's Lemma 4.1): the first steps toward `RestrictionSel` | `SelbergMean.lean` | **proved** (standard axioms) |
+| **Fourier expansion of `β_R`** (Green–Tao Prop. 3.1(iii)–(iv)): `β_R(n) = ∑_{q ≤ R²} w(q) c_q(n)` with Ramanujan sums `c_q`, `w(1) = 1`, `w(q) = 0` for non-squarefree `q` and for `q > R²` | `SelbergFourier.lean` | **proved** (standard axioms) |
+| **Fourier coefficients of `β_R` are small**: `|w(q)| ≤ τ(q)³/φ(q)` for squarefree `q` (Green–Tao (7.12)/(3.4) in a slightly weaker form, still `≪ q^{ε−1}`) | `SelbergCoeff.lean` | **proved** (standard axioms) |
+| **(R) from Green–Tao's Proposition 4.2 verbatim**: `restrictionSel_of_GT : GTProp42 → RestrictionSel` (with `a_n = f(n)/β_R(n)` and the mean bound), so `targetR_of_GT_minor : GTProp42 → LemmaPMinor → MainTheorem gammaR`; also `β_R(n) ≤ R τ(n)²` | `SelbergGT.lean` | **proved** (standard axioms); `GTProp42` is a published theorem not yet in Lean |
+| **Lemma P on the major arcs** with `L`-smooth denominators (including `ξ = 0` and `|ξ| ≤ D/Y`), from Mathlib's prime number theorem in progressions | `LemmaPZero.lean`, `LemmaPMajor.lean` | **proved** (standard axioms) |
+| **What is left**: `targetR_of_lemmaP : LemmaP → MainTheorem gammaR` (and `targetR_of_minor : LemmaPMinor → MainTheorem gammaR`). **(R) is proved**: `restrictionR : RestrictionR` (Green–Tao Prop 4.2 at `p = 3`, via `gtSmallQ`, the small-`q` count (4.5), proved by an elementary route: Fejér majorant, `|c_q(t)| ≤ τ(q) gcd(q,t)`, Parseval for a set, Hölder with `p = 25/24`, moments of `d_X`). Only `LemmaPMinor`, the minor-arc part of Lemma P (Vinogradov + Siegel–Walfisz), stays open | `SmallQ.lean`, `SelbergCount.lean`, the `Selberg*.lean`, `Divisor*.lean`, `LemmaPMajor.lean` files | **proved** (standard axioms); one hypothesis open |
 
 All proved results use only the standard axioms (`verification/axioms.log`). See `docs/STATEMENT_AUDIT.md`.
 
 ### What is assumed
 
-Two inputs from analytic number theory are true theorems in the literature but are not in Mathlib; the project
-states them as named hypotheses and does not assume anything else:
+Originally two inputs from analytic number theory were stated as named hypotheses. Since 26 Dec the first is
+**proved in Lean** (`restrictionR`, `SmallQ.lean`); only the second remains assumed:
 
 * `RestrictionR`: the `L³` restriction estimate for the primes (Bourgain; Green, *Roth's theorem in the primes*,
-  Thm 2.1; Green–Tao, Prop 4.2).
+  Thm 2.1; Green–Tao, Prop 4.2). **Proved**: `restrictionR : RestrictionR`, standard axioms.
 * `LemmaP`: Fourier uniformity of `Λ` in reduced classes mod a fixed `W` (Siegel–Walfisz and Vinogradov's minor-arc
   bound; proved in the note, §4.2).
 

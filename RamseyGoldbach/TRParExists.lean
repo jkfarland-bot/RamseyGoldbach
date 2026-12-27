@@ -7,24 +7,34 @@ import RamseyGoldbach.TRPar
 # Lemma TR: the constants exist
 
 `exists_TRPar`: for every `δ ∈ (0, 1/100]`, `C ≥ 0`, `ε₀ > 0` and positive `τ_f`, there is a
-`TRPar` with these four entries. The levels are built one after another; the only non-explicit
-choice is the pair `(A, n_B)` of `exists_A_n`.
+`TRPar` with these four entries. The levels are built one after another, every choice explicit
+(the pair `(A, n_B)` is `(AAn, nAn)`, see `An_spec`).
 -/
 
 namespace RamseyGoldbach.TR
 
 open Finset Real Kernel
 
-/-- A large Gaussian parameter `A` with a box size `n` keeping `μ` of size `e^{-2} n^{-d}`. -/
-theorem exists_A_n (d : ℕ) {ρ ε : ℝ} (hρ : 0 < ρ) (hε : 0 < ε) :
-    ∃ A : ℝ, 0 ≤ A ∧ ∃ n : ℕ, 0 < n ∧ exp (-A * ρ ^ 2) / muL d A n ^ 2 ≤ ε := by
+/-- The explicit box size: `n = ⌈e⁴ k! / (c^k ε)⌉ + 1` with `k = 2d + 1`, `c = ρ²/((d+1)π²)`. -/
+noncomputable def nAn (d : ℕ) (ρ ε : ℝ) : ℕ :=
+  ⌈exp 4 * (2 * d + 1).factorial / ((1 / ((d + 1) * π ^ 2) * ρ ^ 2) ^ (2 * d + 1) * ε)⌉₊ + 1
+
+/-- The explicit Gaussian parameter `A = n² / ((d+1)π²)`. -/
+noncomputable def AAn (d : ℕ) (ρ ε : ℝ) : ℝ := 1 / ((d + 1) * π ^ 2) * (nAn d ρ ε : ℝ) ^ 2
+
+/-- A large Gaussian parameter `A` with a box size `n` keeping `μ` of size `e^{-2} n^{-d}`,
+given explicitly. -/
+theorem An_spec (d : ℕ) {ρ ε : ℝ} (hρ : 0 < ρ) (hε : 0 < ε) :
+    0 ≤ AAn d ρ ε ∧ 0 < nAn d ρ ε ∧ exp (-AAn d ρ ε * ρ ^ 2) / muL d (AAn d ρ ε) (nAn d ρ ε) ^ 2 ≤ ε := by
+  unfold AAn
   set t : ℝ := 1 / ((d + 1) * π ^ 2) with ht
   have hπ : 0 < π := pi_pos
   have ht0 : 0 < t := by positivity
   set c : ℝ := t * ρ ^ 2 with hc
   have hc0 : 0 < c := by positivity
   set k := 2 * d + 1
-  set n : ℕ := ⌈exp 4 * k.factorial / (c ^ k * ε)⌉₊ + 1 with hn
+  set n : ℕ := nAn d ρ ε with hn
+  replace hn : n = ⌈exp 4 * k.factorial / (c ^ k * ε)⌉₊ + 1 := rfl
   have hn1 : 1 ≤ n := by omega
   have hnr : (1 : ℝ) ≤ n := by exact_mod_cast hn1
   have hn0 : (0 : ℝ) < n := by linarith
@@ -32,7 +42,7 @@ theorem exists_A_n (d : ℕ) {ρ ε : ℝ} (hρ : 0 < ρ) (hε : 0 < ε) :
     have := Nat.le_ceil (exp 4 * k.factorial / (c ^ k * ε))
     have h2 : ((⌈exp 4 * k.factorial / (c ^ k * ε)⌉₊ : ℕ) : ℝ) + 1 = n := by rw [hn]; push_cast; ring
     linarith
-  refine ⟨t * n ^ 2, by positivity, n, by omega, ?_⟩
+  refine ⟨by positivity, by omega, ?_⟩
   -- `μ ≥ e^{-2}/n^d`
   have hexp : t * n ^ 2 * d * π ^ 2 / (n : ℝ) ^ 2 ≤ 1 := by
     rw [ht]; field_simp; nlinarith
@@ -67,6 +77,11 @@ theorem exists_A_n (d : ℕ) {ρ ε : ℝ} (hρ : 0 < ρ) (hε : 0 < ε) :
         rw [div_le_iff₀ (by positivity)]
         rw [div_lt_iff₀ (by positivity)] at hnbig
         nlinarith [pow_pos hc0 k]
+
+/-- `An_spec` as an existence statement. -/
+theorem exists_A_n (d : ℕ) {ρ ε : ℝ} (hρ : 0 < ρ) (hε : 0 < ε) :
+    ∃ A : ℝ, 0 ≤ A ∧ ∃ n : ℕ, 0 < n ∧ exp (-A * ρ ^ 2) / muL d A n ^ 2 ≤ ε :=
+  ⟨_, (An_spec d hρ hε).1, _, (An_spec d hρ hε).2.1, (An_spec d hρ hε).2.2⟩
 
 section build
 
@@ -112,8 +127,8 @@ noncomputable def dnext (l : LD) : ℕ := l.d + ⌊192 * π * C / κf δ C τf l
 
 /-- `(A, n_B)` of the next level. -/
 noncomputable def Annext (l : LD) : ℝ × ℕ :=
-  Classical.epsilon fun An : ℝ × ℕ => 0 ≤ An.1 ∧ 0 < An.2 ∧
-    exp (-An.1 * ρnext δ C ε₀ τf l ^ 2) / muL (dnext δ C τf l) An.1 An.2 ^ 2 ≤ εE δ C ε₀ τf l
+  (AAn (dnext δ C τf l) (ρnext δ C ε₀ τf l) (εE δ C ε₀ τf l),
+    nAn (dnext δ C τf l) (ρnext δ C ε₀ τf l) (εE δ C ε₀ τf l))
 
 /-- The next level. -/
 noncomputable def ldnext (l : LD) : LD :=
@@ -169,10 +184,10 @@ theorem ldseq_good (hδ : 0 < δ) (hC : 0 ≤ C) (hε₀ : 0 < ε₀) (hτf : �
       have : 0 < π * l.A * l.d + 1 := by have := pi_pos; positivity
       exact lt_min (by have := pi_pos; positivity) (by positivity)
     have hε' : 0 < εE δ C ε₀ τf l := by unfold εE; exact lt_min (by positivity) (by positivity)
-    have hspec := Classical.epsilon_spec (p := fun An : ℝ × ℕ => 0 ≤ An.1 ∧ 0 < An.2 ∧
-      exp (-An.1 * ρnext δ C ε₀ τf l ^ 2) / muL (dnext δ C τf l) An.1 An.2 ^ 2 ≤ εE δ C ε₀ τf l)
-      (by obtain ⟨A, hA, n, hn, h⟩ := exists_A_n (dnext δ C τf l) hρ' hε'
-          exact ⟨(A, n), hA, hn, h⟩)
+    have hspec : 0 ≤ (Annext δ C ε₀ τf l).1 ∧ 0 < (Annext δ C ε₀ τf l).2 ∧
+        exp (-(Annext δ C ε₀ τf l).1 * ρnext δ C ε₀ τf l ^ 2) /
+          muL (dnext δ C τf l) (Annext δ C ε₀ τf l).1 (Annext δ C ε₀ τf l).2 ^ 2 ≤ εE δ C ε₀ τf l :=
+      An_spec (dnext δ C τf l) hρ' hε'
     have hμ := muL_pos (dnext δ C τf l) (Annext δ C ε₀ τf l).1 hspec.2.1
     refine ⟨hspec.1, hspec.2.1, hρ'.le, ?_, ?_, ?_⟩
     · show 0 < min (min (l.τ / 2) _) (min _ (min 1 _))
@@ -197,10 +212,10 @@ theorem Annext_spec (hδ : 0 < δ) (hC : 0 ≤ C) (hε₀ : 0 < ε₀) (hτf : �
     have : 0 < π * l.A * l.d + 1 := by have := pi_pos; positivity
     exact lt_min (by have := pi_pos; positivity) (by positivity)
   have hε' : 0 < εE δ C ε₀ τf l := by unfold εE; exact lt_min (by positivity) (by positivity)
-  have hspec := Classical.epsilon_spec (p := fun An : ℝ × ℕ => 0 ≤ An.1 ∧ 0 < An.2 ∧
-    exp (-An.1 * ρnext δ C ε₀ τf l ^ 2) / muL (dnext δ C τf l) An.1 An.2 ^ 2 ≤ εE δ C ε₀ τf l)
-    (by obtain ⟨A, hA, n, hn, h⟩ := exists_A_n (dnext δ C τf l) hρ' hε'
-        exact ⟨(A, n), hA, hn, h⟩)
+  have hspec : 0 ≤ (Annext δ C ε₀ τf l).1 ∧ 0 < (Annext δ C ε₀ τf l).2 ∧
+      exp (-(Annext δ C ε₀ τf l).1 * ρnext δ C ε₀ τf l ^ 2) /
+        muL (dnext δ C τf l) (Annext δ C ε₀ τf l).1 (Annext δ C ε₀ τf l).2 ^ 2 ≤ εE δ C ε₀ τf l :=
+    An_spec (dnext δ C τf l) hρ' hε'
   exact ⟨hρ', hspec⟩
 
 /-- The inequalities linking a level to the next (`hZ`, `hU`). -/

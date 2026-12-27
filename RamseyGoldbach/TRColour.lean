@@ -12,7 +12,7 @@ of `tr_fixed` that concern `f` alone, and bound `∑_j f_j ⋆ f_j (N) ≤ log²
 
 namespace RamseyGoldbach.TR
 
-open Finset Real Fourier
+open Finset Real RamseyGoldbach.Fourier
 
 variable {W M' : ℕ} [NeZero W] [NeZero M']
 
@@ -93,7 +93,7 @@ theorem sum_lamG_le {L X : ℕ} (hXN : X < W * M') :
   have := sum_norm_le_of_restr (X := X) (f := fun n => ((if n ≤ X then LambdaL L n else 0 : ℝ) : ℂ))
     (fun n h => by
       by_cases h' : n ≤ X
-      · simp only [h', if_true, ne_eq, Complex.ofReal_eq_zero] at h
+      · simp only [h', ite_true, ne_eq, Complex.ofReal_eq_zero] at h
         exact ⟨LambdaL_ne_zero h, h'⟩
       · simp [h'] at h)
     (fun n => by
@@ -150,7 +150,7 @@ theorem sum_rconv_fcol_le {L X N : ℕ} (h2X : 2 * X < W * M') (hN : N < W * M')
       · rw [show N - x.val = (z - x).val by omega]; exact p2
       · rw [show N - x.val = (z - x).val by omega, c1, c2]
     by_cases hS : x.val ∈ S
-    · rw [if_pos hS, mul_one]
+    · rw [ite_eq_left hS, mul_one]
       have hxN : x.val ≤ N := Nat.lt_succ_iff.mp (mem_range.mp (mem_filter.mp hS).1)
       calc ∑ j, fcol L X col j x * fcol L X col j (z - x)
           ≤ ∑ j, fcol L X col j x * lamG (W := W) (M' := M') L X (z - x) :=

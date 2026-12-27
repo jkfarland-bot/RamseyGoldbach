@@ -14,7 +14,7 @@ import RamseyGoldbach.TRClaimU
 
 namespace RamseyGoldbach.TR
 
-open Finset Real Kernel Fourier
+open Finset Real Kernel RamseyGoldbach.Fourier
 
 variable {W M' : ℕ} [NeZero W] [NeZero M']
 
@@ -67,7 +67,7 @@ theorem exists_small (a E b : ℕ → ℝ) {I : ℕ} (hI : 0 < I) {Eb bb : ℝ}
     (hb : ∀ i < I, b i ≤ bb) :
     ∃ i < I, a i ≤ (Eb + I * bb) / I := by
   by_contra h
-  push_neg at h
+  push Not at h
   have hIr : (0 : ℝ) < I := by exact_mod_cast hI
   have hsum : ∑ i ∈ range I, a i ≤ E I - E 0 + ∑ i ∈ range I, b i := by
     have : ∑ i ∈ range I, a i ≤ ∑ i ∈ range I, (E (i + 1) - E i + b i) :=

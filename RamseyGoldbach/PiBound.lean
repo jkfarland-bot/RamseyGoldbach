@@ -4,11 +4,11 @@ import Mathlib.NumberTheory.Primorial
 /-!
 # A lower bound for `Π(L₁)`
 
-`Π(L) = ∏_{3 ≤ l ≤ L prime} (1 − 2/l)`. We prove `Π(L₁) ≥ 10⁻¹⁴` by Chebyshev's elementary
+`Π(L) = ∏_{3 ≤ l ≤ L prime} (1 − 2/l)`. We prove `Π(L₁) ≥ 5·10⁻⁹` by Chebyshev's elementary
 argument: the primes in `(n, 2n]` divide `C(2n, n) ≤ 4ⁿ`, so for `n = 2^k` there are at most
 `2^{k+1}/k` of them. With `1 − 2/l ≥ exp(−2/(l−2))` this gives
-`Π(L₁) ≥ exp(−(2 + 8/3 + (32/7)∑_{k=3}^{77} 1/k)) ≥ exp(−21)`.
-(The true value is about `2.9·10⁻⁴`.)
+`Π(L₁) ≥ exp(−(2 + 8/3 + (32/7)∑_{k=3}^{53} 1/k)) ≥ exp(−19)` for `L₁ = 10¹⁶ < 2⁵⁴`.
+(The true value is about `6.1·10⁻⁴`.)
 -/
 
 namespace RamseyGoldbach
@@ -28,7 +28,7 @@ theorem prod_blk_dvd (n : ℕ) : ∏ p ∈ blk n, p ∣ Nat.centralBinom n := by
 theorem card_blk_le (k : ℕ) : k * (blk (2 ^ k)).card ≤ 2 ^ (k + 1) := by
   have h1 : (2 ^ k) ^ (blk (2 ^ k)).card ≤ ∏ p ∈ blk (2 ^ k), p := by
     rw [← prod_const]
-    exact prod_le_prod' fun p hp => by
+    exact prod_le_prod fun p hp => by
       rw [blk, mem_filter, mem_Ioc] at hp; omega
   have h2 := Nat.le_of_dvd (Nat.centralBinom_pos _) (prod_blk_dvd (2 ^ k))
   have h3 := Nat.centralBinom_le_four_pow (2 ^ k)
@@ -90,17 +90,17 @@ theorem block_bound (k : ℕ) (hk : 1 ≤ k) :
           apply mul_le_mul_of_nonneg_right _ (by positivity)
           rw [div_le_iff₀ (by linarith)]; linarith
 
-theorem harmonic_tail : ∑ k ∈ Icc (3 : ℕ) 77, (1 : ℝ) / (k : ℝ) ≤ 7 / 2 := by
-  have e : Icc (3 : ℕ) 77 = Ico 3 78 := by ext; simp; omega
+theorem harmonic_tail : ∑ k ∈ Icc (3 : ℕ) 53, (1 : ℝ) / (k : ℝ) ≤ 31 / 10 := by
+  have e : Icc (3 : ℕ) 53 = Ico 3 54 := by ext; simp; omega
   rw [e, sum_Ico_eq_sum_range]
   norm_num [sum_range_succ]
 
-theorem log_mem {L p : ℕ} (hL : L < 2 ^ 78) (hp3 : 3 ≤ p) (hpL : p ≤ L) :
-    Nat.log 2 (p - 1) ∈ (Icc 1 77 : Finset ℕ) := by
+theorem log_mem {L p : ℕ} (hL : L < 2 ^ 54) (hp3 : 3 ≤ p) (hpL : p ≤ L) :
+    Nat.log 2 (p - 1) ∈ (Icc 1 53 : Finset ℕ) := by
   rw [mem_Icc]
   constructor
   · exact Nat.le_log_of_pow_le (by norm_num) (by omega)
-  · have h1 : p - 1 < 2 ^ 78 := lt_of_le_of_lt (by omega) hL
+  · have h1 : p - 1 < 2 ^ 54 := lt_of_le_of_lt (by omega) hL
     have := Nat.log_lt_of_lt_pow (by omega) h1
     omega
 
@@ -112,30 +112,30 @@ theorem mem_blk_log {p : ℕ} (hp3 : 3 ≤ p) (hpr : p.Prime) : p ∈ blk (2 ^ N
   rw [pow_succ] at b; omega
 
 theorem block_total :
-    ∑ k ∈ (Icc 1 77 : Finset ℕ),
-      (if k = 1 then (2 : ℝ) else if k = 2 then 8 / 3 else 32 / 7 * (1 / (k : ℝ))) ≤ 21 := by
-  have e : (Icc 1 77 : Finset ℕ) = {1, 2} ∪ Icc 3 77 := by ext; simp; omega
+    ∑ k ∈ (Icc 1 53 : Finset ℕ),
+      (if k = 1 then (2 : ℝ) else if k = 2 then 8 / 3 else 32 / 7 * (1 / (k : ℝ))) ≤ 19 := by
+  have e : (Icc 1 53 : Finset ℕ) = {1, 2} ∪ Icc 3 53 := by ext; simp; omega
   rw [e, sum_union (by rw [disjoint_left]; intro a ha hb; simp at ha hb; omega)]
-  have h3 : ∑ k ∈ (Icc 3 77 : Finset ℕ),
+  have h3 : ∑ k ∈ (Icc 3 53 : Finset ℕ),
       (if k = 1 then (2 : ℝ) else if k = 2 then 8 / 3 else 32 / 7 * (1 / (k : ℝ))) =
-      32 / 7 * ∑ k ∈ (Icc 3 77 : Finset ℕ), (1 : ℝ) / (k : ℝ) := by
+      32 / 7 * ∑ k ∈ (Icc 3 53 : Finset ℕ), (1 : ℝ) / (k : ℝ) := by
     rw [mul_sum]
     refine sum_congr rfl fun k hk => ?_
     rw [mem_Icc] at hk
-    rw [if_neg (by omega), if_neg (by omega)]
+    rw [ite_eq_right (by omega), ite_eq_right (by omega)]
   rw [h3]
   have := harmonic_tail
   norm_num at this ⊢
   linarith
 
-theorem sum_primes_le_of {L : ℕ} (hL : L < 2 ^ 78) :
-    ∑ l ∈ (Icc 3 L).filter Nat.Prime, 2 / ((l : ℝ) - 2) ≤ 21 := by
+theorem sum_primes_le_of {L : ℕ} (hL : L < 2 ^ 54) :
+    ∑ l ∈ (Icc 3 L).filter Nat.Prime, 2 / ((l : ℝ) - 2) ≤ 19 := by
   set S := (Icc 3 L).filter Nat.Prime
-  have hmaps : ∀ p ∈ S, Nat.log 2 (p - 1) ∈ (Icc 1 77 : Finset ℕ) := fun p hp => by
+  have hmaps : ∀ p ∈ S, Nat.log 2 (p - 1) ∈ (Icc 1 53 : Finset ℕ) := fun p hp => by
     rw [mem_filter, mem_Icc] at hp
     exact log_mem hL hp.1.1 hp.1.2
   rw [← sum_fiberwise_of_maps_to hmaps]
-  calc _ ≤ ∑ k ∈ (Icc 1 77 : Finset ℕ), ∑ p ∈ blk (2 ^ k), 2 / ((p : ℝ) - 2) := by
+  calc _ ≤ ∑ k ∈ (Icc 1 53 : Finset ℕ), ∑ p ∈ blk (2 ^ k), 2 / ((p : ℝ) - 2) := by
         refine sum_le_sum fun k hk => sum_le_sum_of_subset_of_nonneg ?_ ?_
         · intro p hp
           rw [mem_filter] at hp
@@ -148,16 +148,16 @@ theorem sum_primes_le_of {L : ℕ} (hL : L < 2 ^ 78) :
           have : (2 : ℕ) ^ 1 ≤ 2 ^ k := Nat.pow_le_pow_right (by norm_num) hk.1
           have : (3 : ℝ) ≤ p := by exact_mod_cast (by omega : 3 ≤ p)
           exact div_nonneg (by norm_num) (by linarith)
-    _ ≤ ∑ k ∈ (Icc 1 77 : Finset ℕ),
+    _ ≤ ∑ k ∈ (Icc 1 53 : Finset ℕ),
           (if k = 1 then 2 else if k = 2 then 8 / 3 else 32 / 7 * (1 / (k : ℝ))) :=
         sum_le_sum fun k hk => block_bound k (mem_Icc.mp hk).1
-    _ ≤ 21 := block_total
+    _ ≤ 19 := block_total
 
-theorem sum_primes_le : ∑ l ∈ (Icc 3 L1).filter Nat.Prime, 2 / ((l : ℝ) - 2) ≤ 21 :=
+theorem sum_primes_le : ∑ l ∈ (Icc 3 L1).filter Nat.Prime, 2 / ((l : ℝ) - 2) ≤ 19 :=
   sum_primes_le_of (by norm_num [L1])
 
-/-- **`Π(L₁) ≥ 10⁻¹⁴`.** -/
-theorem PiL_L1_ge : 1 / 10 ^ 14 ≤ PiL L1 := by
+/-- **`Π(L₁) ≥ 5 · 10⁻⁹`** (`L₁ = 10¹⁶`). -/
+theorem PiL_L1_ge : 1 / (2 * 10 ^ 8) ≤ PiL L1 := by
   have hprod : Real.exp (-(∑ l ∈ (Icc 3 L1).filter Nat.Prime, 2 / ((l : ℝ) - 2))) ≤ PiL L1 := by
     unfold PiL
     rw [← sum_neg_distrib, Real.exp_sum]
@@ -165,16 +165,16 @@ theorem PiL_L1_ge : 1 / 10 ^ 14 ≤ PiL L1 := by
     rw [mem_filter, mem_Icc] at hl
     exact one_sub_ge_exp (by exact_mod_cast hl.1.1)
   have hs := sum_primes_le
-  have he : Real.exp (-21) ≤ Real.exp (-(∑ l ∈ (Icc 3 L1).filter Nat.Prime, 2 / ((l : ℝ) - 2))) :=
+  have he : Real.exp (-19) ≤ Real.exp (-(∑ l ∈ (Icc 3 L1).filter Nat.Prime, 2 / ((l : ℝ) - 2))) :=
     Real.exp_le_exp.mpr (by linarith)
-  have h21 : 1 / 10 ^ 14 ≤ Real.exp (-21) := by
-    rw [Real.exp_neg, show (21 : ℝ) = ((21 : ℕ) : ℝ) by norm_num, ← Real.exp_one_pow]
+  have h21 : 1 / (2 * 10 ^ 8) ≤ Real.exp (-19) := by
+    rw [Real.exp_neg, show (19 : ℝ) = ((19 : ℕ) : ℝ) by norm_num, ← Real.exp_one_pow]
     have h1 := Real.exp_one_lt_d9
     have h0 := Real.exp_pos 1
     rw [one_div]
     apply inv_anti₀ (by positivity)
-    calc Real.exp 1 ^ 21 ≤ 3 ^ 21 := pow_le_pow_left₀ h0.le (by linarith) 21
-      _ ≤ 10 ^ 14 := by norm_num
+    calc Real.exp 1 ^ 19 ≤ 2.7182818286 ^ 19 := pow_le_pow_left₀ h0.le h1.le 19
+      _ ≤ 2 * 10 ^ 8 := by norm_num
   linarith
 
 end RamseyGoldbach

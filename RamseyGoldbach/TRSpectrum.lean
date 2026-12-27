@@ -17,7 +17,7 @@ import RamseyGoldbach.TRMajorant
 
 namespace RamseyGoldbach.TR
 
-open Finset Real Kernel Fourier
+open Finset Real Kernel RamseyGoldbach.Fourier
 
 set_option linter.unusedSectionVars false
 
@@ -163,7 +163,7 @@ theorem exists_net (Sp : Finset (ZMod N)) (r : ℕ) :
   simp only [F, mem_filter, mem_powerset] at hNet
   refine ⟨Net, hNet.1, hNet.2, fun α hα => ?_⟩
   by_contra hc
-  push_neg at hc
+  push Not at hc
   have hαN : α ∉ Net := fun h => by have := hc α h; simp [absZ_zero] at this
   have hins : insert α Net ∈ F := by
     simp only [F, mem_filter, mem_powerset]

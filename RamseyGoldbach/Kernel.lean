@@ -501,7 +501,7 @@ section kernel2
 variable {S : Finset (ZMod M)} {A T : ℝ}
 
 /-- Pair bound: if `F(s + u) ≤ G(s) H(u) + H(s) G(u)` then `∑ β F ≤ 2 (∑ w G)(∑ w H)/(∑ w)²`. -/
-theorem sum_betaK_le_pair (F G H : ZMod M → ℝ) (hG : ∀ s, 0 ≤ G s) (hH : ∀ s, 0 ≤ H s)
+theorem sum_betaK_le_pair (F G H : ZMod M → ℝ)
     (hF : ∀ s u, F (s + u) ≤ G s * H u + H s * G u) :
     ∑ t, betaK S A T t * F t ≤
       2 * (∑ s, wK S A T s * G s) * (∑ u, wK S A T u * H u) / Zw S A T ^ 2 := by
@@ -744,7 +744,7 @@ theorem sum_bad_betaK_le (hT : 0 < T) (hA : 0 ≤ A) {S' : Finset (ZMod M)} (hS'
     intro s u
     have hG0 : 0 ≤ G s * H u + H s * G u := by simp only [G, H]; split_ifs <;> positivity
     by_cases h : s + u ∈ badSet S' ρ
-    · simp only [F, if_pos h]
+    · simp only [F, ite_eq_left h]
       rcases mem_badSet_add h with hs | hu
       · have : G s = H s := by simp [G, H, hs]
         rw [this]
@@ -754,9 +754,8 @@ theorem sum_bad_betaK_le (hT : 0 < T) (hA : 0 ≤ A) {S' : Finset (ZMod M)} (hS'
         rw [this]
         have : 0 ≤ G s * H u := by simp only [G, H]; split_ifs <;> positivity
         linarith [hexp s u]
-    · simp only [F, if_neg h]; exact hG0
-  have hpair := sum_betaK_le_pair (S := S) (A := A) (T := T) F G H
-    (fun s => by simp only [G]; split_ifs <;> positivity) (fun s => by positivity) hF
+    · simp only [F, ite_eq_right h]; exact hG0
+  have hpair := sum_betaK_le_pair (S := S) (A := A) (T := T) F G H hF
   have hc : 0 < 1 / (2 * T) := by positivity
   have hgeo := sum_exp_absZ_le (M := M) hc
   rw [show 2 + 2 / (1 / (2 * T)) = 2 + 4 * T by field_simp; ring] at hgeo
@@ -812,10 +811,10 @@ theorem one_sub_hatK_le {S' : Finset (ZMod M)} {ρ : ℝ} (hρ : 0 ≤ ρ) {θ :
   have h : ∀ t, ssq (t * θ) ≤ π * ρ + (if t ∈ badSet S' ρ then 1 else 0) := by
     intro t
     by_cases ht : t ∈ badSet S' ρ
-    · rw [if_pos ht]
+    · rw [ite_eq_left ht]
       have h1 := ssq_le_one (t * θ)
       nlinarith [pi_pos]
-    · rw [if_neg ht, add_zero, mul_comm]
+    · rw [ite_eq_right ht, add_zero, mul_comm]
       have : nrm (θ * t) ≤ ρ := by
         by_contra hc; exact ht (mem_badSet.mpr ⟨θ, hθ, lt_of_not_ge hc⟩)
       exact (ssq_le_pi_nrm _).trans (mul_le_mul_of_nonneg_left this pi_pos.le)
@@ -830,7 +829,7 @@ theorem one_sub_hatK_le {S' : Finset (ZMod M)} {ρ : ℝ} (hρ : 0 ≤ ρ) {θ :
 theorem sum_betaK_absZ_le (hT : 0 < T) (hA : 0 ≤ A) :
     ∑ t, betaK S A T t * (absZ t : ℝ) ≤ 4 * T * (2 + 4 * T) / Zw S A T := by
   have hpair := sum_betaK_le_pair (S := S) (A := A) (T := T) (fun t => (absZ t : ℝ))
-    (fun t => (absZ t : ℝ)) (fun _ => 1) (fun _ => Nat.cast_nonneg _) (fun _ => zero_le_one)
+    (fun t => (absZ t : ℝ)) (fun _ => 1)
     (fun s u => by simp only [mul_one, one_mul]; exact_mod_cast absZ_add_le s u)
   have hZ := Zw_pos S A T
   have h1 : ∑ s, wK S A T s * (absZ s : ℝ) ≤ 2 * T * (2 + 4 * T) := by
@@ -871,7 +870,7 @@ theorem sum_betaK_exp_sub_one_le (hT : 0 < T) (hA : 0 ≤ A) {T' : ℝ} (hT' : 2
       simp only [G, H]; rw [exp_add]; ring
     linarith
   have hpair := sum_betaK_le_pair (S := S) (A := A) (T := T)
-    (fun t => exp ((absZ t : ℝ) / T') - 1) G H (fun s => by positivity) (fun s => by positivity) hF
+    (fun t => exp ((absZ t : ℝ) / T') - 1) G H hF
   have hc : 0 < 1 / (2 * T) := by positivity
   have hgeo := sum_exp_absZ_le (M := M) hc
   rw [show 2 + 2 / (1 / (2 * T)) = 2 + 4 * T by field_simp; ring] at hgeo
@@ -914,8 +913,7 @@ theorem sum_tail_betaK_le (hT : 0 < T) (hA : 0 ≤ A) (V : ℝ) :
     have h' : (absZ (s + u) : ℝ) ≤ absZ s + absZ u := by exact_mod_cast this
     split_ifs <;> (try simp only [not_lt] at *) <;> linarith
   have hpair := sum_betaK_le_pair (S := S) (A := A) (T := T)
-    (fun t => if V < (absZ t : ℝ) then (1 : ℝ) else 0) G (fun _ => 1)
-    (fun s => by simp only [G]; split_ifs <;> norm_num) (fun _ => zero_le_one) hF
+    (fun t => if V < (absZ t : ℝ) then (1 : ℝ) else 0) G (fun _ => 1) hF
   have hlhs : ∑ t ∈ univ.filter (fun t : ZMod M => V < absZ t), betaK S A T t =
       ∑ t, betaK S A T t * (if V < (absZ t : ℝ) then (1 : ℝ) else 0) := by
     rw [sum_filter]; exact sum_congr rfl fun t _ => by split_ifs <;> simp

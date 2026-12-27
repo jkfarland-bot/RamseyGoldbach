@@ -9,7 +9,7 @@ import RamseyGoldbach.TRAux
 
 namespace RamseyGoldbach.TR
 
-open Finset Real Kernel Fourier
+open Finset Real Kernel RamseyGoldbach.Fourier
 
 variable {W M' : ℕ} [NeZero W] [NeZero M']
 
@@ -53,7 +53,7 @@ end RamseyGoldbach.TR
 
 namespace RamseyGoldbach.TR
 
-open Finset Real Kernel Fourier
+open Finset Real Kernel RamseyGoldbach.Fourier
 
 theorem natDiv_gt (n W : ℕ) (hW : 0 < W) : (n : ℝ) / W - 1 < ((n / W : ℕ) : ℝ) := by
   have h := Nat.lt_mul_div_succ n hW
@@ -73,7 +73,7 @@ theorem le_colourOf {s : Fin 3 → ℝ} {a : ℝ} (h : 3 * a ≤ ∑ j, s j) : a
   split_ifs with h0 h1
   · exact h0
   · exact h1
-  · push_neg at h0 h1; linarith
+  · push Not at h0 h1; linarith
 
 variable {W M' : ℕ} [NeZero W] [NeZero M']
 
@@ -84,9 +84,9 @@ theorem sum_sl_pu_ge (p : TRPar) {L X : ℕ} {f : Fin 3 → ZMod (W * M') → �
     (hsupp : ∀ j x, f j x ≠ 0 → x.val ≤ X) (hsum : ∀ j, ∑ x, |f j x| ≤ 2 * X)
     (hR : ∀ j, ∑ ξ, ‖ft (fun x => (f j x : ℂ)) ξ‖ ^ 3 ≤ p.C * (W * M' : ℕ) * X ^ 2) (hX : 1 ≤ X)
     {i : ℕ} (hi : i ≤ p.I) (hlv : LevelOK p W M' L X B i)
-    {k₀ : ℕ} (hk₀ : 1 ≤ k₀) (hkQ : k₀ ≤ p.Q0 i)
+    {k₀ : ℕ} (hkQ : k₀ ≤ p.Q0 i)
     (hY : 2 * (p.Q0 i : ℝ) + 6 ≤ p.δ * ((X : ℝ) / W))
-    (hNn : X + W * k₀ < W * M') (hVM : 2 * (X / W + ⌈p.δ * ((X : ℝ) / W) / 2⌉₊) < M')
+    (hNn : X + W * k₀ < W * M')
     {P₀ : ℕ} (hP1 : p.δ * X ≤ P₀) (hP2 : (P₀ : ℝ) ≤ (1 - p.δ) * X)
     {u : ZMod (W * k₀)} [NeZero (W * k₀)] (hu : IsUnit u) :
     (1 - 2 * p.δ) * varpi W ≤ ∑ j, sl p X f i j ((pu (W * k₀) P₀ u : ℕ) : ZMod (W * M')) := by
@@ -147,7 +147,7 @@ theorem sum_sl_pu_ge (p : TRPar) {L X : ℕ} {f : Fin 3 → ZMod (W * M') → �
       nlinarith
     exact_mod_cast this.le
   have hmaj := sum_sm_f_ge hf hW2 hWX hXM hlv.T1 hlv.TM (p.hA i) (p.hnB i)
-    (card_Sl_le p hsupp hsum hR hX i) hB hP hlv.Bδ x hcop V hV0 hV1 hV2 hVM
+    (card_Sl_le p hsupp hsum hR hX i) hB hP hlv.Bδ x hcop V hV0 hV1 hV2
   refine le_trans ?_ hmaj
   have hμ : 0 < muL (p.d i) (p.A i) (p.nB i) := p.μ_pos i
   have htl := p.htail i hi

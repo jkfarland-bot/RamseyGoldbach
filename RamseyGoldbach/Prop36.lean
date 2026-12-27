@@ -7,7 +7,7 @@ import RamseyGoldbach.TheoremT
 `Q = W·Q₂` with `4 ∣ W ≤ D`, the primes of `W` at most `L₁` and those of `Q₂` above `L₁`.
 `Γ` is a set of units mod `Q` of share `≥ 1 − ε₀` and `g` colours it. Then at least
 `(1/3 + γ)|E_Q|` even classes `c` have at least `τ(D) r_Q(c)` ordered pairs `(u, u') ∈ Γ²` with
-`u + u' = c` and `g u = g u'`; here `γ = Π(L₁)c'/4`, `K = Π(L₁)c'/16`, `ε₀ = Π(L₁)c'K₀/128`,
+`u + u' = c` and `g u = g u'`; here `γ = (9/20)Π(L₁)c'`, `K = Π(L₁)c'/16`, `ε₀ = Π(L₁)c'K₀/128`,
 `τ(D) = K/(2D)` are the note's constants.
 -/
 
@@ -41,7 +41,7 @@ def Prop36 : Prop :=
     (∀ p ∈ W.primeFactors, p ≤ L1) → (∀ p ∈ Q₂.primeFactors, L1 < p) →
     ∀ (Γ : Finset (ZMod Q)) (g : ZMod Q → Fin 3), (∀ u ∈ Γ, IsUnit u) →
       (1 - eps0) * (Nat.totient Q : ℝ) ≤ Γ.card →
-      (1 / 3 + gammaNote) * ((evenClasses Q).card : ℝ) ≤
+      (1 / 3 + gammaR) * ((evenClasses Q).card : ℝ) ≤
         (#{c ∈ evenClasses Q | tauD D * rQ c ≤ monoCount Γ g c} : ℕ)
 
 section split
@@ -121,13 +121,13 @@ theorem rQ_eq (c : ZMod Q) :
   simp only at hcu
   by_cases hA : IsUnit u ∧ IsUnit (c - u)
   · have a1 := hu.mp hA.1; have a2 := hcu.mp hA.2
-    rw [if_pos hA, if_pos ⟨a1.1, a2.1⟩, if_pos ⟨a1.2, a2.2⟩, one_mul]
-  · rw [if_neg hA]
+    rw [ite_eq_left hA, ite_eq_left ⟨a1.1, a2.1⟩, ite_eq_left ⟨a1.2, a2.2⟩, one_mul]
+  · rw [ite_eq_right hA]
     by_cases h1 : IsUnit (e u).1 ∧ IsUnit ((e c).1 - (e u).1)
     · by_cases h2 : IsUnit (e u).2 ∧ IsUnit ((e c).2 - (e u).2)
       · exact absurd ⟨hu.mpr ⟨h1.1, h2.1⟩, hcu.mpr ⟨h1.2, h2.2⟩⟩ hA
-      · rw [if_neg h2, mul_zero]
-    · rw [if_neg h1, zero_mul]
+      · rw [ite_eq_right h2, mul_zero]
+    · rw [ite_eq_right h1, zero_mul]
 
 end split
 
@@ -232,7 +232,7 @@ theorem sum_betaF_le (hWN : W.Coprime N) (hQ : W * N = Q) {ε : ℝ}
     by_cases hx : IsUnit x
     · by_cases hm : e.symm (b, x) ∈ Γ
       · simp [hm]
-      · simp only [hm, not_false_eq_true, if_true, hx, and_self, nu_of_unit hx]
+      · simp only [hm, not_false_eq_true, ite_true, hx, and_self, nu_of_unit hx]
         have : (N : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne N
         field_simp
     · unfold nu; simp [hx]
@@ -244,8 +244,8 @@ theorem sum_betaF_le (hWN : W.Coprime N) (hQ : W * N = Q) {ε : ℝ}
       rw [sum_filter]
       refine sum_congr rfl fun b _ => ?_
       by_cases hb : IsUnit b
-      · rw [if_pos hb]; simp [hb]
-      · rw [if_neg hb]; simp [hb]
+      · rw [ite_eq_left hb]; simp [hb]
+      · rw [ite_eq_right hb]; simp [hb]
     rw [h1, sum_split e (fun p => if IsUnit p.1 ∧ IsUnit p.2 ∧ e.symm p ∉ Γ then (1 : ℝ) else 0)]
     refine sum_congr rfl fun u _ => ?_
     have hu := isUnit_symm_iff e (e u)
@@ -293,15 +293,15 @@ theorem PiL_le_one (L : ℕ) : PiL L ≤ 1 := by
     linarith
 
 
-theorem tau_mul_le {K D W : ℝ} (hK : 0 ≤ K) (hD : 0 < D) (hWD : W ≤ D) (hW : 0 ≤ W) :
+theorem tau_mul_le {K D W : ℝ} (hK : 0 ≤ K) (hD : 0 < D) (hWD : W ≤ D) :
     K / (2 * D) * W ≤ K / 2 := by
   rw [div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) (by norm_num)]
   nlinarith
 
-theorem gain_arith {P pp t s d e : ℝ} (hP : 1 / 10 ^ 14 ≤ P) (hpp : P ≤ pp)
-    (ht : t ≤ P * (15 / 10000000) / 16 / 2) (hse : s + e ≤ 1 / 10 ^ 21) (hd : d ≤ 2 / 10 ^ 47) :
-    1 / 3 + P * (15 / 10000000) / 4 ≤ 1 / 3 + pp * (15 / 10000000) / 2 -
-      2001 * (P * (15 / 10000000) * (15 / 10000000) / 128) - t - s - d - e := by
+theorem gain_arith {P pp t s d e : ℝ} (hP : 1 / (2 * 10 ^ 8) ≤ P) (hpp : P ≤ pp)
+    (ht : t ≤ P * (1 / 4000) / 16 / 2) (hse : s + e ≤ 1 / 10 ^ 14) (hd : d ≤ 6 / 10 ^ 33) :
+    1 / 3 + P * (1 / 4000) * 9 / 20 ≤ 1 / 3 + pp * (1 / 4000) / 2 -
+      2001 * (P * (1 / 4000) * (1 / 4000) / 128) - t - s - d - e := by
   nlinarith
 
 /-- **Proposition 3.6** (`T^{pop-rob}`), proved. -/
@@ -331,7 +331,7 @@ theorem prop36 : Prop36 := by
     (ZMod.ringEquivCongr hWQ.symm).trans (ZMod.chineseRemainder hcop)
   -- constants
   have hcP : cW = cPrime := by unfold cW cPrime; norm_num
-  have hc' : cPrime = 15 / 10000000 := by unfold cPrime; norm_num
+  have hc' : cPrime = 1 / 4000 := by unfold cPrime; norm_num
   have hD : (0 : ℝ) < D := by
     have : 4 ≤ W := Nat.le_of_dvd (Nat.pos_of_ne_zero hW0) h4
     exact_mod_cast (show 0 < D by omega)
@@ -339,11 +339,11 @@ theorem prop36 : Prop36 := by
   have hK0 : 0 ≤ Kpop := by unfold Kpop; rw [hc']; positivity
   have hτ : 0 ≤ tauD D := by unfold tauD; positivity
   have hτW : tauD D * Fintype.card (ZMod W) ≤ Kpop / 2 := by
-    rw [ZMod.card]; unfold tauD; exact tau_mul_le hK0 hD hWDr (Nat.cast_nonneg _)
+    rw [ZMod.card]; unfold tauD; exact tau_mul_le hK0 hD hWDr
   have h2τ : 2 * tauD D * Fintype.card (ZMod W) ≤ cW := by
     have : Kpop ≤ cW := by
       unfold Kpop; rw [hcP, hc']
-      have := mul_le_mul_of_nonneg_right hP1 (show (0 : ℝ) ≤ 15 / 10000000 / 16 by norm_num)
+      have := mul_le_mul_of_nonneg_right hP1 (show (0 : ℝ) ≤ 1 / 4000 / 16 by norm_num)
       linarith
     linarith
   have hε0 : 0 ≤ eps0 := by unfold eps0; rw [hc']; positivity
@@ -393,8 +393,8 @@ theorem prop36 : Prop36 := by
         #{c ∈ evenClasses Q | tauD D * rQ c ≤ monoCount Γ g c} := by
       refine card_le_card_of_injOn (fun p => e.symm p) ?_ ?_
       · intro p hp
-        simp only [coe_filter, mem_product, mem_univ, and_true, Set.mem_setOf_eq] at hp
-        simp only [coe_filter, Set.mem_setOf_eq]
+        simp only [coe_filter, mem_product, mem_univ, and_true, Set.mem_ofPred_eq] at hp
+        simp only [coe_filter, Set.mem_ofPred_eq]
         have he' : e (e.symm p) = p := RingEquiv.apply_symm_apply e p
         refine ⟨(hE _).mpr (by rw [he']; exact hp.1), hpop _ (by rw [he']; exact hp.2)⟩
       · intro p _ q _ h
@@ -412,10 +412,10 @@ theorem prop36 : Prop36 := by
         ((evensF (ZMod W)).card * Q₂) := by
     rw [← sum_div]; field_simp
   rw [hsumdiv, le_div_iff₀ (by positivity)] at hcore
-  have hgain : 1 / 3 + gammaNote ≤ 1 / 3 + S.pp * cW / 2 - 2001 * eps0 -
+  have hgain : 1 / 3 + gammaR ≤ 1 / 3 + S.pp * cW / 2 - 2001 * eps0 -
       tauD D * Fintype.card (ZMod W) - Real.sqrt (energyRatio Q₂ - 1) -
         (energyRatio Q₂ - 1) - e6 Q₂ := by
-    unfold gammaNote eps0
+    unfold gammaR eps0
     unfold Kpop at hτW
     rw [hcP, hc']
     rw [hc'] at hτW
