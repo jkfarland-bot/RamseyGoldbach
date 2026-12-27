@@ -264,4 +264,101 @@ theorem norm_sLam_minor {C : ℝ} (hC0 : 0 ≤ C)
         gcongr
     _ ≤ _ := by rw [one_mul]; linarith
 
+/-! ## The error terms are eventually small -/
+
+theorem ev_major_ineq {W L : ℕ} (hW : 0 < W) (hL : 0 < L) {D : ℝ} (hD : 0 ≤ D) :
+    ∀ᶠ X : ℝ in atTop, X / (W * L) + 1 / L +
+      14 * (Real.log X ^ 10) ^ 2 * (D * X / Real.log X ^ 22 + 3 * W * Real.log X ^ 10 + Real.log X + 1) +
+      2 * √X * Real.log X ≤ (2 / L) * (X / W) := by
+  have hWr : (0 : ℝ) < W := by exact_mod_cast hW
+  have hLr : (0 : ℝ) < L := by exact_mod_cast hL
+  set ε : ℝ := 1 / (4 * W * L) with hε
+  have hε0 : 0 < ε := by positivity
+  filter_upwards [eventually_ge_atTop (4 * (W : ℝ)),
+    Real.tendsto_log_atTop.eventually_ge_atTop (max 1 (14 * D / ε)),
+    ev_pow_log_le 30 (ε := ε / (14 * (3 * W + 2))) (by positivity),
+    ev_sqrt_log_le (ε := ε / 2) (by positivity)] with X hX4 hlog h30 hsq
+  have hl1 : 1 ≤ Real.log X := (le_max_left _ _).trans hlog
+  have hlD : 14 * D / ε ≤ Real.log X := (le_max_right _ _).trans hlog
+  set l := Real.log X with hl
+  have hl0 : 0 < l := by linarith
+  have hX0 : 0 < X := by linarith
+  have hεX : ε * X = X / (4 * W * L) := by rw [hε]; field_simp
+  have t1 : 1 / (L : ℝ) ≤ ε * X := by
+    rw [hεX, div_le_div_iff₀ hLr (by positivity)]; nlinarith
+  have t2 : 14 * (l ^ 10) ^ 2 * (D * X / l ^ 22) ≤ ε * X := by
+    have e : 14 * (l ^ 10) ^ 2 * (D * X / l ^ 22) = 14 * D * X / l ^ 2 := by field_simp
+    rw [e, div_le_iff₀ (by positivity)]
+    have h1 : 14 * D ≤ ε * l := by rw [div_le_iff₀ hε0] at hlD; linarith
+    have h2 : ε * l ≤ ε * l ^ 2 := by nlinarith
+    nlinarith
+  have t3 : 14 * (l ^ 10) ^ 2 * (3 * W * l ^ 10 + l + 1) ≤ ε * X := by
+    have hp1 : l ≤ l ^ 30 := by
+      calc l = l ^ 1 := (pow_one l).symm
+        _ ≤ l ^ 30 := pow_le_pow_right₀ hl1 (by norm_num)
+    have hp20 : l ^ 20 ≤ l ^ 30 := pow_le_pow_right₀ hl1 (by norm_num)
+    have hp21 : l ^ 21 ≤ l ^ 30 := pow_le_pow_right₀ hl1 (by norm_num)
+    have e : (l ^ 10) ^ 2 * (3 * W * l ^ 10 + l + 1) = 3 * W * l ^ 30 + l ^ 21 + l ^ 20 := by ring
+    calc 14 * (l ^ 10) ^ 2 * (3 * W * l ^ 10 + l + 1) = 14 * (3 * W * l ^ 30 + l ^ 21 + l ^ 20) := by
+          rw [mul_assoc, e]
+      _ ≤ 14 * (3 * W + 2) * l ^ 30 := by nlinarith
+      _ ≤ 14 * (3 * W + 2) * (ε / (14 * (3 * W + 2)) * X) := by gcongr
+      _ = ε * X := by field_simp
+  have t4 : 2 * √X * l ≤ ε * X := by nlinarith
+  have hsum : X / (W * L) + 4 * (ε * X) = (2 / L) * (X / W) := by rw [hεX]; field_simp; ring
+  nlinarith
+
+theorem ev_minor_ineq {W L : ℕ} (hW : 0 < W) (hL : 0 < L) {C : ℝ} (hC : 0 ≤ C) :
+    ∀ᶠ X : ℝ in atTop, C * (2 * (X / √(Real.log X ^ 10)) + X ^ (4 / 5 : ℝ)) * Real.log X ^ 4 +
+      X / (2 * W * Real.log X ^ 10) + 2 * √X * Real.log X ≤ (2 / L) * (X / W) := by
+  have hWr : (0 : ℝ) < W := by exact_mod_cast hW
+  have hLr : (0 : ℝ) < L := by exact_mod_cast hL
+  set ε : ℝ := 1 / (4 * W * L) with hε
+  have hε0 : 0 < ε := by positivity
+  filter_upwards [eventually_gt_atTop (0 : ℝ),
+    Real.tendsto_log_atTop.eventually_ge_atTop (max 1 (max (2 * C / ε) (2 * L))),
+    ev_rpow_log_le (ε := ε / (C + 1)) (by positivity),
+    ev_sqrt_log_le (ε := ε / 2) (by positivity)] with X hX0 hlog h45 hsq
+  have hl1 : 1 ≤ Real.log X := (le_max_left _ _).trans hlog
+  have hlC : 2 * C / ε ≤ Real.log X := (le_max_left _ _).trans ((le_max_right _ _).trans hlog)
+  have hlL : 2 * (L : ℝ) ≤ Real.log X := (le_max_right _ _).trans ((le_max_right _ _).trans hlog)
+  set l := Real.log X with hl
+  have hl0 : 0 < l := by linarith
+  have hεX : ε * X = X / (4 * W * L) := by rw [hε]; field_simp
+  have hsqrt : √(l ^ 10) = l ^ 5 := by
+    rw [show l ^ 10 = (l ^ 5) ^ 2 by ring]; exact Real.sqrt_sq (by positivity)
+  rw [hsqrt]
+  have m1 : C * (2 * (X / l ^ 5)) * l ^ 4 ≤ ε * X := by
+    have e : C * (2 * (X / l ^ 5)) * l ^ 4 = 2 * C * X / l := by field_simp
+    rw [e, div_le_iff₀ hl0]
+    have h1 : 2 * C ≤ ε * l := by rw [div_le_iff₀ hε0] at hlC; linarith
+    nlinarith
+  have m2 : C * X ^ (4 / 5 : ℝ) * l ^ 4 ≤ ε * X := by
+    calc C * X ^ (4 / 5 : ℝ) * l ^ 4 = C * (X ^ (4 / 5 : ℝ) * l ^ 4) := by ring
+      _ ≤ C * (ε / (C + 1) * X) := by gcongr
+      _ = ε * X * (C / (C + 1)) := by ring
+      _ ≤ ε * X * 1 := by
+          gcongr
+          rw [div_le_one (by linarith)]; linarith
+      _ = ε * X := mul_one _
+  have m3 : X / (2 * W * l ^ 10) ≤ ε * X := by
+    rw [hεX]
+    apply div_le_div_of_nonneg_left hX0.le (by positivity)
+    have : l ≤ l ^ 10 := by
+      calc l = l ^ 1 := (pow_one l).symm
+        _ ≤ l ^ 10 := pow_le_pow_right₀ hl1 (by norm_num)
+    nlinarith
+  have m4 : 2 * √X * l ≤ ε * X := by nlinarith
+  have hsum : 4 * (ε * X) ≤ (2 / L) * (X / W) := by
+    rw [hεX]
+    have e1 : (2 / (L : ℝ)) * (X / W) = 2 * (X / (W * L)) := by ring
+    have e2 : 4 * (X / (4 * W * L)) = X / (W * L) := by ring
+    rw [e1, e2]
+    have : 0 ≤ X / (W * L) := by positivity
+    linarith
+  have hsplit : C * (2 * (X / l ^ 5) + X ^ (4 / 5 : ℝ)) * l ^ 4 =
+      C * (2 * (X / l ^ 5)) * l ^ 4 + C * X ^ (4 / 5 : ℝ) * l ^ 4 := by ring
+  rw [hsplit]
+  linarith
+
 end RamseyGoldbach
