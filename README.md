@@ -55,6 +55,7 @@ The baseline is `1/3`, the truth is at most `1/2`, and the statement fails for a
 | **(R) from Green–Tao's Proposition 4.2 verbatim**: `restrictionSel_of_GT : GTProp42 → RestrictionSel` (with `a_n = f(n)/β_R(n)` and the mean bound), so `targetR_of_GT_minor : GTProp42 → LemmaPMinor → MainTheorem gammaR`; also `β_R(n) ≤ R τ(n)²` | `SelbergGT.lean` | **proved** (standard axioms); `GTProp42` is a published theorem not yet in Lean |
 | **Lemma P on the major arcs** with `L`-smooth denominators (including `ξ = 0` and `|ξ| ≤ D/Y`), from Mathlib's prime number theorem in progressions | `LemmaPZero.lean`, `LemmaPMajor.lean` | **proved** (standard axioms) |
 | **Lemma P from Siegel–Walfisz and Vinogradov**: `lemmaP_of_SW_vino : SWBound → VinoBound → LemmaP`, hence `targetR_of_SW_vino : SWBound → VinoBound → MainTheorem gammaR`. Major arcs from Siegel–Walfisz at moduli `Wq ≤ (log X)¹¹` (the Gauss-type sum `G(a,q)` vanishes unless `(q, W) = 1`, then `|G| ≤ 1` and `φ(q) ≥ L`); minor arcs from Vinogradov via the additive characters mod `W` and Dirichlet's theorem. `SWBound` and `VinoBound` are worded exactly as Tau Ceti's `SiegelWalfiszBound` and `norm_primeExpSum_le` | `LemmaPArith.lean`, `LemmaPAbel.lean`, `LemmaPSW.lean`, `LemmaPMajorSW.lean`, `LemmaPVino.lean`, `LemmaPProof.lean` | **proved** (standard axioms); two named literature statements |
+| **Vinogradov from Tau Ceti**: `vinoBound : VinoBound` (Tau Ceti `norm_primeExpSum_le`), `swBound_iff : SWBound ↔ TauCeti.SiegelWalfiszBound`; so **`targetR_of_SW : SWBound → MainTheorem gammaR`**: the main theorem rests on the Siegel–Walfisz theorem alone | `LemmaPTauCeti.lean` | **proved** (standard axioms); one named literature statement |
 | **What is left**: `targetR_of_lemmaP : LemmaP → MainTheorem gammaR` (and `targetR_of_minor : LemmaPMinor → MainTheorem gammaR`). **(R) is proved**: `restrictionR : RestrictionR` (Green–Tao Prop 4.2 at `p = 3`, via `gtSmallQ`, the small-`q` count (4.5), proved by an elementary route: Fejér majorant, `|c_q(t)| ≤ τ(q) gcd(q,t)`, Parseval for a set, Hölder with `p = 25/24`, moments of `d_X`). Only `LemmaPMinor`, the minor-arc part of Lemma P (Vinogradov + Siegel–Walfisz), stays open | `SmallQ.lean`, `SelbergCount.lean`, the `Selberg*.lean`, `Divisor*.lean`, `LemmaPMajor.lean` files | **proved** (standard axioms); one hypothesis open |
 
 All proved results use only the standard axioms (`verification/axioms.log`). See `docs/STATEMENT_AUDIT.md`.
@@ -69,7 +70,7 @@ Originally two inputs from analytic number theory were stated as named hypothese
 * `LemmaP`: Fourier uniformity of `Λ` in reduced classes mod a fixed `W` (Siegel–Walfisz and Vinogradov's minor-arc
   bound; proved in the note, §4.2). **Reduced** (27 Dec) to two textbook theorems: `lemmaP_of_SW_vino :
   SWBound → VinoBound → LemmaP` (Siegel–Walfisz, Davenport ch. 22; Vinogradov's estimate, Davenport ch. 25, proved
-  in the Tau Ceti project).
+  in the Tau Ceti project, and now proved here from it: `targetR_of_SW : SWBound → MainTheorem gammaR`).
 
 ## Roadmap
 

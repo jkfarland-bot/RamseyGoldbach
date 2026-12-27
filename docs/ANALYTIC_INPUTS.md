@@ -20,9 +20,10 @@
 > * `Λ'` versus `Λ`: on a reduced class mod `W` they differ only at non-prime prime powers, `≤ ψ(X) − θ(X) ≤
 >   2√X log X` (Mathlib's `Chebyshev.psi_sub_theta_le`).
 >
-> Discharging `VinoBound` needs Tau Ceti as a dependency (about 357 modules); its binary cache is not
-> reachable from our build machine, so it has to be compiled from source. `SWBound` remains a hypothesis in
-> Tau Ceti as well. The threshold `X_P` stays ineffective (Siegel).
+> **`VinoBound` is proved** from Tau Ceti (now a dependency, compiled from source): `vinoBound : VinoBound`,
+> `swBound_iff : SWBound ↔ TauCeti.SiegelWalfiszBound` (`Iff.rfl`), hence **`lemmaP_of_SW : SWBound → LemmaP`** and
+> **`targetR_of_SW : SWBound → MainTheorem gammaR`** (`LemmaPTauCeti.lean`). The only assumption left is the
+> Siegel–Walfisz theorem, a named proposition in Tau Ceti as well. The threshold `X_P` stays ineffective (Siegel).
 
 > **Status (26 Dec, end of PR 20).** (R) is proved (`restrictionR`, `SmallQ.lean`). The only open input is
 > `LemmaPMinor`: for each `L ≥ 3`, off the major arcs with `L`-smooth `q ≤ Q₀`, the `W`-tricked prime sum is

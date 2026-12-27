@@ -3,6 +3,18 @@
  "packagesDir": ".lake/packages",
  "packages": [
   {
+   "url": "https://github.com/TauCetiProject/TauCeti.git",
+   "type": "git",
+   "subDir": null,
+   "scope": "",
+   "rev": "28c6021624fd8a34249cc749e8da87bafa2424b2",
+   "name": "TauCeti",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "28c6021624fd8a34249cc749e8da87bafa2424b2",
+   "inherited": false,
+   "configFile": "lakefile.toml"
+  },
+  {
    "url": "https://github.com/leanprover-community/mathlib4.git",
    "type": "git",
    "subDir": null,

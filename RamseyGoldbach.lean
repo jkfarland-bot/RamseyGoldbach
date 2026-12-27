@@ -85,3 +85,4 @@ import RamseyGoldbach.LemmaPSW
 import RamseyGoldbach.LemmaPMajorSW
 import RamseyGoldbach.LemmaPVino
 import RamseyGoldbach.LemmaPProof
+import RamseyGoldbach.LemmaPTauCeti
