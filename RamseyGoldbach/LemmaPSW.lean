@@ -198,4 +198,34 @@ theorem SWBound.uniform (hSW : SWBound) (A B : ℕ) (hA : 0 < A) :
           have : 0 ≤ C₂ * 2 ^ A := mul_nonneg (le_max_right _ _) (by positivity)
           linarith
 
+/-- The prime powers `≤ N` divisible by a prime `p` carry total weight `≤ log N`. -/
+theorem sum_vonMangoldt_dvd_le {p : ℕ} (hp : p.Prime) (N : ℕ) :
+    ∑ n ∈ (Ioc 0 N).filter (p ∣ ·), vonMangoldt n ≤ Real.log N := by
+  classical
+  set L := Nat.log p N
+  set T := (Icc 1 L).image (p ^ ·)
+  have hsub : ((Ioc 0 N).filter (p ∣ ·)).filter (fun n => vonMangoldt n ≠ 0) ⊆ T := by
+    intro n hn
+    obtain ⟨hn1, hn2⟩ := mem_filter.mp hn
+    obtain ⟨hn3, hpn⟩ := mem_filter.mp hn1
+    obtain ⟨hn0, hnN⟩ := mem_Ioc.mp hn3
+    obtain ⟨r, k, hr, hk, rfl⟩ := (isPrimePow_nat_iff n).mp (vonMangoldt_ne_zero_iff.mp hn2)
+    have hpr : p = r := (Nat.prime_dvd_prime_iff_eq hp hr).mp (hp.dvd_of_dvd_pow hpn)
+    subst hpr
+    refine mem_image.mpr ⟨k, mem_Icc.mpr ⟨hk, ?_⟩, rfl⟩
+    exact Nat.le_log_of_pow_le hp.one_lt hnN
+  rw [← sum_filter_ne_zero]
+  refine (sum_le_sum_of_subset_of_nonneg hsub fun _ _ _ => vonMangoldt_nonneg).trans ?_
+  rw [sum_image (fun a _ b _ h => Nat.pow_right_injective hp.two_le h)]
+  rw [sum_congr rfl (fun k hk => by
+    rw [vonMangoldt_apply_pow (by have := (mem_Icc.mp hk).1; omega), vonMangoldt_apply_prime hp])]
+  rw [sum_const, Nat.card_Icc, nsmul_eq_mul, Nat.add_sub_cancel]
+  rcases Nat.eq_zero_or_pos N with h0 | hN
+  · simp [L, h0]
+  · have hpow : p ^ L ≤ N := Nat.pow_log_le_self p hN.ne'
+    have : (L : ℝ) * Real.log p = Real.log ((p ^ L : ℕ) : ℝ) := by
+      rw [Nat.cast_pow, Real.log_pow]
+    rw [this]
+    exact Real.log_le_log (by exact_mod_cast pow_pos hp.pos L) (by exact_mod_cast hpow)
+
 end RamseyGoldbach
