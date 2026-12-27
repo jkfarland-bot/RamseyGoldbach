@@ -73,4 +73,65 @@ theorem sum_mul_eAdd_split {q : ℕ} (hq : 0 < q) (c : ℕ → ℂ) (n a : ℕ) 
   rw [sum_congr rfl hfib]
   exact (sum_fiberwise_of_maps_to (fun m _ => mem_range.mpr (Nat.mod_lt m hq)) _).symm
 
+/-- `|#{m < k : m ≡ s (mod q)} − k/q| ≤ 1`. -/
+theorem abs_card_mod_sub_le {q s : ℕ} (hq : 0 < q) (hs : s < q) (k : ℕ) :
+    |(((range k).filter (fun m => m % q = s)).card : ℝ) - k / q| ≤ 1 := by
+  have hc : ((range k).filter (fun m => m % q = s)).card = k / q + if s % q < k % q then 1 else 0 := by
+    rw [← Nat.count_modEq_card _ hq, Nat.count_eq_card_filter_range]
+    congr 1
+    ext m
+    simp only [mem_filter, mem_range, Nat.ModEq, Nat.mod_eq_of_lt hs]
+  rw [hc]
+  have hqr : (0 : ℝ) < q := by exact_mod_cast hq
+  have h1 : ((k / q : ℕ) : ℝ) ≤ (k : ℝ) / q := Nat.cast_div_le
+  have h2 : (k : ℝ) / q < ((k / q : ℕ) : ℝ) + 1 := by
+    rw [div_lt_iff₀ hqr]
+    have := Nat.lt_div_mul_add hq (a := k)
+    have : (k : ℝ) < ((k / q : ℕ) : ℝ) * q + q := by exact_mod_cast this
+    linarith
+  rw [abs_le]
+  split_ifs <;> push_cast <;> constructor <;> linarith
+
+/-- **The model main term on a residue class.** For weights `κ_s`,
+`‖∑_{s<q} e(sa/q) κ_s ∑_{m<n, m≡s} e(mη) − (1/q)(∑_s e(sa/q) κ_s) ∑_{m<n} e(mη)‖ ≤ (∑_s |κ_s|)(1 + 2π|η|n)`. -/
+theorem norm_model_sub_le {q : ℕ} (hq : 0 < q) (κ : ℕ → ℝ) (n a : ℕ) (η : ℝ) :
+    ‖∑ s ∈ range q, eAdd ((s : ℝ) * a / q) * (κ s : ℂ) *
+        ∑ m ∈ (range n).filter (fun m => m % q = s), eAdd (m * η) -
+      ((1 : ℂ) / q) * (∑ s ∈ range q, eAdd ((s : ℝ) * a / q) * (κ s : ℂ)) *
+        ∑ m ∈ range n, eAdd (m * η)‖ ≤
+      (∑ s ∈ range q, |κ s|) * (1 + 2 * π * |η| * n) := by
+  have hqr : (q : ℂ) ≠ 0 := by exact_mod_cast hq.ne'
+  have hrw : ∑ s ∈ range q, eAdd ((s : ℝ) * a / q) * (κ s : ℂ) *
+        ∑ m ∈ (range n).filter (fun m => m % q = s), eAdd (m * η) -
+      ((1 : ℂ) / q) * (∑ s ∈ range q, eAdd ((s : ℝ) * a / q) * (κ s : ℂ)) *
+        ∑ m ∈ range n, eAdd (m * η) =
+      ∑ s ∈ range q, eAdd ((s : ℝ) * a / q) * (κ s : ℂ) *
+        ∑ m ∈ range n, ((if m % q = s then (1 : ℂ) else 0) - 1 / q) * eAdd (m * η) := by
+    have hin : ∀ s, ∑ m ∈ range n, ((if m % q = s then (1 : ℂ) else 0) - 1 / q) * eAdd (m * η) =
+        ∑ m ∈ (range n).filter (fun m => m % q = s), eAdd (m * η) - (1 / q) * ∑ m ∈ range n, eAdd (m * η) := by
+      intro s
+      rw [sum_filter, mul_sum, ← sum_sub_distrib]
+      refine sum_congr rfl fun m _ => ?_
+      split_ifs <;> ring
+    simp_rw [hin, mul_sub, sum_sub_distrib]
+    congr 1
+    rw [mul_comm (1 / (q : ℂ)), mul_assoc, sum_mul]
+  rw [hrw]
+  refine (norm_sum_le _ _).trans ?_
+  rw [sum_mul]
+  refine sum_le_sum fun s hs => ?_
+  rw [norm_mul, norm_mul, norm_eAdd, one_mul, Complex.norm_real, Real.norm_eq_abs]
+  apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
+  have h := norm_sum_mul_eAdd_le_of_partial (c := fun m => (if m % q = s then (1 : ℂ) else 0) - 1 / q)
+    (n := n) (E := 1) (η := η) (fun k _ => ?_)
+  · simpa using h
+  · rw [sum_sub_distrib, sum_boole, sum_const, card_range, nsmul_eq_mul]
+    have := abs_card_mod_sub_le hq (mem_range.mp hs) k
+    have hcast : ((((range k).filter (fun m => m % q = s)).card : ℂ) - k * (1 / q)) =
+        ((((((range k).filter (fun m => m % q = s)).card : ℝ) - k / q) : ℝ) : ℂ) := by
+      push_cast; ring
+    rw [show ((range k).filter (fun m => m % q = s)) = (range k).filter (fun m => m % q = s) from rfl,
+      hcast, Complex.norm_real, Real.norm_eq_abs]
+    exact this
+
 end RamseyGoldbach
