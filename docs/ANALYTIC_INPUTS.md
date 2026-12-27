@@ -24,6 +24,18 @@
 > `swBound_iff : SWBound ↔ TauCeti.SiegelWalfiszBound` (`Iff.rfl`), hence **`lemmaP_of_SW : SWBound → LemmaP`** and
 > **`targetR_of_SW : SWBound → MainTheorem gammaR`** (`LemmaPTauCeti.lean`). The only assumption left is the
 > Siegel–Walfisz theorem, a named proposition in Tau Ceti as well. The threshold `X_P` stays ineffective (Siegel).
+>
+> **Status (27 Dec, PR 23): unconditional.** `swBound : SWBound` is proved in `SiegelWalfisz.lean`, so
+> **`targetR_unconditional : MainTheorem gammaR`** has no hypotheses (standard axioms only). The proof:
+> * Orthogonality (`abs_psiRes_sub_le`, from Tau Ceti's `Chebyshev.psiAP_eq_sum_char`): for a unit `a`,
+>   `|ψ(x; q, a) − x/φ(q)| ≤ |ψ(x) − x| + ω(q) log x + max_{χ≠1} |∑_{n≤x} χ(n)Λ(n)|`.
+> * `TauCeti.character_psi_le`: `|∑_{n≤x} χ(n)Λ(n)| ≤ C x (log q)⁴ exp(−c log x/(√log x + log q))` for every
+>   nonprincipal `χ` mod `q`, `x ≥ 3`, with `c, C` absolute. Tau Ceti proves this from its exception-free
+>   zero-free region (`exists_pos_re_le_one_sub_div_log_of_LFunction_eq_zero`), which rests on its
+>   unconditional exclusion of Landau–Siegel zeros (`LandauSiegel.lean`), not on Siegel's theorem.
+> * `Chebyshev.exists_abs_psi_sub_le_mul_exp_neg_mul_sqrt_log` (Tau Ceti): `|ψ(x) − x| ≤ C x exp(−c√log x)`.
+> * For `q ≤ (log x)^B`, `log q ≤ B log log x ≤ √log x` once `x` is large, so every term is
+>   `≪ x (log x)² exp(−c′√log x) ≤ x/(log x)^A`; small `x` take the trivial bound `ψ(x; q, a) ≤ x log x`.
 
 > **Status (26 Dec, end of PR 20).** (R) is proved (`restrictionR`, `SmallQ.lean`). The only open input is
 > `LemmaPMinor`: for each `L ≥ 3`, off the major arcs with `L`-smooth `q ≤ Q₀`, the `W`-tricked prime sum is
