@@ -79,3 +79,9 @@ import RamseyGoldbach.Vaughan
 import RamseyGoldbach.TypeI
 import RamseyGoldbach.LemmaPZero
 import RamseyGoldbach.LemmaPMajor
+import RamseyGoldbach.LemmaPArith
+import RamseyGoldbach.LemmaPAbel
+import RamseyGoldbach.LemmaPSW
+import RamseyGoldbach.LemmaPMajorSW
+import RamseyGoldbach.LemmaPVino
+import RamseyGoldbach.LemmaPProof

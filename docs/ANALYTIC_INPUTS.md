@@ -1,5 +1,29 @@
 # The two analytic inputs: what is in reach
 
+> **Status (27 Dec, Lemma P PR).** Lemma P is **proved from two named literature statements**:
+> `lemmaP_of_SW_vino : SWBound → VinoBound → LemmaP` and `targetR_of_SW_vino : SWBound → VinoBound →
+> MainTheorem gammaR` (`LemmaPProof.lean`, standard axioms). `SWBound` is the Siegel–Walfisz theorem
+> (Davenport ch. 22) and `VinoBound` is Vinogradov's minor-arc estimate (Davenport ch. 25), each stated word for
+> word as in the Tau Ceti project (`TauCeti.SiegelWalfiszBound`, a named proposition there too, and
+> `TauCeti.norm_primeExpSum_le`, a theorem there with constant 896). Route:
+> * **Major arcs** (`LemmaPArith`, `LemmaPAbel`, `LemmaPSW`, `LemmaPMajorSW`): for `ξ = a/q + η`, split `m` by its
+>   class `s` mod `q`; the class is the progression `Ws + b` mod `Wq`, so Siegel–Walfisz at modulus `Wq ≤ (log X)¹¹`
+>   (applied at every scale `x ≤ X`, `SWBound.uniform`) and Abel summation in `η` leave the model sum
+>   `(1/q)(ϖ⁻¹ (Wq/φ(Wq)) G(a,q) − ∑_s e(sa/q)) ∑_m e(mη)`, `G(a,q) = ∑_{s<q, (Ws+b,q)=1} e(sa/q)`. This vanishes
+>   for `q = 1` and for `q` sharing a prime with `W` (`gaussW_eq_zero`); for `q ≥ 2` coprime to `W`, `|G| ≤ 1`
+>   (`norm_gaussW_le_one`, via `c_q(n) = μ(q)` for `(n, q) = 1`) and `φ(q) ≥ L`, so it is `≤ n/L`. Net:
+>   `‖·‖ ≤ n/L + q(1 + 2π|η|n)(E + 3Wq + log X + 1)` (`norm_major_le`).
+> * **Minor arcs** (`LemmaPVino`): `∑_{m<n} Λ(Wm + b) e(mξ) = W⁻¹∑_{j<W} e(−b(ξ+j)/W) S_X((ξ+j)/W)`
+>   (`sum_prog_eq_chars`); if no rational of denominator `≤ K = (log X)¹⁰` is within `WK/X` of `ξ`, every
+>   `(ξ+j)/W` has a Dirichlet approximation with denominator in `(K, X/K]`, so `VinoBound` gives
+>   `≪ X (log X)⁻¹` (`norm_prog_le_of_minor`, `norm_sLam_minor`).
+> * `Λ'` versus `Λ`: on a reduced class mod `W` they differ only at non-prime prime powers, `≤ ψ(X) − θ(X) ≤
+>   2√X log X` (Mathlib's `Chebyshev.psi_sub_theta_le`).
+>
+> Discharging `VinoBound` needs Tau Ceti as a dependency (about 357 modules); its binary cache is not
+> reachable from our build machine, so it has to be compiled from source. `SWBound` remains a hypothesis in
+> Tau Ceti as well. The threshold `X_P` stays ineffective (Siegel).
+
 > **Status (26 Dec, end of PR 20).** (R) is proved (`restrictionR`, `SmallQ.lean`). The only open input is
 > `LemmaPMinor`: for each `L ≥ 3`, off the major arcs with `L`-smooth `q ≤ Q₀`, the `W`-tricked prime sum is
 > `≤ (2/L)Y`. Next steps, in order of size: (1) Vaughan's identity and Vinogradov's Type I/II bound for
