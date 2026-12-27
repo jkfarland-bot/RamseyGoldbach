@@ -4,6 +4,7 @@ Copyright (c) 2026. Released under Apache 2.0 license.
 import RamseyGoldbach.LemmaPVino
 import RamseyGoldbach.TRMain
 import RamseyGoldbach.TypeI
+import RamseyGoldbach.SmallQ
 
 /-!
 # Lemma P from Siegel–Walfisz and Vinogradov
@@ -360,5 +361,105 @@ theorem ev_minor_ineq {W L : ℕ} (hW : 0 < W) (hL : 0 < L) {C : ℝ} (hC : 0 �
       C * (2 * (X / l ^ 5)) * l ^ 4 + C * X ^ (4 / 5 : ℝ) * l ^ 4 := by ring
   rw [hsplit]
   linarith
+
+/-! ## Lemma P -/
+
+/-- **Lemma P from Siegel–Walfisz and Vinogradov.** -/
+theorem lemmaP_of_SW_vino (hSW : SWBound) (hV : VinoBound) : LemmaP := by
+  intro L hL
+  set W := WL L with hWdef
+  have hW0 : 0 < W := TR.WL_pos L
+  have hW4 : 4 ≤ W := Nat.le_of_dvd hW0 (TR.four_dvd_WL L)
+  have hWL : ∀ p, p.Prime → p ≤ L → p ∣ W := fun p hp hpL => TR.prime_dvd_WL_of_le hp hpL
+  have hL0 : 0 < L := by omega
+  have hWr : (0 : ℝ) < W := by exact_mod_cast hW0
+  -- Vinogradov with a nonnegative constant
+  obtain ⟨C₀, hC₀⟩ := hV
+  set C := max C₀ 0 with hCdef
+  have hC0 : 0 ≤ C := le_max_right _ _
+  have hC : ∀ (N : ℕ) (α : ℝ) (c : ℤ) (q : ℕ), 1 ≤ q → Int.gcd c q = 1 → |α - c / q| ≤ 1 / (q : ℝ) ^ 2 →
+      ‖∑ n ∈ Icc 1 N, (vonMangoldt n : ℂ) * eAdd (n * α)‖ ≤
+        C * ((N : ℝ) / √q + (N : ℝ) ^ (4 / 5 : ℝ) + √(N * q)) * Real.log N ^ 4 := by
+    intro N α c q hq hc hα
+    refine (hC₀ N α c q hq hc hα).trans ?_
+    have hbr : 0 ≤ (N : ℝ) / √q + (N : ℝ) ^ (4 / 5 : ℝ) + √(N * q) := by positivity
+    have hl : 0 ≤ Real.log N ^ 4 := by positivity
+    exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_max_left _ _) hbr) hl
+  -- Siegel–Walfisz at every scale
+  obtain ⟨Cs, Xs, hsw⟩ := SWBound.uniform hSW 22 11 (by norm_num)
+  set Cs' := max Cs 0 with hCs'
+  have hCs0 : 0 ≤ Cs' := le_max_right _ _
+  -- all conditions on `X`
+  have hev : ∀ᶠ X : ℝ in atTop, Xs ≤ X ∧ (W : ℝ) ≤ Real.log X ∧ (W : ℝ) ≤ X ∧
+      Real.log X ^ 20 ≤ 1 * X ∧
+      X / (W * L) + 1 / L +
+        14 * (Real.log X ^ 10) ^ 2 * (Cs' * X / Real.log X ^ 22 + 3 * W * Real.log X ^ 10 + Real.log X + 1) +
+        2 * √X * Real.log X ≤ (2 / L) * (X / W) ∧
+      C * (2 * (X / √(Real.log X ^ 10)) + X ^ (4 / 5 : ℝ)) * Real.log X ^ 4 +
+        X / (2 * W * Real.log X ^ 10) + 2 * √X * Real.log X ≤ (2 / L) * (X / W) :=
+    (eventually_ge_atTop Xs).and ((Real.tendsto_log_atTop.eventually_ge_atTop (W : ℝ)).and
+      ((eventually_ge_atTop (W : ℝ)).and ((ev_pow_log_le 20 one_pos).and
+        ((ev_major_ineq hW0 hL0 hCs0).and (ev_minor_ineq hW0 hL0 hC0)))))
+  obtain ⟨X₀, hX₀⟩ := eventually_atTop.mp hev
+  refine ⟨max ⌈X₀⌉₊ W, fun X hX b hb1 hbW hcop ξ => ?_⟩
+  have hXr : X₀ ≤ (X : ℝ) := (Nat.le_ceil X₀).trans (by exact_mod_cast (le_max_left _ _).trans hX)
+  obtain ⟨hXs, hlogW, hWX, h20, hmaj, hmin⟩ := hX₀ X hXr
+  have hbW' : b < W := by
+    rcases lt_or_eq_of_le hbW with h | h
+    · exact h
+    · exfalso; rw [h, Nat.coprime_self] at hcop; omega
+  have hbX : b ≤ X := by
+    have : W ≤ X := (le_max_right _ _).trans hX
+    omega
+  set l := Real.log (X : ℝ) with hl
+  have hl1 : 1 ≤ l := by have : (4 : ℝ) ≤ W := by exact_mod_cast hW4
+                         linarith
+  set K := l ^ 10 with hK
+  have hK1 : 1 ≤ K := one_le_pow₀ hl1
+  have hKX : K ^ 2 ≤ X := by
+    have e : K ^ 2 = l ^ 20 := by rw [hK]; ring
+    rw [e]; linarith
+  have hdiff := norm_sumL_sub_sLam_le (L := L) hW0 hb1 hbW' hcop hWL hbX ξ
+  set S' := ∑ m ∈ range ((X - b) / W + 1),
+    (((W : ℝ) / (Nat.totient W))⁻¹ * LambdaL L (W * m + b) - 1 : ℝ) * eAdd (m * ξ)
+  have htri : ‖S'‖ ≤ ‖sLam W b ((X - b) / W + 1) ξ‖ + 2 * √(X : ℝ) * l := by
+    have := norm_sub_norm_le S' (sLam W b ((X - b) / W + 1) ξ)
+    linarith
+  by_cases hP : ∃ ρ : ℚ, (ρ.den : ℝ) ≤ K ∧ |ξ - ρ| ≤ W * K / X
+  · obtain ⟨ρ, hden, hclose⟩ := hP
+    have hE : ∀ q : ℕ, 1 ≤ q → (q : ℝ) ≤ K → ∀ s < q, ∀ x : ℝ, 0 ≤ x → x ≤ X →
+        Nat.Coprime (W * s + b) q →
+        |psiRes (W * q) ((W * s + b : ℕ) : ZMod (W * q)) x - x / (W * q).totient| ≤ Cs' * X / l ^ 22 := by
+      intro q hq hqK s _ x hx0 hxX hcq
+      have hWq1 : 1 ≤ W * q := Nat.one_le_iff_ne_zero.mpr (Nat.mul_ne_zero hW0.ne' (by omega))
+      have hWqB : ((W * q : ℕ) : ℝ) ≤ l ^ 11 := by
+        push_cast
+        calc (W : ℝ) * q ≤ l * K := by gcongr
+          _ = l ^ 11 := by rw [hK]; ring
+      have hunit : IsUnit ((W * s + b : ℕ) : ZMod (W * q)) := by
+        rw [ZMod.isUnit_iff_coprime]
+        exact Nat.Coprime.mul_right ((Nat.coprime_mul_left_add_left b W s).mpr hcop) hcq
+      refine (hsw X hXs (W * q) hWq1 hWqB _ hunit x hx0 hxX).trans ?_
+      have : 0 ≤ (X : ℝ) / l ^ 22 := by positivity
+      rw [mul_div_assoc, mul_div_assoc]
+      exact mul_le_mul_of_nonneg_right (le_max_left _ _) this
+    have hE0 : 0 ≤ Cs' * X / l ^ 22 := by positivity
+    have hm := norm_sLam_major hW0 hb1 hbW' hcop hL0 hWL ((le_max_right _ _).trans hX) hK1 hE0 hE ρ hden hclose
+    calc ‖S'‖ ≤ ‖sLam W b ((X - b) / W + 1) ξ‖ + 2 * √(X : ℝ) * l := htri
+      _ ≤ X / (W * L) + 1 / L + 14 * K ^ 2 * (Cs' * X / l ^ 22 + 3 * W * K + l + 1) +
+          2 * √(X : ℝ) * l := by gcongr
+      _ ≤ (2 / L) * (X / W) := hmaj
+  · push Not at hP
+    have hfar : ∀ ρ : ℚ, (ρ.den : ℝ) ≤ K → W * K / X < |ξ - ρ| := hP
+    have hm := norm_sLam_minor hC0 hC hW0 hb1 hbW' hbX hK1 hKX hfar
+    calc ‖S'‖ ≤ ‖sLam W b ((X - b) / W + 1) ξ‖ + 2 * √(X : ℝ) * l := htri
+      _ ≤ C * (2 * ((X : ℝ) / √K) + (X : ℝ) ^ (4 / 5 : ℝ)) * l ^ 4 + X / (2 * W * K) +
+          2 * √(X : ℝ) * l := by gcongr
+      _ ≤ (2 / L) * (X / W) := hmin
+
+/-- **The main theorem from Siegel–Walfisz and Vinogradov** (both proved in Tau Ceti up to the
+Siegel–Walfisz statement itself): every 3-colouring of the primes has `θ ≥ 1/3 + γ_R`. -/
+theorem targetR_of_SW_vino (hSW : SWBound) (hV : VinoBound) : MainTheorem gammaR :=
+  targetR_of_lemmaP (lemmaP_of_SW_vino hSW hV)
 
 end RamseyGoldbach
