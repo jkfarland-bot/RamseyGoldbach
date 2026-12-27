@@ -3,6 +3,7 @@ Copyright (c) 2026. Released under Apache 2.0 license.
 -/
 import RamseyGoldbach.LemmaPVino
 import RamseyGoldbach.TRMain
+import RamseyGoldbach.TypeI
 
 /-!
 # Lemma P from Siegel–Walfisz and Vinogradov
@@ -166,5 +167,101 @@ theorem norm_sLam_major {W b X L : ℕ} {K E ξ : ℝ} (hW : 0 < W) (hb1 : 1 ≤
     calc (n : ℝ) / L ≤ (X / W + 1) / L := div_le_div_of_nonneg_right hnle hLr.le
       _ = X / (W * L) + 1 / L := by field_simp
   linarith
+
+/-- **Minor case.** If no rational of denominator `≤ K` is within `WK/X` of `ξ`, then
+`‖sLam‖ ≤ C(2X/√K + X^{4/5}) log⁴ X + X/(2WK)`. -/
+theorem norm_sLam_minor {C : ℝ} (hC0 : 0 ≤ C)
+    (hC : ∀ (N : ℕ) (α : ℝ) (c : ℤ) (q : ℕ), 1 ≤ q → Int.gcd c q = 1 → |α - c / q| ≤ 1 / (q : ℝ) ^ 2 →
+      ‖∑ n ∈ Icc 1 N, (vonMangoldt n : ℂ) * eAdd (n * α)‖ ≤
+        C * ((N : ℝ) / √q + (N : ℝ) ^ (4 / 5 : ℝ) + √(N * q)) * Real.log N ^ 4)
+    {W b X : ℕ} {K ξ : ℝ} (hW : 0 < W) (hb1 : 1 ≤ b) (hbW : b < W) (hbX : b ≤ X)
+    (hK1 : 1 ≤ K) (hKX : K ^ 2 ≤ X)
+    (hfar : ∀ ρ : ℚ, (ρ.den : ℝ) ≤ K → W * K / X < |ξ - ρ|) :
+    ‖sLam W b ((X - b) / W + 1) ξ‖ ≤
+      C * (2 * ((X : ℝ) / √K) + (X : ℝ) ^ (4 / 5 : ℝ)) * Real.log X ^ 4 + X / (2 * W * K) := by
+  set n := (X - b) / W + 1 with hn
+  have hK0 : 0 < K := by linarith
+  have hWr : (0 : ℝ) < W := by exact_mod_cast hW
+  have hX0 : (0 : ℝ) < X := by nlinarith
+  have hφ : (0 : ℝ) < W.totient := by exact_mod_cast Nat.totient_pos.mpr hW
+  set ϖi : ℝ := ((W : ℝ) / W.totient)⁻¹ with hϖi
+  have hϖ0 : 0 ≤ ϖi := by positivity
+  have hϖ1 : ϖi ≤ 1 := by
+    rw [hϖi, inv_div]; exact div_le_one_of_le₀ (by exact_mod_cast Nat.totient_le W) (by positivity)
+  have hdec : sLam W b n ξ = (ϖi : ℂ) * ∑ m ∈ range n, (vonMangoldt (W * m + b) : ℂ) * eAdd (m * ξ) -
+      ∑ m ∈ range n, eAdd (m * ξ) := by
+    unfold sLam
+    rw [mul_sum, ← sum_sub_distrib]
+    refine sum_congr rfl fun m _ => ?_
+    rw [Complex.ofReal_sub, Complex.ofReal_mul, Complex.ofReal_one]; ring
+  -- Dirichlet approximations of the `α_j`
+  have hXK : K ≤ (X : ℝ) / K := by rw [le_div_iff₀ hK0]; nlinarith
+  set nD := ⌊(X : ℝ) / K⌋₊ with hnD
+  have hnD0 : 0 < nD := Nat.floor_pos.mpr (hK1.trans hXK)
+  have hmin : ∀ j < W, ∃ (c : ℤ) (q : ℕ), K < q ∧ (q : ℝ) ≤ X / K ∧ Int.gcd c q = 1 ∧
+      |(ξ + j) / W - c / q| ≤ 1 / (q : ℝ) ^ 2 := by
+    intro j _
+    obtain ⟨ρ, hρ1, hρ2⟩ := Real.exists_rat_abs_sub_le_and_den_le ((ξ + j) / W) hnD0
+    have hden0 : (0 : ℝ) < ρ.den := by exact_mod_cast ρ.den_pos
+    have hnD1 : (X : ℝ) / K < nD + 1 := Nat.lt_floor_add_one _
+    have hKq : K < ρ.den := by
+      by_contra hle
+      push Not at hle
+      set ρ' : ℚ := (W : ℚ) * ρ - j
+      have hdv : ρ'.den ∣ ρ.den := by
+        have h1 := Rat.sub_den_dvd ((W : ℚ) * ρ) (j : ℚ)
+        have h2 := Rat.mul_den_dvd (W : ℚ) ρ
+        simp only [Rat.den_natCast, one_mul, mul_one] at h1 h2
+        exact h1.trans h2
+      have hden' : (ρ'.den : ℝ) ≤ K :=
+        le_trans (by exact_mod_cast Nat.le_of_dvd ρ.den_pos hdv) hle
+      have hcl : |ξ - ρ'| ≤ W * K / X := by
+        have heq : ξ - (ρ' : ℝ) = W * ((ξ + j) / W - ρ) := by
+          simp only [ρ']; push_cast; field_simp; ring
+        rw [heq, abs_mul, abs_of_pos hWr]
+        have hnDr : (0 : ℝ) < nD + 1 := by positivity
+        calc (W : ℝ) * |(ξ + j) / W - ρ| ≤ W * (1 / ((nD + 1) * ρ.den)) := by gcongr
+          _ ≤ W * (1 / (nD + 1)) := by
+              gcongr
+              have : (1 : ℝ) ≤ ρ.den := by exact_mod_cast ρ.den_pos
+              nlinarith
+          _ ≤ W * K / X := by
+              have h1 : 1 / ((nD : ℝ) + 1) ≤ K / X := by
+                rw [div_le_div_iff₀ hnDr hX0, one_mul]
+                rw [div_lt_iff₀ hK0] at hnD1
+                linarith
+              calc (W : ℝ) * (1 / (nD + 1)) ≤ W * (K / X) := by gcongr
+                _ = W * K / X := by ring
+      exact absurd (hfar ρ' hden') (not_lt.mpr hcl)
+    refine ⟨ρ.num, ρ.den, hKq, ?_, ?_, ?_⟩
+    · exact le_trans (by exact_mod_cast hρ2) (Nat.floor_le (by positivity))
+    · exact ρ.reduced
+    · rw [← Rat.cast_def]
+      refine hρ1.trans ?_
+      have : (ρ.den : ℝ) ≤ nD + 1 := by
+        have : (ρ.den : ℝ) ≤ nD := by exact_mod_cast hρ2
+        linarith
+      rw [div_le_div_iff₀ (by positivity) (by positivity), one_mul, one_mul, sq]
+      exact mul_le_mul_of_nonneg_right this hden0.le
+  have hT := norm_prog_le_of_minor hC0 hC hW hb1 hbW hbX hK0 hmin
+  -- the geometric sum
+  have hround := hfar ((round ξ : ℤ) : ℚ) (by rw [Rat.den_intCast]; simpa using hK1)
+  rw [Rat.cast_intCast] at hround
+  have hpos : 0 < |ξ - round ξ| := lt_of_le_of_lt (by positivity) hround
+  have hG : ‖∑ m ∈ range n, eAdd (m * ξ)‖ ≤ X / (2 * W * K) := by
+    refine (norm_geom_eAdd_le_dist ξ n hpos).trans ?_
+    rw [div_le_div_iff₀ (by positivity) (by positivity), one_mul]
+    have : W * K < |ξ - round ξ| * X := by rwa [div_lt_iff₀ hX0] at hround
+    nlinarith
+  rw [hdec]
+  have hTn : 0 ≤ ‖∑ m ∈ range n, (vonMangoldt (W * m + b) : ℂ) * eAdd (m * ξ)‖ := norm_nonneg _
+  calc ‖(ϖi : ℂ) * ∑ m ∈ range n, (vonMangoldt (W * m + b) : ℂ) * eAdd (m * ξ) -
+        ∑ m ∈ range n, eAdd (m * ξ)‖
+      ≤ ‖(ϖi : ℂ) * ∑ m ∈ range n, (vonMangoldt (W * m + b) : ℂ) * eAdd (m * ξ)‖ +
+        ‖∑ m ∈ range n, eAdd (m * ξ)‖ := norm_sub_le _ _
+    _ ≤ 1 * ‖∑ m ∈ range n, (vonMangoldt (W * m + b) : ℂ) * eAdd (m * ξ)‖ + X / (2 * W * K) := by
+        rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hϖ0]
+        gcongr
+    _ ≤ _ := by rw [one_mul]; linarith
 
 end RamseyGoldbach
