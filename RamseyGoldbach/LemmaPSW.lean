@@ -228,4 +228,120 @@ theorem sum_vonMangoldt_dvd_le {p : ℕ} (hp : p.Prime) (N : ℕ) :
     rw [this]
     exact Real.log_le_log (by exact_mod_cast pow_pos hp.pos L) (by exact_mod_cast hpow)
 
+/-- The weight of the residue class `s` in the model: `κ_s = Wq/φ(Wq)` if `(Ws + b, q) = 1`, else `0`. -/
+noncomputable def kappaRes (W b q s : ℕ) : ℝ :=
+  if Nat.Coprime (W * s + b) q then ((W * q : ℕ) : ℝ) / (W * q).totient else 0
+
+theorem kappaRes_nonneg (W b q s : ℕ) : 0 ≤ kappaRes W b q s := by
+  unfold kappaRes; split_ifs <;> positivity
+
+theorem kappaRes_le {W b q s : ℕ} (hWq : 0 < W * q) : kappaRes W b q s ≤ W * q := by
+  unfold kappaRes
+  split_ifs
+  · have h1 : (1 : ℝ) ≤ (W * q).totient := by exact_mod_cast Nat.totient_pos.mpr hWq
+    push_cast
+    exact div_le_self (by positivity) h1
+  · positivity
+
+/-- **One residue class against its model.** With `E` the Siegel–Walfisz error at scale `X`, the partial
+sums of `1_{m ≡ s}(Λ(Wm + b) − κ_s)` up to `k ≤ n` are at most `E + 2Wq + log X`. -/
+theorem abs_partial_res_le {W b q s n : ℕ} {X E : ℝ} (hW : 0 < W) (hb1 : 1 ≤ b) (hbW : b < W)
+    (hbcop : Nat.Coprime b W) (hq : 0 < q) (hs : s < q) (hX : 1 ≤ X)
+    (hnX : ((W * n + b - W : ℕ) : ℝ) ≤ X) (hE0 : 0 ≤ E)
+    (hE : ∀ x : ℝ, 0 ≤ x → x ≤ X → Nat.Coprime (W * s + b) q →
+      |psiRes (W * q) ((W * s + b : ℕ) : ZMod (W * q)) x - x / (W * q).totient| ≤ E) (k : ℕ) (hk : k ≤ n) :
+    |∑ m ∈ (range k).filter (fun m => m % q = s), (vonMangoldt (W * m + b) - kappaRes W b q s)| ≤
+      E + 2 * (W * q) + Real.log X := by
+  have hWq : 0 < W * q := Nat.mul_pos hW hq
+  rw [sum_sub_distrib, sum_res_eq_psiRes hW hb1 hbW hq hs, sum_const, nsmul_eq_mul]
+  set x : ℝ := ((W * k + b - W : ℕ) : ℝ) with hxdef
+  have hxX : x ≤ X := by
+    rw [hxdef]
+    refine le_trans ?_ hnX
+    exact_mod_cast Nat.sub_le_sub_right (Nat.add_le_add_right (Nat.mul_le_mul_left W hk) b) W
+  have hx0 : 0 ≤ x := Nat.cast_nonneg _
+  have hlog0 : 0 ≤ Real.log X := Real.log_nonneg hX
+  set N := ((range k).filter (fun m => m % q = s)).card
+  have hN := abs_card_mod_sub_le hq hs k
+  by_cases hcop : Nat.Coprime (W * s + b) q
+  · have hκ : kappaRes W b q s = ((W * q : ℕ) : ℝ) / (W * q).totient := by
+      unfold kappaRes; rw [if_pos hcop]
+    have hE' := hE x hx0 hxX hcop
+    have hφ : (1 : ℝ) ≤ (W * q).totient := by exact_mod_cast Nat.totient_pos.mpr hWq
+    have hφ0 : (0 : ℝ) < (W * q).totient := by linarith
+    -- `|x − Wq N| ≤ Wq + W`
+    have hxN : |x - ((W * q : ℕ) : ℝ) * N| ≤ 2 * (W * q) := by
+      have hxk : x = (W : ℝ) * k + b - W ∨ x = 0 := by
+        rcases Nat.eq_zero_or_pos k with h0 | hk0
+        · right; rw [hxdef, h0]; simp; omega
+        · left; rw [hxdef]
+          have : W ≤ W * k + b := by nlinarith
+          rw [Nat.cast_sub this]; push_cast; ring
+      have hqr : (0 : ℝ) < q := by exact_mod_cast hq
+      have hN' : |(N : ℝ) * q - k| ≤ q := by
+        have : (N : ℝ) * q - k = q * ((N : ℝ) - k / q) := by field_simp
+        rw [this, abs_mul, abs_of_pos hqr]
+        exact mul_le_of_le_one_right hqr.le hN
+      have hWr : (0 : ℝ) < W := by exact_mod_cast hW
+      have hbr : (b : ℝ) < W := by exact_mod_cast hbW
+      have hb0 : (0 : ℝ) ≤ b := by positivity
+      have hWq1 : (W : ℝ) ≤ W * q := by
+        have : (1 : ℝ) ≤ q := by exact_mod_cast hq
+        nlinarith
+      push_cast
+      rcases hxk with hx | hx
+      · rw [hx]
+        have : (W : ℝ) * k + b - W - W * q * N = -(W * ((N : ℝ) * q - k)) + (b - W) := by ring
+        rw [this]
+        have h1 : |-(W * ((N : ℝ) * q - k))| ≤ W * q := by
+          rw [abs_neg, abs_mul, abs_of_pos hWr]; exact mul_le_mul_of_nonneg_left hN' hWr.le
+        have h2 : |(b : ℝ) - W| ≤ W := by rw [abs_le]; constructor <;> linarith
+        calc _ ≤ |-(W * ((N : ℝ) * q - k))| + |(b : ℝ) - W| := abs_add_le _ _
+          _ ≤ 2 * (W * q) := by linarith
+      · rw [hx]
+        -- here `k = 0` or `W k + b < W`, so `k = 0` and `N = 0`
+        have hk0 : k = 0 := by
+          by_contra hk0
+          have hkp : 0 < k := Nat.pos_of_ne_zero hk0
+          have h' : ((W * k + b - W : ℕ) : ℝ) = 0 := by rw [← hxdef]; exact hx
+          have hWk : W ≤ W * k := Nat.le_mul_of_pos_right W hkp
+          have h'' : W * k + b - W = 0 := by exact_mod_cast h'
+          omega
+        have : N = 0 := by simp [N, hk0]
+        rw [this]; simp; positivity
+    rw [hκ]
+    have hsplit : psiRes (W * q) ((W * s + b : ℕ) : ZMod (W * q)) x - (N : ℝ) * (((W * q : ℕ) : ℝ) / (W * q).totient) =
+        (psiRes (W * q) ((W * s + b : ℕ) : ZMod (W * q)) x - x / (W * q).totient) +
+          (x - ((W * q : ℕ) : ℝ) * N) / (W * q).totient := by
+      field_simp; ring
+    rw [hsplit]
+    refine (abs_add_le _ _).trans ?_
+    have h3 : |(x - ((W * q : ℕ) : ℝ) * N) / (W * q).totient| ≤ 2 * (W * q) := by
+      rw [abs_div, abs_of_pos hφ0]
+      exact (div_le_self (abs_nonneg _) hφ).trans hxN
+    linarith
+  · -- non-unit class: only powers of a prime `p ∣ (Ws + b, q)` contribute
+    have hκ : kappaRes W b q s = 0 := by unfold kappaRes; rw [if_neg hcop]
+    rw [hκ, mul_zero, sub_zero]
+    obtain ⟨p, hp, hpd⟩ := Nat.Prime.not_coprime_iff_dvd.mp hcop
+    have hpsi0 := psiRes_nonneg ((W * s + b : ℕ) : ZMod (W * q)) x
+    rw [abs_of_nonneg hpsi0]
+    have hle : psiRes (W * q) ((W * s + b : ℕ) : ZMod (W * q)) x ≤ Real.log X := by
+      unfold psiRes
+      refine le_trans ?_ ((sum_vonMangoldt_dvd_le hp ⌊x⌋₊).trans ?_)
+      · apply sum_le_sum_of_subset_of_nonneg _ fun _ _ _ => vonMangoldt_nonneg
+        intro m hm
+        obtain ⟨hm1, hm2⟩ := mem_filter.mp hm
+        refine mem_filter.mpr ⟨hm1, ?_⟩
+        rw [ZMod.natCast_eq_natCast_iff'] at hm2
+        have h1 : (p : ℕ) ∣ W * q := dvd_mul_of_dvd_right hpd.2 W
+        have h2 : m % p = (W * s + b) % p := by
+          rw [← Nat.mod_mod_of_dvd m h1, hm2, Nat.mod_mod_of_dvd _ h1]
+        exact Nat.dvd_of_mod_eq_zero (h2.trans (Nat.mod_eq_zero_of_dvd hpd.1))
+      · rcases Nat.eq_zero_or_pos ⌊x⌋₊ with h0 | hpos
+        · rw [h0]; simp; exact hlog0
+        · exact Real.log_le_log (by exact_mod_cast hpos) ((Nat.floor_le hx0).trans hxX)
+    have hWq0 : (0 : ℝ) ≤ W * q := by positivity
+    linarith
+
 end RamseyGoldbach
