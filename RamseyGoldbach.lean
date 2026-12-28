@@ -89,6 +89,10 @@ public import RamseyGoldbach.LemmaPVino
 public import RamseyGoldbach.LemmaPProof
 public import RamseyGoldbach.LemmaPTauCeti
 public import RamseyGoldbach.SiegelWalfisz
+public import RamseyGoldbach.TwoLocal
+public import RamseyGoldbach.TwoTR
+public import RamseyGoldbach.TwoMain
+public import RamseyGoldbach.TwoRes
 
 @[expose] public section
 
