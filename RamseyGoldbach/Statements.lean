@@ -19,8 +19,9 @@ that show the statements are not vacuous:
   classes. This statement is prime-free.
 * `RestrictionR` and `LemmaP` (note §4.2): the two prime inputs, a restriction estimate for the primes
   (Bourgain; Green, Thm 2.1; Green–Tao, Prop 4.2) and Fourier uniformity of `Λ` in classes mod a fixed `W`
-  (Siegel–Walfisz + Vinogradov). Both are theorems in the literature but are not in Mathlib, so the project uses
-  them as named hypotheses.
+  (Siegel–Walfisz + Vinogradov). They are stated here as `Prop`s; both are now proved in the project
+  (`restrictionR` in `SmallQ.lean`, `lemmaP` in `SiegelWalfisz.lean`), so the main theorem
+  `targetR_unconditional` has no hypotheses.
 
 Proved here: `MainTheorem γ → UnionForm γ`; `UnionForm γ → γ ≤ 1/6` (from the ceiling); `TheoremT c → c ≤ 1/6`
 (from `m₃(12) = 1/2`).

@@ -11,7 +11,7 @@ public import RamseyGoldbach.KneserEnergy
 `τ ≥ 0`, `C = C_τ(a) = {a⋆a ≥ τ}`, `μ = μ(C)`, `e = ((1+η)η)^{1/4}`, `V = Var 𝒮` (Lemma V).
 
 * `theoremW_ineq`: `m · μ(1-μ)(μ² - ((24μ+1)/28)²) ≤ (1+m+m²)(m(μ-m) + τ + e) + m²τ + V^{1/2}`.
-* `theoremW`: with the note's constants `K₀ = c' = 1.5·10⁻⁶`, if `0.333 ≤ m ≤ 23/24`,
+* `theoremW`: with `K₀ = c' = 2.5·10⁻⁴` (the note had `1.5·10⁻⁶`; see `docs/GAIN.md`), if `0.333 ≤ m ≤ 23/24`,
   `e ≤ 10⁻⁶` and `V^{1/2} ≤ 5·10⁻⁶`, then `μ(C_{K₀}(a)) ≥ m + c'`.
 
 The smallness hypotheses on `e` and `V` hold once every prime factor of `N` is large

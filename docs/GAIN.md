@@ -15,7 +15,7 @@ where Π(L) = ∏_{3 ≤ l ≤ L prime} (1 − 2/l). This gives **γ_R ≥ 6.889
 | share of `Π c'` kept as γ | 1/4 | 9/20 | 1.8 |
 
 1. **Theorem W** (`TheoremW.lean`). The note bounded the left side of the W-TK inequality, `m·μ(1−μ)(4μ−1)(52μ+1)/784`, by the product of each factor's worst case over the whole range (about 3.6·10⁻⁵). That forced `c' ≈ 10⁻⁶`. The Lean proof splits μ into four intervals (`theoremW_piece`). In each interval it uses the true size of the left side and of the right side `(1+m+m²)(mc'+c'+e) + m²c' + V^{1/2}`. The binding case is `m = 1/3`, where the left side is about 5.7·10⁻⁴ and the right side about 2.04c'. The largest value that works with the same smallness hypotheses (`e ≤ 10⁻⁶`, `V^{1/2} ≤ 5·10⁻⁶`) is about 2.6·10⁻⁴, so 2.5·10⁻⁴ is used.
-2. **`L₁`**. In the note, `L₁` was forced by the fill error `e₅ = 64(2η)^{1/2}/K₀²`. The Lean Proposition 3.6 has no fill step (PR 17), and the remaining errors are `η^{1/2} + e₆ ≤ 10⁻¹⁴` once all primes of the cofactor exceed `10¹⁶` (`small_err`). The gain margin is checked against the Chebyshev bound `Π(10¹⁶) ≥ 5·10⁻⁹` (`PiL_L1_ge`), not the true value `6.12·10⁻⁴`. A sharper lower bound for Π in Lean would allow `L₁ ≈ 10⁹`, a further factor of about 4.
+2. **`L₁`**. In the note, `L₁` was forced by the fill error `e₅ = 64(2η)^{1/2}/K₀²`. The Lean Proposition 3.6 has no fill step (PR 17), and the remaining errors are `η^{1/2} + e₆ ≤ 10⁻¹⁴` once all primes of the cofactor exceed `10¹⁶` (`small_err`). The gain margin is checked against the Chebyshev bound `Π(10¹⁶) ≥ 5·10⁻⁹` (`PiL_L1_ge`), not the true value `6.12·10⁻⁴`. A sharper lower bound for Π in Lean would allow `L₁ ≈ 5·10¹¹` (the hypothesis `e ≤ 10⁻⁶` of Theorem W needs `(2L)^{-1/2} ≤ 10⁻⁶`), a further factor of about 1.9.
 3. **Share kept.** Proposition 3.6 yields `Π c'(1/2 − 1/32 − 2001c'/128)` minus the errors. The note kept `1/4`; the Lean proof keeps `9/20` (`gain_arith`).
 
 ## The value
@@ -25,7 +25,7 @@ where Π(L) = ∏_{3 ≤ l ≤ L prime} (1 − 2/l). This gives **γ_R ≥ 6.889
 ## What would give more
 
 - Theorem W itself: the method gives `m + c'`, against the expected `min(1, 2m) − o(1)`. The remaining loss is structural (CONJ FI in the note, s.8).
-- A Mertens-quality lower bound for Π in Lean (factor about 4 through a smaller `L₁`).
+- A Mertens-quality lower bound for Π in Lean (factor about 1.9 through `L₁ ≈ 5·10¹¹`).
 - Keeping more of `Π c'/2` by shrinking `Kpop` (the popularity level); at most another factor 1.1.
 
 ## The true density: a search for bad colourings
