@@ -93,6 +93,8 @@ public import RamseyGoldbach.TwoLocal
 public import RamseyGoldbach.TwoTR
 public import RamseyGoldbach.TwoMain
 public import RamseyGoldbach.TwoRes
+public import RamseyGoldbach.GammaSLocal
+public import RamseyGoldbach.GammaSMain
+public import RamseyGoldbach.GammaSBound
 
 @[expose] public section
-

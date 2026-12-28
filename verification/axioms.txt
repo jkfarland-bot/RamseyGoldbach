@@ -297,3 +297,13 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.mainTheoremTwo
 #print axioms RamseyGoldbach.theta2_eq_half
 #print axioms RamseyGoldbach.theoremT_two
+#print axioms RamseyGoldbach.prop36S
+#print axioms RamseyGoldbach.TR.targetS
+#print axioms RamseyGoldbach.mainTheorem_gammaS
+#print axioms RamseyGoldbach.two_gammaR_le_gammaS
+#print axioms RamseyGoldbach.SigL_L1_ge
+#print axioms RamseyGoldbach.PiL_L1_ge'
+#print axioms RamseyGoldbach.gammaS_ge
+#print axioms RamseyGoldbach.gammaS_ge_millionth
+#print axioms RamseyGoldbach.mainTheorem_explicit
+#print axioms RamseyGoldbach.mainTheorem_millionth
