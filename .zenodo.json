@@ -1,0 +1,23 @@
+{
+  "title": "RamseyGoldbach: a Lean 4 proof of the 3-colour Ramsey–Goldbach theorem",
+  "upload_type": "software",
+  "version": "v1.0.0",
+  "description": "A complete Lean 4 / Mathlib proof, with no hypotheses, of the 3-colour Ramsey–Goldbach theorem: for every colouring of the primes with three colours C_1, C_2, C_3, the set of even numbers that are a sum of two primes of the same colour, the union of the sumsets C_i + C_i, has lower density at least 1/3 + γ_R among the even numbers, uniformly in the colouring. Here γ_R = (9/20) · Π(10^16) · 2.5·10^-4 with Π(L) the product of (1 − 2/l) over the primes 3 ≤ l ≤ L; numerically γ_R ≥ 6.889·10^-8 (the decimal value is computed outside Lean). The proof gives more: a share 1/3 + γ_R − δ' of the even N ≤ Z have at least c N / log² N monochromatic representations. The baseline 1/3 is trivial, the truth is at most 1/2 (proved here by a residue colouring), and the statement is false for a single colour class (also proved). The proof has a prime-free core (a robust popular form of a sparse Kneser-type theorem on (Z/MZ)^×, proved by Fourier analysis, additive energy and a box-mixture argument) and a transference step (a restriction estimate for the primes, proved here by an elementary route following Green–Tao, and Fourier uniformity of the von Mangoldt function in reduced classes, proved here from the Siegel–Walfisz theorem and Vinogradov's estimate). Siegel–Walfisz is proved here by orthogonality of characters from the Tau Ceti library's uniform prime number theorem for nonprincipal Dirichlet characters, which Tau Ceti derives from its formal exclusion of Landau–Siegel zeros; Vinogradov's estimate is taken from Tau Ceti. All results use only Lean's standard axioms (propext, Classical.choice, Quot.sound); there is no sorry. The release includes a statement audit and notes on the constants, the threshold and k colours. The mathematics of the source note, the Lean code and the documentation were developed with the AI assistant Claude (Anthropic) under the direction of Joseph S. Farland, who is responsible for the content. Correctness rests on Lean's kernel; the statements were audited by AI models, and no external human reviewer has checked them.",
+  "creators": [
+    {
+      "name": "Farland, Joseph S.",
+      "orcid": "0009-0007-6809-804X"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Goldbach",
+    "Ramsey theory",
+    "additive combinatorics",
+    "primes",
+    "Siegel–Walfisz",
+    "transference",
+    "Lean 4",
+    "Mathlib"
+  ]
+}
