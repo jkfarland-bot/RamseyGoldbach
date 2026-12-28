@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.TRCompare
+module
+
+public import RamseyGoldbach.TRCompare
+
+@[expose] public section
 
 /-!
 # Lemma TR, Step 3: the energy increment

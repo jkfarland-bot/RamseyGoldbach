@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.TRClaimU
+module
+
+public import RamseyGoldbach.TRClaimU
+
+@[expose] public section
 
 /-!
 # Lemma TR: the frequency sets of the iteration and the energy pigeonhole

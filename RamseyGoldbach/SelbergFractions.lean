@@ -2,7 +2,11 @@
 Green–Tao's spacing step in the proof of (4.2): if `N > 2R⁴`, every real `θ` is within `1/N` (mod 1) of at
 most one reduced fraction `a/q` with `q ≤ R²`.
 -/
-import RamseyGoldbach.SelbergRamanujan
+module
+
+public import RamseyGoldbach.SelbergRamanujan
+
+@[expose] public section
 
 namespace RamseyGoldbach
 

@@ -1,8 +1,12 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.SelbergMean
-import RamseyGoldbach.LemmaPMajor
+module
+
+public import RamseyGoldbach.SelbergMean
+public import RamseyGoldbach.LemmaPMajor
+
+@[expose] public section
 
 /-!
 # `RestrictionSel` from Green–Tao's Proposition 4.2, verbatim

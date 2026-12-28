@@ -2,7 +2,11 @@
 Green–Tao (4.2), the large-set case: Parseval on `[1, N]` and the pointwise bound `β_R(n) ≤ R τ(n)²`
 reduce (4.2) to sets `B` with `|B| ≤ (R · max_{n ≤ N} τ(n)²)⁶`, as at the start of their proof of (4.2).
 -/
-import RamseyGoldbach.SelbergDyadic
+module
+
+public import RamseyGoldbach.SelbergDyadic
+
+@[expose] public section
 
 namespace RamseyGoldbach
 

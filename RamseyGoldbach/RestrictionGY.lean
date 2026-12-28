@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.TRMain
+module
+
+public import RamseyGoldbach.TRMain
+
+@[expose] public section
 
 /-!
 # (R) from a restriction estimate for a sieve majorant

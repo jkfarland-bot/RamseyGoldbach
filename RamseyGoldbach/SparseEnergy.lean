@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # The energy of the units: `‖ν ⋆ ν‖² = ∏_{l ∣ N} (1 + (l-1)⁻³)`

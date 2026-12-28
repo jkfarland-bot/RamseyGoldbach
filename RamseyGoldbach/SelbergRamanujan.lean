@@ -2,9 +2,13 @@
 Ramanujan sums as exponential sums: `c_q(n) = ∑_{a < q, (a, q) = 1} e(an/q)`, and with it Green–Tao's form
 (3.3) of the Fourier expansion, `β_R(n) = ∑_{q ≤ R²} w(q) ∑_{a ∈ (ℤ/q)^*} e(an/q)`.
 -/
-import RamseyGoldbach.SelbergLarge
-import RamseyGoldbach.Ramanujan
-import RamseyGoldbach.SelbergFourier
+module
+
+public import RamseyGoldbach.SelbergLarge
+public import RamseyGoldbach.Ramanujan
+public import RamseyGoldbach.SelbergFourier
+
+@[expose] public section
 
 namespace RamseyGoldbach
 

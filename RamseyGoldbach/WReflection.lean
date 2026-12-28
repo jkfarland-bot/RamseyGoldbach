@@ -1,5 +1,9 @@
-import RamseyGoldbach.Moments
-import RamseyGoldbach.Reflection
+module
+
+public import RamseyGoldbach.Moments
+public import RamseyGoldbach.Reflection
+
+@[expose] public section
 
 /-!
 # Theorem W, steps (a)–(b): the reflection chain in the sparse group

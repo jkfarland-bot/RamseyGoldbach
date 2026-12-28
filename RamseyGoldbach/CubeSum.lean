@@ -1,4 +1,8 @@
-import RamseyGoldbach.EnergyFormula
+module
+
+public import RamseyGoldbach.EnergyFormula
+
+@[expose] public section
 
 /-!
 # The explicit bound on `S₃` for primes above `L`

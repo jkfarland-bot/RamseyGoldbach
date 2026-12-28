@@ -1,4 +1,8 @@
-import RamseyGoldbach.BoxSys
+module
+
+public import RamseyGoldbach.BoxSys
+
+@[expose] public section
 
 namespace RamseyGoldbach.Box
 

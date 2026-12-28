@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.SelbergMean
+module
+
+public import RamseyGoldbach.SelbergMean
+
+@[expose] public section
 
 /-!
 # The Fourier expansion of the Selberg majorant

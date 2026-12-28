@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.Fourier
+module
+
+public import RamseyGoldbach.Fourier
+
+@[expose] public section
 
 /-!
 # Lemma K: positive-definite, log-Lipschitz kernels on `ZMod M`

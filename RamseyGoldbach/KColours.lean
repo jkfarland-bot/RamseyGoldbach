@@ -1,5 +1,9 @@
-import RamseyGoldbach.Ceiling
-import RamseyGoldbach.SingleClass
+module
+
+public import RamseyGoldbach.Ceiling
+public import RamseyGoldbach.SingleClass
+
+@[expose] public section
 
 /-!
 # More colours: ceilings for `θ_k`

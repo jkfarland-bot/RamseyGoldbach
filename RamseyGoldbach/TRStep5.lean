@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.TRStep6
+module
+
+public import RamseyGoldbach.TRStep6
+
+@[expose] public section
 
 /-!
 # Lemma TR, Step 5: most base points have few bad units

@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.SelbergFourier
+module
+
+public import RamseyGoldbach.SelbergFourier
+
+@[expose] public section
 
 /-!
 # The Fourier coefficients of the Selberg majorant are small

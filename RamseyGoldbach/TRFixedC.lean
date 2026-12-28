@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.TRAux
+module
+
+public import RamseyGoldbach.TRAux
+
+@[expose] public section
 
 /-!
 # Lemma TR at a fixed scale: Step 4 (stability along `Q ℤ`)

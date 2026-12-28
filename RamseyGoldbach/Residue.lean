@@ -1,4 +1,8 @@
-import RamseyGoldbach.Basic
+module
+
+public import RamseyGoldbach.Basic
+
+@[expose] public section
 
 /-!
 # The residue model

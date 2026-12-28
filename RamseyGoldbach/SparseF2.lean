@@ -1,4 +1,8 @@
-import RamseyGoldbach.SparseWeight
+module
+
+public import RamseyGoldbach.SparseWeight
+
+@[expose] public section
 
 /-!
 # Fact (F2): a dense subweight of `ν` convolves almost uniformly with `ν`

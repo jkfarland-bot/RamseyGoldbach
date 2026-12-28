@@ -1,89 +1,94 @@
-import RamseyGoldbach.Basic
-import RamseyGoldbach.Ceiling
-import RamseyGoldbach.SingleClass
-import RamseyGoldbach.Residue
-import RamseyGoldbach.SmallModuli
-import RamseyGoldbach.Statements
-import RamseyGoldbach.Fourier
-import RamseyGoldbach.Reflection
-import RamseyGoldbach.Ramanujan
-import RamseyGoldbach.SparseEnergy
-import RamseyGoldbach.EnergyFormula
-import RamseyGoldbach.SparseWeight
-import RamseyGoldbach.CubeSum
-import RamseyGoldbach.SparseF2
-import RamseyGoldbach.EPop
-import RamseyGoldbach.LemmaV
-import RamseyGoldbach.Moments
-import RamseyGoldbach.WReflection
-import RamseyGoldbach.KneserEnergy
-import RamseyGoldbach.TheoremW
-import RamseyGoldbach.BoxMixture
-import RamseyGoldbach.BoxSys
-import RamseyGoldbach.LocalGen
-import RamseyGoldbach.LemmaM
-import RamseyGoldbach.FibreBounds
-import RamseyGoldbach.Assembly
-import RamseyGoldbach.PiBound
-import RamseyGoldbach.TheoremT
-import RamseyGoldbach.RobustAssembly
-import RamseyGoldbach.Prop36
-import RamseyGoldbach.Kernel
-import RamseyGoldbach.RestrictionGrid
-import RamseyGoldbach.TRSetup
-import RamseyGoldbach.TRMajorant
-import RamseyGoldbach.TRSpectrum
-import RamseyGoldbach.TRCompare
-import RamseyGoldbach.TREnergy
-import RamseyGoldbach.TRBox
-import RamseyGoldbach.TRPattern
-import RamseyGoldbach.TRLocal
-import RamseyGoldbach.TRStep6
-import RamseyGoldbach.TRStep5
-import RamseyGoldbach.UnitPairsLower
-import RamseyGoldbach.TRLevel
-import RamseyGoldbach.TRClaimU
-import RamseyGoldbach.TRIter
-import RamseyGoldbach.TRMaj2
-import RamseyGoldbach.TRPar
-import RamseyGoldbach.TRFixedA
-import RamseyGoldbach.TRFixedB
-import RamseyGoldbach.TRAux
-import RamseyGoldbach.TRFixedC
-import RamseyGoldbach.TRFixedD
-import RamseyGoldbach.TRWindows
-import RamseyGoldbach.TRFixedX
-import RamseyGoldbach.TRParExists
-import RamseyGoldbach.TRCore
-import RamseyGoldbach.TRColour
-import RamseyGoldbach.TRMain
-import RamseyGoldbach.KColours
-import RamseyGoldbach.SingleClassPos
-import RamseyGoldbach.RestrictionGY
-import RamseyGoldbach.RestrictionSel
-import RamseyGoldbach.SelbergMean
-import RamseyGoldbach.SelbergFourier
-import RamseyGoldbach.SelbergCoeff
-import RamseyGoldbach.SelbergGT
-import RamseyGoldbach.SelbergDyadic
-import RamseyGoldbach.SelbergLarge
-import RamseyGoldbach.SelbergRamanujan
-import RamseyGoldbach.SelbergFractions
-import RamseyGoldbach.DivisorBound
-import RamseyGoldbach.DivisorMoments
-import RamseyGoldbach.SelbergCutoff
-import RamseyGoldbach.SelbergCount
-import RamseyGoldbach.SmallQ
-import RamseyGoldbach.WithR
-import RamseyGoldbach.Vaughan
-import RamseyGoldbach.TypeI
-import RamseyGoldbach.LemmaPZero
-import RamseyGoldbach.LemmaPMajor
-import RamseyGoldbach.LemmaPArith
-import RamseyGoldbach.LemmaPAbel
-import RamseyGoldbach.LemmaPSW
-import RamseyGoldbach.LemmaPMajorSW
-import RamseyGoldbach.LemmaPVino
-import RamseyGoldbach.LemmaPProof
-import RamseyGoldbach.LemmaPTauCeti
-import RamseyGoldbach.SiegelWalfisz
+module
+
+public import RamseyGoldbach.Basic
+public import RamseyGoldbach.Ceiling
+public import RamseyGoldbach.SingleClass
+public import RamseyGoldbach.Residue
+public import RamseyGoldbach.SmallModuli
+public import RamseyGoldbach.Statements
+public import RamseyGoldbach.Fourier
+public import RamseyGoldbach.Reflection
+public import RamseyGoldbach.Ramanujan
+public import RamseyGoldbach.SparseEnergy
+public import RamseyGoldbach.EnergyFormula
+public import RamseyGoldbach.SparseWeight
+public import RamseyGoldbach.CubeSum
+public import RamseyGoldbach.SparseF2
+public import RamseyGoldbach.EPop
+public import RamseyGoldbach.LemmaV
+public import RamseyGoldbach.Moments
+public import RamseyGoldbach.WReflection
+public import RamseyGoldbach.KneserEnergy
+public import RamseyGoldbach.TheoremW
+public import RamseyGoldbach.BoxMixture
+public import RamseyGoldbach.BoxSys
+public import RamseyGoldbach.LocalGen
+public import RamseyGoldbach.LemmaM
+public import RamseyGoldbach.FibreBounds
+public import RamseyGoldbach.Assembly
+public import RamseyGoldbach.PiBound
+public import RamseyGoldbach.TheoremT
+public import RamseyGoldbach.RobustAssembly
+public import RamseyGoldbach.Prop36
+public import RamseyGoldbach.Kernel
+public import RamseyGoldbach.RestrictionGrid
+public import RamseyGoldbach.TRSetup
+public import RamseyGoldbach.TRMajorant
+public import RamseyGoldbach.TRSpectrum
+public import RamseyGoldbach.TRCompare
+public import RamseyGoldbach.TREnergy
+public import RamseyGoldbach.TRBox
+public import RamseyGoldbach.TRPattern
+public import RamseyGoldbach.TRLocal
+public import RamseyGoldbach.TRStep6
+public import RamseyGoldbach.TRStep5
+public import RamseyGoldbach.UnitPairsLower
+public import RamseyGoldbach.TRLevel
+public import RamseyGoldbach.TRClaimU
+public import RamseyGoldbach.TRIter
+public import RamseyGoldbach.TRMaj2
+public import RamseyGoldbach.TRPar
+public import RamseyGoldbach.TRFixedA
+public import RamseyGoldbach.TRFixedB
+public import RamseyGoldbach.TRAux
+public import RamseyGoldbach.TRFixedC
+public import RamseyGoldbach.TRFixedD
+public import RamseyGoldbach.TRWindows
+public import RamseyGoldbach.TRFixedX
+public import RamseyGoldbach.TRParExists
+public import RamseyGoldbach.TRCore
+public import RamseyGoldbach.TRColour
+public import RamseyGoldbach.TRMain
+public import RamseyGoldbach.KColours
+public import RamseyGoldbach.SingleClassPos
+public import RamseyGoldbach.RestrictionGY
+public import RamseyGoldbach.RestrictionSel
+public import RamseyGoldbach.SelbergMean
+public import RamseyGoldbach.SelbergFourier
+public import RamseyGoldbach.SelbergCoeff
+public import RamseyGoldbach.SelbergGT
+public import RamseyGoldbach.SelbergDyadic
+public import RamseyGoldbach.SelbergLarge
+public import RamseyGoldbach.SelbergRamanujan
+public import RamseyGoldbach.SelbergFractions
+public import RamseyGoldbach.DivisorBound
+public import RamseyGoldbach.DivisorMoments
+public import RamseyGoldbach.SelbergCutoff
+public import RamseyGoldbach.SelbergCount
+public import RamseyGoldbach.SmallQ
+public import RamseyGoldbach.WithR
+public import RamseyGoldbach.Vaughan
+public import RamseyGoldbach.TypeI
+public import RamseyGoldbach.LemmaPZero
+public import RamseyGoldbach.LemmaPMajor
+public import RamseyGoldbach.LemmaPArith
+public import RamseyGoldbach.LemmaPAbel
+public import RamseyGoldbach.LemmaPSW
+public import RamseyGoldbach.LemmaPMajorSW
+public import RamseyGoldbach.LemmaPVino
+public import RamseyGoldbach.LemmaPProof
+public import RamseyGoldbach.LemmaPTauCeti
+public import RamseyGoldbach.SiegelWalfisz
+
+@[expose] public section
+

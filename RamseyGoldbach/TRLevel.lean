@@ -1,8 +1,12 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.TRStep5
-import RamseyGoldbach.UnitPairsLower
+module
+
+public import RamseyGoldbach.TRStep5
+public import RamseyGoldbach.UnitPairsLower
+
+@[expose] public section
 
 /-!
 # Lemma TR: the kernel bounds of one level in simplified form

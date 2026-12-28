@@ -4,7 +4,11 @@ Lemma P on the major arcs from the Siegel–Walfisz theorem.
 `SWBound` is the Siegel–Walfisz theorem with a logarithmic saving, word for word Tau Ceti's
 `TauCeti.SiegelWalfiszBound` (with `psiRes` = Tau Ceti's `psiAP`).
 -/
-import RamseyGoldbach.LemmaPAbel
+module
+
+public import RamseyGoldbach.LemmaPAbel
+
+@[expose] public section
 
 namespace RamseyGoldbach
 

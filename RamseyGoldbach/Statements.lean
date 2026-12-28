@@ -1,5 +1,9 @@
-import RamseyGoldbach.Ceiling
-import RamseyGoldbach.SmallModuli
+module
+
+public import RamseyGoldbach.Ceiling
+public import RamseyGoldbach.SmallModuli
+
+@[expose] public section
 
 /-!
 # The statements: Main Theorem, union form, Theorem T and the two analytic inputs

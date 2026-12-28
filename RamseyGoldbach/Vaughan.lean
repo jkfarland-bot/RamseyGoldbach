@@ -1,7 +1,11 @@
 /-
 Vaughan's identity, the first step toward Vinogradov's minor-arc bound (Lemma P's minor arcs).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 namespace RamseyGoldbach
 

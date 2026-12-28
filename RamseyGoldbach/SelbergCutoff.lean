@@ -5,9 +5,13 @@ A discrete replacement for Green–Tao's smooth cutoff and Poisson summation in 
 `L = N · R! · K'`; a Fejér kernel `F_K(n/L) = K⁻¹|∑_{j<K} e(jn/L)|²` is a nonnegative majorant of `1_{[1,N]}` up
 to a constant, with frequencies `|j| < K` only. Here: the periodicity and the two properties of the kernel.
 -/
-import RamseyGoldbach.SelbergFractions
-import RamseyGoldbach.DivisorBound
-import RamseyGoldbach.SelbergCoeff
+module
+
+public import RamseyGoldbach.SelbergFractions
+public import RamseyGoldbach.DivisorBound
+public import RamseyGoldbach.SelbergCoeff
+
+@[expose] public section
 
 namespace RamseyGoldbach
 

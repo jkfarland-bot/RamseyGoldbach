@@ -1,4 +1,8 @@
-import RamseyGoldbach.Residue
+module
+
+public import RamseyGoldbach.Residue
+
+@[expose] public section
 
 /-!
 # Small moduli: `m₃(12) = 1/2`

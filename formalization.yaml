@@ -1,0 +1,147 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The 3-colour Ramsey–Goldbach theorem"
+  description: >-
+    A complete Lean 4 / Mathlib proof, with no hypotheses, of the 3-colour
+    Ramsey–Goldbach theorem: for every colouring of the primes with three
+    colours C₁, C₂, C₃, the set of even numbers that are a sum of two primes
+    of the same colour, the union of the sumsets Cᵢ + Cᵢ, has lower density at
+    least 1/3 + γ_R among the even numbers, uniformly in the colouring, with
+    γ_R = Π(10¹⁶) · 2.5·10⁻⁴ · 9/20 and Π(L) = ∏_{3 ≤ l ≤ L prime} (1 − 2/l).
+    The counting form gives, for every δ' ∈ (0, 3/100], a share
+    1/3 + γ_R − δ' of the even N ≤ Z with at least c N / log² N monochromatic
+    representations. The proof has a prime-free core (a robust popular form
+    of a sparse Kneser-type theorem on (ℤ/Mℤ)^×, by Fourier analysis,
+    additive energy and a box-mixture argument) and a transference step: an
+    L³ restriction estimate for the primes, proved here by an elementary
+    route following Green–Tao, and Fourier uniformity of the von Mangoldt
+    function in reduced classes, proved here from the Siegel–Walfisz theorem
+    and Vinogradov's estimate. Siegel–Walfisz is proved here by orthogonality
+    of characters from Tau Ceti's uniform prime number theorem for
+    nonprincipal Dirichlet characters; Vinogradov's estimate is Tau Ceti's.
+  authors:
+    - "Farland, Joseph S."
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Farland, Joseph S."
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11P32", "11B13", "05D10", "11N13", "68V20"]
+
+sources:
+  - title: "A 3-colour Ramsey–Goldbach theorem (research note NOTE_THETA3 v1.1)"
+    authors:
+      - "Farland, Joseph S."
+    type: "other"
+    location: "Unpublished research note, 25 December 2026 (developed with AI assistance)"
+    relationship: "formalizes"
+    note: >-
+      The Lean proof follows the note's route (prime-free core, then
+      transference) with a larger gain: γ_R ≥ 6.889·10⁻⁸ against the note's
+      1.0866·10⁻¹⁰, from a piecewise sparse Kneser theorem and L₁ = 10¹⁶, and
+      without the note's fill step.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Restriction theory of the Selberg sieve, with applications"
+    authors:
+      - "Green, Ben"
+      - "Tao, Terence"
+    id: "arxiv:math/0405581"
+    type: "article"
+    location: "J. Théor. Nombres Bordeaux 18 (2006), 147–182"
+    relationship: "adapts"
+    note: "Proposition 4.2 at p = 3, giving the L³ restriction estimate for the primes; the small-q count (4.5) is proved here by an elementary route."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Tau Ceti"
+    authors:
+      - "Tau Ceti contributors"
+    type: "software"
+    location: "https://github.com/TauCetiProject/TauCeti, revision 28c6021624fd8a34249cc749e8da87bafa2424b2"
+    relationship: "other"
+    note: >-
+      Lean dependency. TauCeti.norm_primeExpSum_le (Vinogradov's estimate) and
+      TauCeti.character_psi_le (uniform prime number theorem for nonprincipal
+      Dirichlet characters, the exception-free form of Iwaniec–Kowalski
+      Theorem 5.27, resting on Tau Ceti's exclusion of Landau–Siegel zeros),
+      and the prime number theorem with de la Vallée Poussin's error term.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    The comparator checks RamseyGoldbach.targetR_unconditional (counting
+    form), RamseyGoldbach.unionForm_gammaR (union form) and
+    RamseyGoldbach.gammaR_lower (γ_R ≥ 10⁻¹³). The decimal γ_R ≥ 6.889·10⁻⁸
+    is computed outside Lean. The library also proves the ceiling (the
+    density can be at most 1/2), the failure of the single-class form, and
+    k-colour upper bounds.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: "AI agent writing Lean in a cloud container, checking each module with lake against pinned Mathlib and Tau Ceti; human direction of targets and merges."
+      cost:
+        wall_time: "about three days of agent sessions"
+        spend_usd: "subscription-based"
+        hardware: "API-only"
+      prompting_notes: "The human chose the theorem and the order of work; the agent planned the formal route, audited each statement and formalized it one pull request at a time."
+  spend_usd: "subscription-based"
+  notes: >-
+    J. S. Farland selected the target and directs the project. The source note,
+    the Lean code and the documentation were developed with Claude (Anthropic).
+    Lean's kernel checks the formal proofs.
+
+fidelity:
+  divergences: >-
+    The gain γ_R differs from the note's γ (it is larger), and the threshold Z₀
+    is not made explicit in the comparator statements (the library gives it in
+    terms of other existential constants). The union form is stated as lower
+    density among the even numbers via counts of even N ≤ Z.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Statements audited by AI models against the source note
+    (docs/STATEMENT_AUDIT.md), including non-vacuity checks (γ ≤ 1/6 is forced
+    by the statement; the ceiling 1/2 and the single-class counterexample are
+    proved). No external human reviewer.
+
+alignment:
+  namespace: "RamseyGoldbach"
+  statements:
+    - source: "Note §1, Main Theorem (counting form)"
+      lean: "RamseyGoldbach.targetR_unconditional"
+      module: "Challenge"
+      status: "proved"
+      note: "Proof in RamseyGoldbach/SiegelWalfisz.lean."
+    - source: "Note Corollary 1 (union form)"
+      lean: "RamseyGoldbach.unionForm_gammaR"
+      module: "Challenge"
+      status: "proved"
+      note: "Solution.lean, from unionForm_of_mainTheorem."
+    - source: "Positivity of the gain"
+      lean: "RamseyGoldbach.gammaR_lower"
+      module: "Challenge"
+      status: "proved"
+      note: "From PiL_L1_ge: Π(10¹⁶) ≥ 1/(2·10⁸)."
+
+acknowledgements: >-
+  Mathlib, the Tau Ceti project (Vinogradov's estimate, the uniform prime
+  number theorem for characters, the prime number theorem with error term),
+  and the Palomar template.

@@ -1,9 +1,13 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.LemmaPProof
-import TauCeti.NumberTheory.CircleMethod.MinorArc
-import TauCeti.NumberTheory.Chebyshev.SiegelWalfisz
+module
+
+public import RamseyGoldbach.LemmaPProof
+public import TauCeti.NumberTheory.CircleMethod.MinorArc
+public import TauCeti.NumberTheory.Chebyshev.SiegelWalfisz
+
+@[expose] public section
 
 /-!
 # Vinogradov's estimate from Tau Ceti
@@ -19,10 +23,12 @@ theorem vinoBound : VinoBound := by
   obtain ⟨C, hC⟩ := TauCeti.norm_primeExpSum_le
   refine ⟨C, fun N α c q hq hc hα => ?_⟩
   have h := hC N α c q hq hc hα
-  simpa [TauCeti.primeExpSum, TauCeti.expTwoPiI, eAdd] using h
+  simpa [TauCeti.primeExpSum_def, TauCeti.expTwoPiI_def, eAdd] using h
 
 /-- Our Siegel–Walfisz statement is Tau Ceti's, symbol for symbol. -/
-theorem swBound_iff : SWBound ↔ TauCeti.SiegelWalfiszBound := Iff.rfl
+theorem swBound_iff : SWBound ↔ TauCeti.SiegelWalfiszBound := by
+  rw [TauCeti.siegelWalfiszBound_def]
+  simp only [SWBound, psiRes, Chebyshev.psiAP_def]
 
 /-- **Lemma P from Siegel–Walfisz.** -/
 theorem lemmaP_of_SW (hSW : SWBound) : LemmaP := lemmaP_of_SW_vino hSW vinoBound

@@ -1,8 +1,12 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.TRLocal
-import RamseyGoldbach.Prop36
+module
+
+public import RamseyGoldbach.TRLocal
+public import RamseyGoldbach.Prop36
+
+@[expose] public section
 
 /-!
 # Lemma TR, Step 6 (TR1) at one base point `P₀`

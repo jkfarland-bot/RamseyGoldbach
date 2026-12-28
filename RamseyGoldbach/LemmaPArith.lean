@@ -3,8 +3,12 @@ The arithmetic of Lemma P's major arcs: the sum
 `G(a, q) = ∑_{s < q, (Ws + b, q) = 1} e(sa/q)`
 vanishes when `q` shares a prime with `W`, and has modulus `≤ 1` when `(q, W) = 1`.
 -/
-import RamseyGoldbach.LemmaPMajor
-import RamseyGoldbach.SelbergRamanujan
+module
+
+public import RamseyGoldbach.LemmaPMajor
+public import RamseyGoldbach.SelbergRamanujan
+
+@[expose] public section
 
 namespace RamseyGoldbach
 

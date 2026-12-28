@@ -1,8 +1,12 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.TRFixedX
-import RamseyGoldbach.TRParExists
+module
+
+public import RamseyGoldbach.TRFixedX
+public import RamseyGoldbach.TRParExists
+
+@[expose] public section
 
 /-!
 # Lemma TR: the prime-free core in the form used at a fixed scale

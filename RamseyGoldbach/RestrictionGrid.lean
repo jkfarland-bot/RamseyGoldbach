@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.Statements
+module
+
+public import RamseyGoldbach.Statements
+
+@[expose] public section
 
 /-!
 # (R) on a grid

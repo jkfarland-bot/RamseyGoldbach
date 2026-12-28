@@ -1,8 +1,12 @@
-import RamseyGoldbach.LemmaPTauCeti
-import RamseyGoldbach.LemmaPProof
-import TauCeti.NumberTheory.DirichletCharacter.LFunction.PrimeNumberTheorem.Uniform
-import TauCeti.NumberTheory.Chebyshev.DeLaValleePoussin
-import TauCeti.NumberTheory.Chebyshev.CharacterExpansion
+module
+
+public import RamseyGoldbach.LemmaPTauCeti
+public import RamseyGoldbach.LemmaPProof
+public import TauCeti.NumberTheory.DirichletCharacter.LFunction.PrimeNumberTheorem.Uniform
+public import TauCeti.NumberTheory.Chebyshev.DeLaValleePoussin
+public import TauCeti.NumberTheory.Chebyshev.CharacterExpansion
+
+@[expose] public section
 
 /-!
 # The Siegel–Walfisz theorem
@@ -63,8 +67,10 @@ theorem abs_psiRes_sub_le {q : ℕ} [NeZero q] {a : ZMod q} (ha : IsUnit a) (x :
   have hcard : (Fintype.card (DirichletCharacter ℂ q) : ℝ) = q.totient := by
     rw [← Nat.card_eq_fintype_card,
       DirichletCharacter.card_eq_totient_of_hasEnoughRootsOfUnity ℂ q]
-  have hexp : (psiRes q a x : ℂ) = (q.totient : ℂ)⁻¹ * ∑ χ, conj (χ a) * S χ :=
-    Chebyshev.psiAP_eq_sum_char ha x
+  have hexp : (psiRes q a x : ℂ) = (q.totient : ℂ)⁻¹ * ∑ χ, conj (χ a) * S χ := by
+    have h := Chebyshev.psiAP_eq_sum_char ha x
+    rw [Chebyshev.psiAP_def] at h
+    exact h
   have h1a : conj ((1 : DirichletCharacter ℂ q) a) = 1 := by
     rw [MulChar.one_apply ha, map_one]
   set R : ℂ := ∑ χ ∈ univ.erase (1 : DirichletCharacter ℂ q), conj (χ a) * S χ with hR

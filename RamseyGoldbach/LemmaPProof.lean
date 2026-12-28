@@ -1,10 +1,14 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.LemmaPVino
-import RamseyGoldbach.TRMain
-import RamseyGoldbach.TypeI
-import RamseyGoldbach.SmallQ
+module
+
+public import RamseyGoldbach.LemmaPVino
+public import RamseyGoldbach.TRMain
+public import RamseyGoldbach.TypeI
+public import RamseyGoldbach.SmallQ
+
+@[expose] public section
 
 /-!
 # Lemma P from Siegel–Walfisz and Vinogradov

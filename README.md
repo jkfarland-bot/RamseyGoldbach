@@ -5,7 +5,7 @@ A complete Lean 4 proof, with no hypotheses, of the **3-colour Ramsey–Goldbach
 > For every colouring of the primes with three colours `C₁, C₂, C₃`, the set `⋃ᵢ (Cᵢ + Cᵢ)` of even numbers that
 > are a sum of two primes of the same colour has lower density at least `1/3 + γ_R` among the even numbers,
 > uniformly in the colouring. Here `γ_R = (9/20) · Π(10¹⁶) · 2.5·10⁻⁴ > 0` with `Π(L) = ∏_{3 ≤ l ≤ L prime} (1 − 2/l)`;
-> numerically `γ_R ≥ 6.889 · 10⁻⁸` (`docs/GAIN.md`; this decimal is not checked in Lean, while `Π(10¹⁶) ≥ 10⁻¹⁴` is).
+> numerically `γ_R ≥ 6.889 · 10⁻⁸` (`docs/GAIN.md`; this decimal is not checked in Lean, while `Π(10¹⁶) ≥ 1/(2·10⁸)`, hence `γ_R ≥ 10⁻¹³`, is: `gammaR_lower`).
 
 In fact a share `1/3 + γ_R − δ'` of the even `N ≤ Z` have at least `c N / log² N` monochromatic representations
 (`MainTheorem gammaR`). Lean: **`targetR_unconditional : MainTheorem gammaR`** (`SiegelWalfisz.lean`) and its union
@@ -89,12 +89,20 @@ Nothing. The two analytic inputs first stated as named hypotheses are proved:
 ```
 lake exe cache get
 lake build
-lake env lean verification/Axioms.lean
+./scripts/print-axioms.sh        # axioms of every listed theorem (list: verification/axioms.txt)
+./scripts/verify-comparator.sh   # Palomar's check: Challenge.lean vs Solution.lean, Lean kernel + con-ron (run as non-root)
 ```
 
 Toolchain `leanprover/lean4:v4.38.0-rc2`, Mathlib `3b556f8`, Tau Ceti `28c6021`. Tau Ceti is built from source
 (about 16,000 modules with its Mathlib share; the whole build is about 24,000 jobs). On Linux, raise the memory-map
 limit first (`sudo sysctl -w vm.max_map_count=1048576`): the default 65,530 is too small for the import tree.
+
+## Palomar
+
+`Challenge.lean` (with `Challenge/Basic.lean`) states the theorem using Mathlib alone, with `sorry`; `Solution.lean`
+proves the same statements from the library; `comparator.json` and `formalization.yaml` describe the entry. Every
+`.lean` file uses the `module` header, as Palomar requires. `lake comparator` accepts the solution locally with the
+Lean kernel and con-ron (`scripts/verify-comparator.sh`).
 
 ## How to cite
 

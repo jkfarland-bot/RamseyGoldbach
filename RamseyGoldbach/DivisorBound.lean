@@ -2,7 +2,11 @@
 The divisor bound `τ(n) ≪_δ n^δ`, by multiplicativity: prime powers `p^k` with `p^δ ≥ 2` contribute at most
 `(p^k)^δ`, and each of the finitely many smaller primes at most a constant factor.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 namespace RamseyGoldbach
 

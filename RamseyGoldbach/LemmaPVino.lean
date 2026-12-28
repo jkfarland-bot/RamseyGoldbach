@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.LemmaPMajorSW
+module
+
+public import RamseyGoldbach.LemmaPMajorSW
+
+@[expose] public section
 
 /-!
 # Lemma P off the major arcs, from Vinogradov's estimate
@@ -203,8 +207,7 @@ theorem norm_prog_le_of_minor {C : ℝ} (hC0 : 0 ≤ C)
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hsum hC0) hl
   rw [sum_prog_eq_chars hW hb1 hbW hbX, norm_mul]
   have hR0 : 0 ≤ R := by
-    have : 0 ≤ (‖∑ k ∈ Icc 1 X, (vonMangoldt k : ℂ) * eAdd (k * ((ξ + 0) / W))‖) := norm_nonneg _
-    exact this.trans (hone 0 hW)
+    exact (norm_nonneg _).trans (hone 0 hW)
   calc ‖(1 / (W : ℂ))‖ * ‖∑ j ∈ range W, eAdd (-(b : ℝ) * (ξ + j) / W) *
         ∑ k ∈ Icc 1 X, (vonMangoldt k : ℂ) * eAdd (k * ((ξ + j) / W))‖
       ≤ (1 / W) * ∑ j ∈ range W, R := by

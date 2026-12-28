@@ -1,5 +1,9 @@
-import RamseyGoldbach.LemmaM
-import RamseyGoldbach.FibreBounds
+module
+
+public import RamseyGoldbach.LemmaM
+public import RamseyGoldbach.FibreBounds
+
+@[expose] public section
 
 /-!
 # Fibre assembly (Proposition 3.6 with `Γ = U`)

@@ -1,8 +1,12 @@
 /-
 The results that took (R) as a hypothesis, restated with (R) discharged by `restrictionR`.
 -/
-import RamseyGoldbach.SmallQ
-import RamseyGoldbach.SingleClassPos
+module
+
+public import RamseyGoldbach.SmallQ
+public import RamseyGoldbach.SingleClassPos
+
+@[expose] public section
 
 namespace RamseyGoldbach
 

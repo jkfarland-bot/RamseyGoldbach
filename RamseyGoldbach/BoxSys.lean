@@ -1,4 +1,8 @@
-import RamseyGoldbach.BoxMixture
+module
+
+public import RamseyGoldbach.BoxMixture
+
+@[expose] public section
 
 /-!
 # Box systems on finite rings, products and transport

@@ -1,5 +1,5 @@
 name = "RamseyGoldbach"
-defaultTargets = ["RamseyGoldbach"]
+defaultTargets = ["RamseyGoldbach", "Challenge", "Solution"]
 
 [leanOptions]
 autoImplicit = false
@@ -16,3 +16,11 @@ rev = "28c6021624fd8a34249cc749e8da87bafa2424b2"
 
 [[lean_lib]]
 name = "RamseyGoldbach"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

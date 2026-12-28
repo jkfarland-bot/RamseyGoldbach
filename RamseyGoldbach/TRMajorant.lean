@@ -1,8 +1,12 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.TRSetup
-import RamseyGoldbach.RestrictionGrid
+module
+
+public import RamseyGoldbach.TRSetup
+public import RamseyGoldbach.RestrictionGrid
+
+@[expose] public section
 
 /-!
 # Lemma TR, Step 1: the majorant

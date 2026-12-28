@@ -2,7 +2,11 @@
 Assembly: Green–Tao's (4.2) for small sets follows from the small-`q` count (4.5), a purely combinatorial
 statement about fractions near the differences `(b − b')/N`, `b, b' ∈ B`.
 -/
-import RamseyGoldbach.SelbergCutoff
+module
+
+public import RamseyGoldbach.SelbergCutoff
+
+@[expose] public section
 
 namespace RamseyGoldbach
 

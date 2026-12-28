@@ -1,4 +1,8 @@
-import RamseyGoldbach.SparseEnergy
+module
+
+public import RamseyGoldbach.SparseEnergy
+
+@[expose] public section
 
 /-!
 # `‖ν ⋆ ν‖² = ∏_{p ∣ N} (1 + (p-1)⁻³)`

@@ -1,8 +1,12 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.TRMain
-import Mathlib.NumberTheory.LSeries.WeakPNT
+module
+
+public import RamseyGoldbach.TRMain
+public import Mathlib.NumberTheory.LSeries.WeakPNT
+
+@[expose] public section
 
 /-!
 # Lemma P at frequency zero

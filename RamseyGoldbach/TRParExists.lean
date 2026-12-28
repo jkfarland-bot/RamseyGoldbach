@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.TRPar
+module
+
+public import RamseyGoldbach.TRPar
+
+@[expose] public section
 
 /-!
 # Lemma TR: the constants exist
