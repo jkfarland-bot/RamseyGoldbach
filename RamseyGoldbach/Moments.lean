@@ -1,5 +1,9 @@
-import RamseyGoldbach.LemmaV
-import RamseyGoldbach.CubeSum
+module
+
+public import RamseyGoldbach.LemmaV
+public import RamseyGoldbach.CubeSum
+
+@[expose] public section
 
 /-!
 # Lemma V, local factors: `𝔼 g^k` as an Euler product

@@ -1,4 +1,8 @@
-import RamseyGoldbach.Basic
+module
+
+public import RamseyGoldbach.Basic
+
+@[expose] public section
 
 /-!
 # The single-class form is false

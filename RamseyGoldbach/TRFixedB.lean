@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.TRFixedA
+module
+
+public import RamseyGoldbach.TRFixedA
+
+@[expose] public section
 
 /-!
 # Lemma TR at a fixed scale: (TR2)

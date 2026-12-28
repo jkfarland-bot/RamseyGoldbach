@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.TRCore
+module
+
+public import RamseyGoldbach.TRCore
+
+@[expose] public section
 
 /-!
 # Lemma TR: the colour parts of a colouring of the primes

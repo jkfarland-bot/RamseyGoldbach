@@ -1,5 +1,9 @@
-import RamseyGoldbach.TRMain
-import RamseyGoldbach.SingleClass
+module
+
+public import RamseyGoldbach.TRMain
+public import RamseyGoldbach.SingleClass
+
+@[expose] public section
 
 /-!
 # What survives of the single-class form

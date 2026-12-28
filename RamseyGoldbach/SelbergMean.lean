@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.RestrictionSel
+module
+
+public import RamseyGoldbach.RestrictionSel
+
+@[expose] public section
 
 /-!
 # The Selberg weights: `|λ_d| ≤ 1`, the quadratic form, and the mean of `β_R`

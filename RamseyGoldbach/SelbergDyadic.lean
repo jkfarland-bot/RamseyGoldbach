@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.SelbergGT
+module
+
+public import RamseyGoldbach.SelbergGT
+
+@[expose] public section
 
 /-!
 # Green–Tao's dyadic step (4.2) ⇒ (4.1)

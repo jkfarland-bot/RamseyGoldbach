@@ -2,8 +2,12 @@
 Moments of the restricted divisor function `d_X(t) = #{q ≤ X : q ∣ t}` (step (iv) of the route to `GTSmallQ`):
 `∑_{0<t≤N} d_X(t)^m ≤ N ∑_{q_1,…,q_m ≤ X} 1/lcm(q_i) ≤ N ∑_{l ≤ X^m} τ(l)^m / l`.
 -/
-import RamseyGoldbach.DivisorBound
-import Mathlib.NumberTheory.Harmonic.Bounds
+module
+
+public import RamseyGoldbach.DivisorBound
+public import Mathlib.NumberTheory.Harmonic.Bounds
+
+@[expose] public section
 
 namespace RamseyGoldbach
 

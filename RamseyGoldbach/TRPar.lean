@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.TRMaj2
+module
+
+public import RamseyGoldbach.TRMaj2
+
+@[expose] public section
 
 /-!
 # Lemma TR: the constants

@@ -1,5 +1,9 @@
-import RamseyGoldbach.RobustAssembly
-import RamseyGoldbach.TheoremT
+module
+
+public import RamseyGoldbach.RobustAssembly
+public import RamseyGoldbach.TheoremT
+
+@[expose] public section
 
 /-!
 # Proposition 3.6 (`T^{pop-rob}`, `NOTE_THETA3_v1_1` §3.4)

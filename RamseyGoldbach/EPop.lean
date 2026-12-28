@@ -1,4 +1,8 @@
-import RamseyGoldbach.SparseF2
+module
+
+public import RamseyGoldbach.SparseF2
+
+@[expose] public section
 
 /-!
 # Lemma E-pop: the popular sumset of a dense subweight is large

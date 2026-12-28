@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.TRIter
+module
+
+public import RamseyGoldbach.TRIter
+
+@[expose] public section
 
 /-!
 # Lemma TR, Step 1 in the form used by the iteration

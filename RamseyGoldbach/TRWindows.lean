@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.TRFixedD
+module
+
+public import RamseyGoldbach.TRFixedD
+
+@[expose] public section
 
 /-!
 # Lemma TR: windows, the choice of `k₀` and `B`, and the good units

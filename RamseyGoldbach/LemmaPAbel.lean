@@ -1,8 +1,12 @@
 /-
 Abel summation against `e(mη)`, the tool for passing from counting functions to exponential sums.
 -/
-import RamseyGoldbach.LemmaPArith
-import RamseyGoldbach.RestrictionGrid
+module
+
+public import RamseyGoldbach.LemmaPArith
+public import RamseyGoldbach.RestrictionGrid
+
+@[expose] public section
 
 namespace RamseyGoldbach
 

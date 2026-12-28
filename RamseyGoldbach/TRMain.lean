@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.TRColour
+module
+
+public import RamseyGoldbach.TRColour
+
+@[expose] public section
 
 /-!
 # The formalization target: `(R) → Lemma P → MainTheorem γ`

@@ -4,8 +4,24 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
+# Palomar checks adapted from PalomarRegistry/PalomarTemplate (Apache-2.0), as in GeneralK.
 jobs:
+  metadata:
+    name: Check formalization.yaml and Lean sources
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - run: ruby scripts/validate-formalization.rb
+      - run: python3 scripts/check-lean-sources.py
+
   build:
+    name: Build, axiom check, comparator
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -13,4 +29,11 @@ jobs:
         run: sudo sysctl -w vm.max_map_count=1048576
       - uses: leanprover/lean-action@v1
       - name: Axiom check
-        run: lake env lean verification/Axioms.lean
+        run: ./scripts/print-axioms.sh
+      - name: Install bubblewrap for lake comparator's sandbox
+        run: |
+          sudo apt-get update -qq >/dev/null
+          sudo apt-get install -y -qq bubblewrap >/dev/null
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Run the toolchain's lake comparator
+        run: ./scripts/verify-comparator.sh

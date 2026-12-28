@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.TRSpectrum
+module
+
+public import RamseyGoldbach.TRSpectrum
+
+@[expose] public section
 
 /-!
 # Lemma TR, Step 7: comparing `f ⋆ f` with `g ⋆ g`

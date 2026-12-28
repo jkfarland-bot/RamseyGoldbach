@@ -1,4 +1,8 @@
-import RamseyGoldbach.EPop
+module
+
+public import RamseyGoldbach.EPop
+
+@[expose] public section
 
 /-!
 # Lemma V, structural part: three sieve weights cost nothing on average

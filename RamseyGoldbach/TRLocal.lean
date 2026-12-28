@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.TRPattern
+module
+
+public import RamseyGoldbach.TRPattern
+
+@[expose] public section
 
 /-!
 # Lemma TR, Steps 5 and 6: representatives, patterns and the lower bound for `G ⋆ G`

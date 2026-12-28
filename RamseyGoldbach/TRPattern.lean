@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.TRBox
+module
+
+public import RamseyGoldbach.TRBox
+
+@[expose] public section
 
 /-!
 # Lemma TR, Step 6: the pattern sum

@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.TRMajorant
+module
+
+public import RamseyGoldbach.TRMajorant
+
+@[expose] public section
 
 /-!
 # Lemma TR, Step 2: the large spectrum

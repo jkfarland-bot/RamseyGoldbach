@@ -1,5 +1,9 @@
-import RamseyGoldbach.WReflection
-import RamseyGoldbach.Fourier
+module
+
+public import RamseyGoldbach.WReflection
+public import RamseyGoldbach.Fourier
+
+@[expose] public section
 
 /-!
 # Theorem W, steps (c)–(d): a set with almost full additive energy

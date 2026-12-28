@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.Moments
+module
+
+public import RamseyGoldbach.Moments
+
+@[expose] public section
 
 /-!
 # A lower bound for the number of unit pairs

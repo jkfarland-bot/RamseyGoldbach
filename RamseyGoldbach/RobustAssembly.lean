@@ -1,4 +1,8 @@
-import RamseyGoldbach.Assembly
+module
+
+public import RamseyGoldbach.Assembly
+
+@[expose] public section
 
 /-!
 # Robust fibre assembly (Proposition 3.6 with deleted units and a popularity threshold)

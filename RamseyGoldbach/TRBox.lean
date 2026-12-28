@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.TREnergy
+module
+
+public import RamseyGoldbach.TREnergy
+
+@[expose] public section
 
 /-!
 # Lemma TR, Step 4: Dirichlet's box principle on `ZMod M`

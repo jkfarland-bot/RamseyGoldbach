@@ -1,4 +1,8 @@
-import RamseyGoldbach.TheoremW
+module
+
+public import RamseyGoldbach.TheoremW
+
+@[expose] public section
 
 /-!
 # Fibre bounds for Proposition 3.6 / Theorem T

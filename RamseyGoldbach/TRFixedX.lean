@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.TRWindows
+module
+
+public import RamseyGoldbach.TRWindows
+
+@[expose] public section
 
 /-!
 # Lemma TR at a fixed scale `X`

@@ -1,4 +1,8 @@
-import RamseyGoldbach.EnergyFormula
+module
+
+public import RamseyGoldbach.EnergyFormula
+
+@[expose] public section
 
 /-!
 # The sparse weight `ν` and fact (F1)

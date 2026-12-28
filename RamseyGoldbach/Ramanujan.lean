@@ -1,4 +1,8 @@
-import RamseyGoldbach.Fourier
+module
+
+public import RamseyGoldbach.Fourier
+
+@[expose] public section
 
 /-!
 # The Fourier transform of the units of `ZMod N` (Ramanujan sums)

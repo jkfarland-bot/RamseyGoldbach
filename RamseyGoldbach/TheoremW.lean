@@ -1,4 +1,8 @@
-import RamseyGoldbach.KneserEnergy
+module
+
+public import RamseyGoldbach.KneserEnergy
+
+@[expose] public section
 
 /-!
 # Theorem W (popular weak sparse Kneser theorem)

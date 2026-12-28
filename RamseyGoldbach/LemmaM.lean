@@ -1,4 +1,8 @@
-import RamseyGoldbach.LocalGen
+module
+
+public import RamseyGoldbach.LocalGen
+
+@[expose] public section
 
 /-!
 # Lemma M (box mixture for the smooth part)

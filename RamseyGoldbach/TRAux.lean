@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.TRFixedB
+module
+
+public import RamseyGoldbach.TRFixedB
+
+@[expose] public section
 
 /-!
 # Lemma TR: arithmetic of `Q = W k₀`

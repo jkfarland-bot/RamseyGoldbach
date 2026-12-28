@@ -1,7 +1,11 @@
 /-
 Geometric sums of `e(mθ)`: the basic estimate behind Vinogradov's Type I sums.
 -/
-import RamseyGoldbach.SelbergLarge
+module
+
+public import RamseyGoldbach.SelbergLarge
+
+@[expose] public section
 
 namespace RamseyGoldbach
 

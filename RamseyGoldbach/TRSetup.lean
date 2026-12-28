@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.Kernel
+module
+
+public import RamseyGoldbach.Kernel
+
+@[expose] public section
 
 /-!
 # The cyclic setting of Lemma TR

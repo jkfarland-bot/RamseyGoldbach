@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.LemmaPSW
+module
+
+public import RamseyGoldbach.LemmaPSW
+
+@[expose] public section
 
 /-!
 # Lemma P on the major arcs, from the errors in progressions

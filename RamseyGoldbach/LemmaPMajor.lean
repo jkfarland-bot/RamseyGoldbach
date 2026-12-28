@@ -1,8 +1,12 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.LemmaPZero
-import RamseyGoldbach.RestrictionSel
+module
+
+public import RamseyGoldbach.LemmaPZero
+public import RamseyGoldbach.RestrictionSel
+
+@[expose] public section
 
 /-!
 # Lemma P on the major arcs with `L`-smooth denominators

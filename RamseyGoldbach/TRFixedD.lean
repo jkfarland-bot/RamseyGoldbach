@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026. Released under Apache 2.0 license.
 -/
-import RamseyGoldbach.TRFixedC
+module
+
+public import RamseyGoldbach.TRFixedC
+
+@[expose] public section
 
 /-!
 # Lemma TR at a fixed scale: TR1 (Steps 4–6) for one window `[2P₀, 2P₀ + Q)`

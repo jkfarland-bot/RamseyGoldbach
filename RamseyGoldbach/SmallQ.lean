@@ -1,8 +1,12 @@
 /-
 Toward `GTSmallQ`: the grouping of frequencies, Parseval for a set, and the Hölder step.
 -/
-import RamseyGoldbach.SelbergCount
-import RamseyGoldbach.DivisorMoments
+module
+
+public import RamseyGoldbach.SelbergCount
+public import RamseyGoldbach.DivisorMoments
+
+@[expose] public section
 
 namespace RamseyGoldbach
 

@@ -1,5 +1,9 @@
-import RamseyGoldbach.Statements
-import Mathlib.NumberTheory.Primorial
+module
+
+public import RamseyGoldbach.Statements
+public import Mathlib.NumberTheory.Primorial
+
+@[expose] public section
 
 /-!
 # A lower bound for `Π(L₁)`

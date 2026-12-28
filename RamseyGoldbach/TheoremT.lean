@@ -1,6 +1,10 @@
-import RamseyGoldbach.Assembly
-import RamseyGoldbach.Statements
-import RamseyGoldbach.PiBound
+module
+
+public import RamseyGoldbach.Assembly
+public import RamseyGoldbach.Statements
+public import RamseyGoldbach.PiBound
+
+@[expose] public section
 
 /-!
 # Theorem T (`NOTE_THETA3_v1_1` §3.5)

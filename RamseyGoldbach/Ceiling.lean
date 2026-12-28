@@ -1,4 +1,8 @@
-import RamseyGoldbach.Basic
+module
+
+public import RamseyGoldbach.Basic
+
+@[expose] public section
 
 /-!
 # The ceiling `θ₃ ≤ 1/2`
