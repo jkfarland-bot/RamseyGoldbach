@@ -288,3 +288,7 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.swBound_iff
 #print axioms RamseyGoldbach.lemmaP_of_SW
 #print axioms RamseyGoldbach.targetR_of_SW
+#print axioms RamseyGoldbach.abs_psiRes_sub_le
+#print axioms RamseyGoldbach.swBound
+#print axioms RamseyGoldbach.lemmaP
+#print axioms RamseyGoldbach.targetR_unconditional

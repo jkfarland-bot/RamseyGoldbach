@@ -9,6 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Raise the memory-map limit (the Tau Ceti import tree opens many .olean files)
+        run: sudo sysctl -w vm.max_map_count=1048576
       - uses: leanprover/lean-action@v1
       - name: Axiom check
         run: lake env lean verification/Axioms.lean
