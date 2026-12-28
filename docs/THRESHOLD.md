@@ -27,4 +27,4 @@ The threshold can now be written down, given XP(L), but it is far beyond any com
 **Update (26 Dec).** (R) is now proved in Lean (`restrictionR`), so `targetR_uniform'` (`WithR.lean`) states the
 threshold with no restriction hypothesis. The constant `C₃` comes out of the proof's existential constants (divisor
 bound, moments of `d_X`, Green–Tao's dyadic and duality steps); it is effective in principle but not extracted
-numerically here. Lemma P's `XP` stays the only ineffective input (Siegel).
+numerically here. Lemma P's `XP` is likewise existential. **Update (28 Dec).** Lemma P is proved via Tau Ceti's uniform prime number theorem for characters, which rests on its formal exclusion of Landau–Siegel zeros rather than on Siegel's theorem, so `XP` is effective in principle; it is not extracted numerically.
