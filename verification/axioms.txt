@@ -292,8 +292,8 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.swBound
 #print axioms RamseyGoldbach.lemmaP
 #print axioms RamseyGoldbach.targetR_unconditional
-#print axioms RamseyGoldbach.prop36_two
-#print axioms RamseyGoldbach.tr_fixed_two
+#print axioms RamseyGoldbach.Two.prop36_two
+#print axioms RamseyGoldbach.TR.tr_fixed_two
 #print axioms RamseyGoldbach.mainTheoremTwo
 #print axioms RamseyGoldbach.theta2_eq_half
 #print axioms RamseyGoldbach.theoremT_two
