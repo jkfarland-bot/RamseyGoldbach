@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "RamseyGoldbach: a Lean 4 proof of the 3-colour Ramsey–Goldbach theorem"
+type: software
+authors:
+  - family-names: Farland
+    given-names: Joseph S.
+    orcid: "https://orcid.org/0009-0007-6809-804X"
+version: v1.0.0
+date-released: 2026-12-28
+repository-code: "https://github.com/jkfarland-bot/RamseyGoldbach"
+license: Apache-2.0
+keywords:
+  - Goldbach
+  - Ramsey theory
+  - additive combinatorics
+  - primes
+  - Lean 4
+  - Mathlib

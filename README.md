@@ -1,13 +1,27 @@
 # RamseyGoldbach
 
-Lean 4 / Mathlib formalization of the **3-colour Ramsey–Goldbach theorem**:
+A complete Lean 4 proof, with no hypotheses, of the **3-colour Ramsey–Goldbach theorem**:
 
 > For every colouring of the primes with three colours `C₁, C₂, C₃`, the set `⋃ᵢ (Cᵢ + Cᵢ)` of even numbers that
-> are a sum of two primes of the same colour has lower density at least `1/3 + γ` among the even numbers, with
-> `γ = Π(L₁) c'/4 > 0` (certified in the source note as `γ ≥ 1.086599 · 10⁻¹⁰`), uniformly in the colouring.
+> are a sum of two primes of the same colour has lower density at least `1/3 + γ_R` among the even numbers,
+> uniformly in the colouring. Here `γ_R = (9/20) · Π(10¹⁶) · 2.5·10⁻⁴ > 0` with `Π(L) = ∏_{3 ≤ l ≤ L prime} (1 − 2/l)`;
+> numerically `γ_R ≥ 6.889 · 10⁻⁸` (`docs/GAIN.md`; this decimal is not checked in Lean, while `Π(10¹⁶) ≥ 10⁻¹⁴` is).
 
-Source: research note `NOTE_THETA3_v1_1` (Farland, 25 Dec 2026; produced with AI assistance, not yet refereed).
-The baseline is `1/3`, the truth is at most `1/2`, and the statement fails for a single colour class.
+In fact a share `1/3 + γ_R − δ'` of the even `N ≤ Z` have at least `c N / log² N` monochromatic representations
+(`MainTheorem gammaR`). Lean: **`targetR_unconditional : MainTheorem gammaR`** (`SiegelWalfisz.lean`) and its union
+form `unionForm_of_mainTheorem`. Only the standard axioms are used (`propext`, `Classical.choice`, `Quot.sound`).
+
+The baseline is `1/3`, the truth is at most `1/2` (`Ceiling.lean`), and the statement fails for a single colour class
+(`SingleClass.lean`). Source: research note `NOTE_THETA3_v1_1` (Farland, 25 Dec 2026; produced with AI assistance,
+not refereed). The Lean proof follows the note's route with a larger gain and a different treatment of some steps
+(`docs/STATEMENT_AUDIT.md`, `docs/GAIN.md`).
+
+**Dependencies.** Mathlib, and the [Tau Ceti](https://github.com/TauCetiProject/TauCeti) library for two analytic
+inputs: Vinogradov's minor-arc estimate (`TauCeti.norm_primeExpSum_le`) and the uniform prime number theorem for
+nonprincipal Dirichlet characters (`TauCeti.character_psi_le`), from which we prove Siegel–Walfisz. Tau Ceti proves
+the latter from its exception-free zero-free region, which rests on its formal proof that Landau–Siegel zeros do not
+exist. So the theorem here is unconditional as far as Lean's kernel is concerned, and it depends on that Tau Ceti
+formalization, not on any statement we assume.
 
 ## Status
 
@@ -63,29 +77,12 @@ All proved results use only the standard axioms (`verification/axioms.log`). See
 
 ### What is assumed
 
-Originally two inputs from analytic number theory were stated as named hypotheses. Since 26 Dec the first is
-**proved in Lean** (`restrictionR`, `SmallQ.lean`); only the second remains assumed:
+Nothing. The two analytic inputs first stated as named hypotheses are proved:
 
-* `RestrictionR`: the `L³` restriction estimate for the primes (Bourgain; Green, *Roth's theorem in the primes*,
-  Thm 2.1; Green–Tao, Prop 4.2). **Proved**: `restrictionR : RestrictionR`, standard axioms.
-* `LemmaP`: Fourier uniformity of `Λ` in reduced classes mod a fixed `W` (Siegel–Walfisz and Vinogradov's minor-arc
-  bound; proved in the note, §4.2). **Reduced** (27 Dec) to two textbook theorems: `lemmaP_of_SW_vino :
-  SWBound → VinoBound → LemmaP` (Siegel–Walfisz, Davenport ch. 22; Vinogradov's estimate, Davenport ch. 25, proved
-  in the Tau Ceti project, and now proved here from it: `targetR_of_SW : SWBound → MainTheorem gammaR`).
-
-## Roadmap
-
-**Phase 2: Theorem T (prime-free, no hypotheses).** In order:
-1. Fourier analysis on `ZMod n`: Plancherel, convolution, additive energy (**done**); the fourth-moment facts (F1)–(F3).
-2. The weight `ν = 1_U |G|/|U|` on a sparse group (all prime factors `> L`): Ramanujan sums (Möbius form **done**; closed form `c_N(k) = μ(q)φ(N)/φ(q)` next), then `η = ∏(1 + u_l³) - 1` and `η ≤ exp(S₃) - 1` (**done**); the explicit bound on `S₃` for primes `> L` remains.
-3. Lemma E-pop and the reflection inequality Lemma R-pop (R-pop **done**).
-4. Lemma V (variance of the three-weight average).
-5. Theorem W, the weak sparse Kneser theorem `μ(C_{K₀}(A)) ≥ m + c'` for `L ≥ L₀`.
-6. Lemma M (box mixture for the smooth part) and Proposition 3.6 (robust popular form).
-7. Theorem T: first `∃ c > 0, TheoremT c`, then the explicit constant.
-
-**Phase 3: transference.** Lemma K (positive-definite kernels), Lemma TR (transference–regularity), assembly:
-`Target`.
+* `RestrictionR`, the `L³` restriction estimate for the primes (Bourgain; Green; Green–Tao Prop 4.2):
+  `restrictionR` (`SmallQ.lean`), by an elementary route.
+* `LemmaP`, Fourier uniformity of `Λ` in reduced classes mod `W`: `lemmaP` (`SiegelWalfisz.lean`), from Siegel–Walfisz
+  (`swBound`) and Vinogradov (`vinoBound`), both via Tau Ceti as described above.
 
 ## Build
 
@@ -95,9 +92,18 @@ lake build
 lake env lean verification/Axioms.lean
 ```
 
-Toolchain `leanprover/lean4:v4.38.0-rc2`, Mathlib `e7d43ba`.
+Toolchain `leanprover/lean4:v4.38.0-rc2`, Mathlib `3b556f8`, Tau Ceti `28c6021`. Tau Ceti is built from source
+(about 16,000 modules with its Mathlib share; the whole build is about 24,000 jobs). On Linux, raise the memory-map
+limit first (`sudo sysctl -w vm.max_map_count=1048576`): the default 65,530 is too small for the import tree.
+
+## How to cite
+
+See `CITATION.cff`. Farland, Joseph S., *RamseyGoldbach: a Lean 4 proof of the 3-colour Ramsey–Goldbach theorem*,
+software, version v1.0.0, 2026 (Zenodo DOI to be added on release).
 
 ## AI-assistance disclosure
 
-The Lean code and documentation were written with AI assistance (Claude, Anthropic), directed by Joseph S. Farland
-(ORCID 0009-0007-6809-804X).
+The mathematics of the source note, the Lean code and the documentation were developed with the AI assistant Claude
+(Anthropic) under the direction of Joseph S. Farland (ORCID 0009-0007-6809-804X), who is responsible for the content.
+Correctness of the proofs rests on Lean's kernel; the statements were audited by AI models
+(`docs/STATEMENT_AUDIT.md`), and no external human reviewer has checked the statements or the source note.
