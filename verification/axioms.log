@@ -286,3 +286,8 @@ TR.targetR : TargetR
 'RamseyGoldbach.swBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.lemmaP' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RamseyGoldbach.targetR_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+/tmp/ramseygoldbach-axioms.dBbodl/Axioms.lean:295:14: error(lean.unknownIdentifier): Unknown constant `RamseyGoldbach.prop36_two`
+/tmp/ramseygoldbach-axioms.dBbodl/Axioms.lean:296:14: error(lean.unknownIdentifier): Unknown constant `RamseyGoldbach.tr_fixed_two`
+'RamseyGoldbach.mainTheoremTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.theta2_eq_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGoldbach.theoremT_two' depends on axioms: [propext, Classical.choice, Quot.sound]

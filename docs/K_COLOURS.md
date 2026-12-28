@@ -7,7 +7,7 @@ density at least `δ`. The repository proves `θ₃ ≥ 1/3 + γ_R` under (R) an
 
 | Colours | Colouring | Monochromatic sums of odd primes lie in | Ceiling |
 |---|---|---|---|
-| 2 | `p mod 4` | `N ≡ 2 (mod 4)` | `θ₂ ≤ 1/2` |
+| 2 | `p mod 4` | `N ≡ 2 (mod 4)` | `θ₂ ≤ 1/2` (and `θ₂ ≥ 1/2`: `mainTheoremTwo`, `TwoMain.lean`, so `θ₂ = 1/2`) |
 | ≥ 4 | `p mod 4`, `[p ≡ 2 mod 3]` | `N ≡ 2, 10 (mod 12)` | `θ_k ≤ 1/3` |
 | ≥ 8 | adds `[p mod 5 ∈ {3,4}]` | 8 classes mod 60 | `θ_k ≤ 4/15` |
 
