@@ -152,6 +152,8 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.theta2_le_half
 #print axioms RamseyGoldbach.thetaK_le_third
 #print axioms RamseyGoldbach.thetaK_le_four_fifteenths
+#print axioms RamseyGoldbach.thetaK_le_three_tenths
+#print axioms RamseyGoldbach.thetaK_le_twentysix_over_105
 #print axioms RamseyGoldbach.exists_class_upper
 #print axioms RamseyGoldbach.exists_class_upper_of_target
 #print axioms RamseyGoldbach.gyNu_prime

@@ -5,17 +5,23 @@ density at least `δ`. The repository proves `θ₃ ≥ 1/3 + γ_R` under (R) an
 `θ₂ = 1/2` (`theta2_eq_half`, `TwoMain.lean`); and `θ_k ≥ 1/k` for every `k ≥ 1` (`thetaK_ge`,
 `mainTheoremK k : MainTheoremK k (1 / k)`, `KMain.lean`).
 
-## Ceilings (proved, `KColours.lean`, standard axioms)
+## Ceilings (proved, `KColours.lean`, `KColoursR6.lean`, standard axioms)
 
 | Colours | Colouring | Monochromatic sums of odd primes lie in | Ceiling |
 |---|---|---|---|
 | 2 | `p mod 4` | `N ≡ 2 (mod 4)` | `θ₂ ≤ 1/2` (and `θ₂ ≥ 1/2`: `mainTheoremTwo`, `TwoMain.lean`, so `θ₂ = 1/2`) |
 | ≥ 4 | `p mod 4`, `[p ≡ 2 mod 3]` | `N ≡ 2, 10 (mod 12)` | `θ_k ≤ 1/3` |
+| ≥ 6 | `p mod 4`, `p mod 3`, and `[p mod 5 ∈ {3,4}]` only when `p ≢ 2 mod 3` (rule R6, `col6`) | 9 classes mod 60: `N ≡ 2 (mod 4)` and `N ≡ 1 (mod 3)`, or `N ≡ 2 (mod 3)` and `5 ∤ N` | `θ_k ≤ 3/10` (`thetaK_le_three_tenths`) |
 | ≥ 8 | adds `[p mod 5 ∈ {3,4}]` | 8 classes mod 60 | `θ_k ≤ 4/15` |
+| ≥ 12 | `p mod 4`, `p mod 3`, `[p mod 5 ∈ {3,4}]`, and `[p mod 7 ∈ {4,5,6}]` only when `p ≢ 2 mod 3` (rule R12, `col12`) | 52 classes mod 420 | `θ_k ≤ 26/105` (`thetaK_le_twentysix_over_105`) |
 
 The pattern continues: with the odd primes `3, 5, …, p_s` and `2^{s+1}` colours (a "half system"
 mod each `p_i`, plus `p mod 4`), every monochromatic sum avoids `0 mod p_i` and half of the classes
-mod 4, so `θ_{2^{s+1}} ≤ (1/2) ∏_{i ≤ s} (1 − 1/p_i) → 0`. Only `s ≤ 2` is formalized. These are
+mod 4, so `θ_{2^{s+1}} ≤ (1/2) ∏_{i ≤ s} (1 − 1/p_i) → 0`. Only `s ≤ 2` is formalized. Rules R6 and R12 couple
+the primes: the two branches `p ≡ 1` and `p ≡ 2 (mod 3)` hit disjoint slices (`N ≡ 2` resp. `1 mod 3`), so
+the extra half-system need only be spent on one branch, giving `(1/6)(1 + 4/5) = 3/10` with 6 colours and
+`(1/6)(4/5)(1 + 6/7) = 26/105` with 12. (Residue optima found by SAT, 30 Dec: 3/10 is the exact optimum
+for 6 colours mod 60, 120 and 420.) These are
 upper bounds only; for `k = 3` the best colouring we know (mod 12) also gives `1/2`, and a simulated
 annealing search on primes up to 20,000 found nothing below it (`docs/GAIN.md`).
 

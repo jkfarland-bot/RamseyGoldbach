@@ -60,6 +60,7 @@ public import RamseyGoldbach.TRCore
 public import RamseyGoldbach.TRColour
 public import RamseyGoldbach.TRMain
 public import RamseyGoldbach.KColours
+public import RamseyGoldbach.KColoursR6
 public import RamseyGoldbach.SingleClassPos
 public import RamseyGoldbach.RestrictionGY
 public import RamseyGoldbach.RestrictionSel
