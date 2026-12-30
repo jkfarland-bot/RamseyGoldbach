@@ -297,6 +297,11 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.mainTheoremTwo
 #print axioms RamseyGoldbach.theta2_eq_half
 #print axioms RamseyGoldbach.theoremT_two
+#print axioms RamseyGoldbach.KCol.prop36_K
+#print axioms RamseyGoldbach.TR.tr_fixedK
+#print axioms RamseyGoldbach.TR.targetK_uniform
+#print axioms RamseyGoldbach.mainTheoremK
+#print axioms RamseyGoldbach.thetaK_ge
 #print axioms RamseyGoldbach.prop36S
 #print axioms RamseyGoldbach.TR.targetS
 #print axioms RamseyGoldbach.mainTheorem_gammaS
