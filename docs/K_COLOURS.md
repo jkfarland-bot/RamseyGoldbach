@@ -1,7 +1,9 @@
 # More colours: what is proved and what is missing
 
 `θ_k` is the largest `δ` such that every `k`-colouring of the primes has `⋃ (Cᵢ + Cᵢ)` of lower even
-density at least `δ`. The repository proves `θ₃ ≥ 1/3 + γ_R` under (R) and Lemma P, and `θ₃ ≤ 1/2`.
+density at least `δ`. The repository proves `θ₃ ≥ 1/3 + γ_R` under (R) and Lemma P, and `θ₃ ≤ 1/2`;
+`θ₂ = 1/2` (`theta2_eq_half`, `TwoMain.lean`); and `θ_k ≥ 1/k` for every `k ≥ 1` (`thetaK_ge`,
+`mainTheoremK k : MainTheoremK k (1 / k)`, `KMain.lean`).
 
 ## Ceilings (proved, `KColours.lean`, standard axioms)
 
@@ -17,23 +19,32 @@ mod 4, so `θ_{2^{s+1}} ≤ (1/2) ∏_{i ≤ s} (1 − 1/p_i) → 0`. Only `s �
 upper bounds only; for `k = 3` the best colouring we know (mod 12) also gives `1/2`, and a simulated
 annealing search on primes up to 20,000 found nothing below it (`docs/GAIN.md`).
 
-## Lower bounds for `k ≥ 4` (not proved)
+## Lower bounds for every `k`: `θ_k ≥ 1/k` (proved, `KMain.lean`)
 
-The transfer part of the proof (Lemma K, Lemma TR, the assembly) is written for `Fin 3`, but nothing
-in it uses `3` except the core. Replacing `Fin 3` by `Fin k` is routine. The core is the problem:
+`mainTheoremK k : MainTheoremK k (1 / k)`: for every `δ' ∈ (0, 3/100]` there are `c > 0` and `Z₀`
+such that for every `k`-colouring of the primes and every `Z ≥ Z₀`, at least `(1/k − δ')·Z/2` even
+`N ≤ Z` have `r_mono(N) ≥ c N / log² N`. `thetaK_ge col`: the union `⋃ᵢ (Cᵢ + Cᵢ)` has lower even
+density `≥ 1/k`. Standard axioms only (`verification/axioms.txt`).
 
-* The baseline is `1/k`, not `0`. Even the baseline needs an argument, because the representation
-  counts `r_Q(c)` of the even classes are not uniform.
-* The gain comes from Theorem W, whose inequality is
-  `m·μ(1−μ)(4μ−1)(52μ+1)/784 ≤ …`. At `m = 1/k` the left side has the factor `4μ − 1`, which
-  vanishes at `μ = 1/4`. So for `k = 4` Theorem W gives no gain at all, and for `k ≥ 5` it does not
-  apply in the range that matters.
-* The note's claim T4 (a gain for every `k`) uses its own step (d), which is not formalized and not
-  checked here. A Lean proof for `k ≥ 4` needs a new input in the residue core: a Kneser-type
-  inequality without the `4μ − 1` factor, or a Green–Ruzsa-type structure theorem for sets with
-  small doubling in `(ZMod M)ˣ`.
+* **Local step** (`KCore.lean`, `KCol.prop36_K`): Cauchy–Schwarz over the `k` colours on Lemma M's box
+  mixture gives a share `1/k − 2ε − K − √(exp(s3Bound L₁) − 1)` of popular even classes, with no
+  Kneser input. The box machinery of `RobustAssembly.lean` / `Prop36.lean` is copied for `Fin k`
+  (`KLocal.lean`).
+* **Transference** (`KSpectrum`, `KStep6`, `KStep5`, `KClaimU`, `KIter`, `KMaj2`, `KFixedA`–`KFixedD`,
+  `KWindows`, `KFixedX`; `tr_fixedK`): mechanical copies of the `Fin 3` files with `Fin k` (all copied
+  names carry the suffix `K`; `TRPar`, `TRParExists` and the generic files are reused unchanged). The
+  colour count enters at five places, each absorbed into a parameter: the restriction constant per
+  colour is `3C/k` (so the large-spectrum count and TR2 keep `TRPar`'s `192πC/κ⁴` and `24κC`); the
+  pigeonhole threshold is `(1 − 2δ)ϖ/k`; the goodness threshold is `εG/k⁴` (margin
+  `3ϖ²/(4k²)` instead of `ϖ²/12`); the core is asked for share `1 − k⁴ε₀`; and the core popularity
+  threshold is `k²(k+1)/36 · τ_f` (the `k + 1` pays for TR2's error `k·c_*X`). `KMain.lean` feeds
+  `TRParExists` with `C := kC/3`, `ε₀ := ε/k⁴`, `τ_f := 36/(k²(k+1))·τ_2`.
 
-So `θ_k > 1/k` for `k ≥ 4` is open in this repository; `θ_k ≤ 1/3` for `k ≥ 4` is proved.
+This is the baseline `1/k`. Whether `θ_k > 1/k` for `k ≥ 4` is open here: Theorem W's gain has the
+factor `4μ − 1`, which vanishes at `μ = 1/4`, so for `k = 4` it gives nothing, and for `k ≥ 5` it does
+not apply in the range that matters. A gain needs a Kneser-type inequality without that factor, or a
+Green–Ruzsa-type structure theorem for sets with small doubling in `(ZMod M)ˣ`. The ceilings above give
+`θ_k ≤ 1/3` for `k ≥ 4` and `θ_k ≤ 4/15` for `k ≥ 8`, so `1/k ≤ θ_k ≤ 1/3` for `4 ≤ k ≤ 7`.
 
 ## Single class (`SingleClassPos.lean`)
 
