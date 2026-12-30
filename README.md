@@ -64,6 +64,7 @@ formalization, not on any statement we assume.
 | **Larger three-colour gain** (28 Dec): `mainTheorem_explicit : MainTheorem (1017/10⁹)`, i.e. `θ₃ ≥ 1/3 + 1.017·10⁻⁶` (about 15 × `γ_R`). `gammaS = (9/10)·min(Π(L₁)/32, σ(L₁)c')` keeps the factor `σ = φ(W₀)/W₀` that Prop 3.6 Step 3 had bounded by `Π'/2` (`prop36S`); the numeric bound uses an exact product over primes `≤ 2¹⁷` (`decide +kernel`) and the dyadic Chebyshev tail. True value of `gammaS` ≈ 3.4·10⁻⁶ | `GammaSLocal.lean`, `GammaSMain.lean`, `GammaSBound.lean` | **proved** (standard axioms) |
 | **Two colours, `θ₂ = 1/2`** (28 Dec): `mainTheoremTwo : MainTheoremTwo` (every 2-colouring of the primes: for each `δ' > 0`, at least `(1/2 − δ')·Z/2` even `N ≤ Z` have `r_mono(N) ≥ c N/log² N`) and `theta2_eq_half` (union form, sharp by `p mod 4`). Local input `prop36_two` (Cauchy–Schwarz over the two colours on Lemma M's box mixture; no Kneser step), transference `tr_fixed_two` (the three-colour transference with an unused colour); residue form `theoremT_two` | `TwoLocal.lean`, `TwoTR.lean`, `TwoMain.lean`, `TwoRes.lean` | **proved** (standard axioms) |
 | **Every `k`, `θ_k ≥ 1/k`** (30 Dec): `mainTheoremK k : MainTheoremK k (1 / k)` (every `k`-colouring of the primes: for each `δ' > 0`, at least `(1/k − δ')·Z/2` even `N ≤ Z` have `r_mono(N) ≥ c N/log² N`) and `thetaK_ge` (union form). Local input `KCol.prop36_K` (Cauchy–Schwarz over the `k` colours on Lemma M's box mixture), transference `tr_fixedK` (the `Fin k` version of `tr_fixed`); see `docs/K_COLOURS.md` | `KLocal.lean`, `KCore.lean`, `KSpectrum.lean` … `KFixedX.lean`, `KColourParts.lean`, `KMain.lean` | **proved** (standard axioms) |
+| **Larger gains from Green–Ruzsa** (30 Dec): with Green–Ruzsa Prop. 6.1 as a named hypothesis `hGR : GreenRuzsa61` (argument, not axiom): `mainTheorem_GR : MainTheorem (47/10⁶)` (`θ₃ ≥ 1/3 + 4.7·10⁻⁵`, 46 × the unconditional gain), `mainTheoremK4_GR' : MainTheoremK 4 (1/4 + 370/10⁷)`, and `mainTheoremK{5,…,12}_GR` with gains `1.437·10⁻⁵, 8.39·10⁻⁶, 5.03·10⁻⁶, 2.51·10⁻⁶, 2.03·10⁻⁶, 1.35·10⁻⁶, 1.01·10⁻⁶, 6.7·10⁻⁷` over `1/k` (so `θ_k > 1/k` for `3 ≤ k ≤ 12` with these constants); and for **every** `k ≥ 4`: `thetaK_gt_GR : GreenRuzsa61 → ∀ k ≥ 4, ∃ γ > 0, MainTheoremK k (1/k + γ)` with union form `thetaK_gt_union_GR`. Green–Ruzsa replaces the Fourier bound whose factor `4μ − 1` killed `k ≥ 4`; see `docs/GREEN_RUZSA.md` | `GreenRuzsa.lean`, `TheoremWG.lean`, `TheoremWG4.lean` … `TheoremWG8.lean`, `GammaGLocal.lean`, `GammaGBound.lean`, `GammaGMain.lean`, `KGainLocal.lean`, `KGain4.lean`, `KGainMain.lean`, `KGainGen.lean`, `KGain58.lean`, `TheoremWG9.lean` … `TheoremWG12.lean`, `KGain912.lean`, `KGainAll.lean`, `TheoremWG4b.lean`, `KGain4b.lean` | **proved modulo `GreenRuzsa61`** (standard axioms) |
 | **Single class**: some class `Cᵢ + Cᵢ` has upper even density `≥ (1/3 + γ_R)/3` under (R) and Lemma P | `SingleClassPos.lean` | **proved** (standard axioms) |
 | **(R) from the Selberg sieve majorant**: `RestrictionSel → RestrictionR`, where `RestrictionSel` is Green–Tao's restriction estimate for the Selberg majorant (proved there without `L`-functions); see `docs/ANALYTIC_INPUTS.md` | `RestrictionSel.lean` (and `RestrictionGY.lean`, superseded) | **proved** (standard axioms); `RestrictionSel` itself not yet in Lean |
 | **Selberg weights**: `|λ_d| ≤ 1`, `y_m = μ(m)/(φ(m)G(R))`, `∑ λλ/[d₁,d₂] = 1/G(R)`, and the mean `∑_{n≤N} β_R(n) ≤ N + R³` (Green–Tao's Lemma 4.1): the first steps toward `RestrictionSel` | `SelbergMean.lean` | **proved** (standard axioms) |
@@ -80,12 +81,15 @@ All proved results use only the standard axioms (`verification/axioms.log`). See
 
 ### What is assumed
 
-Nothing. The two analytic inputs first stated as named hypotheses are proved:
+Nothing for the main results. The two analytic inputs first stated as named hypotheses are proved:
 
 * `RestrictionR`, the `L³` restriction estimate for the primes (Bourgain; Green; Green–Tao Prop 4.2):
   `restrictionR` (`SmallQ.lean`), by an elementary route.
 * `LemmaP`, Fourier uniformity of `Λ` in reduced classes mod `W`: `lemmaP` (`SiegelWalfisz.lean`), from Siegel–Walfisz
   (`swBound`) and Vinogradov (`vinoBound`), both via Tau Ceti as described above.
+
+The larger gains of `docs/GREEN_RUZSA.md` (`mainTheorem_GR`, `mainTheoremK4_GR` … `mainTheoremK12_GR`) take
+Green–Ruzsa Prop. 6.1 (`GreenRuzsa61`, a published theorem not yet in Lean) as an explicit hypothesis.
 
 ## Build
 

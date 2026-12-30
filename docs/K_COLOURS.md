@@ -46,6 +46,36 @@ density `≥ 1/k`. Standard axioms only (`verification/axioms.txt`).
   threshold is `k²(k+1)/36 · τ_f` (the `k + 1` pays for TR2's error `k·c_*X`). `KMain.lean` feeds
   `TRParExists` with `C := kC/3`, `ε₀ := ε/k⁴`, `τ_f := 36/(k²(k+1))·τ_2`.
 
+## Above `1/k` for `4 ≤ k ≤ 12`, given Green–Ruzsa (30 Dec 2026)
+
+With Green–Ruzsa Prop. 6.1 as a named hypothesis (`hGR : GreenRuzsa61`, an argument, not an axiom;
+see `docs/GREEN_RUZSA.md`), the following are proved (standard axioms):
+
+| `k` | Theorem | Gain over `1/k` | Level `L`, fibre threshold, fibre gain |
+|---|---|---|---|
+| 4 | `mainTheoremK4_GR' : GreenRuzsa61 → MainTheoremK 4 (1/4 + 370/10⁷)` (`KGain4b.lean`; first version `mainTheoremK4_GR`: `333/10⁷`) | `3.70·10⁻⁵` | `2²⁸`, `1/400000`, `1/450` |
+| 5 | `mainTheoremK5_GR : … MainTheoremK 5 (1/5 + 1437/10⁸)` | `1.437·10⁻⁵` | `2³⁶`, `1/400000`, `1/700` |
+| 6 | `mainTheoremK6_GR : … MainTheoremK 6 (1/6 + 839/10⁸)` | `8.39·10⁻⁶` | `2³⁶`, `1/400000`, `1/1200` |
+| 7 | `mainTheoremK7_GR : … MainTheoremK 7 (1/7 + 503/10⁸)` | `5.03·10⁻⁶` | `2³⁶`, `1/400000`, `1/2000` |
+| 8 | `mainTheoremK8_GR : … MainTheoremK 8 (1/8 + 251/10⁸)` | `2.51·10⁻⁶` | `2³⁶`, `1/400000`, `1/4000` |
+| 9 | `mainTheoremK9_GR : … MainTheoremK 9 (1/9 + 203/10⁸)` | `2.03·10⁻⁶` | `2⁴⁰`, `1/4000000`, `1/4000` |
+| 10 | `mainTheoremK10_GR : … MainTheoremK 10 (1/10 + 135/10⁸)` | `1.35·10⁻⁶` | `2⁴⁰`, `1/4000000`, `1/6000` |
+| 11 | `mainTheoremK11_GR : … MainTheoremK 11 (1/11 + 101/10⁸)` | `1.01·10⁻⁶` | `2⁴⁰`, `1/4000000`, `1/8000` |
+| 12 | `mainTheoremK12_GR : … MainTheoremK 12 (1/12 + 67/10⁸)` | `6.7·10⁻⁷` | `2⁴⁰`, `1/4000000`, `1/12000` |
+
+The gain is `(49/50)·min(Π(L)/16, σ(L)·c_k) − (errors)`; `σ(L)c_k` binds in every row. The two new
+local ingredients: Theorem W with Green–Ruzsa's bound for `P` (no factor `4μ − 1`, so fibres of
+density `≈ 1/k` gain), and a Step 4(b) for `k ≥ 4` colours (`two_point_gainK`: a two-point box with
+an almost monochromatic point gains `1/16`). Files `KGainLocal.lean`, `KGain4.lean`, `KGainMain.lean`
+(including `TR.targetGK_uniform`), `KGainGen.lean` (generic in `k`), `KGain58.lean`, `KGain912.lean`,
+`TheoremWG4.lean` … `TheoremWG12.lean`. Larger `k` needs a larger `L`: the fibre theorem compares
+Green–Ruzsa's `≈ m·μ³` (`μ ≈ 1/k`) with the errors `t + e + V^{1/2}`, `e, V^{1/2} ≈ L^{-1/2}`.
+**All `k`:** `thetaK_gt_GR : GreenRuzsa61 → ∀ k ≥ 4, ∃ γ > 0, MainTheoremK k (1/k + γ)` and the union
+form `thetaK_gt_union_GR` (`KGainAll.lean`): a one-piece fibre theorem with symbolic constants and
+`L = 16^j` chosen from `k`; `γ` is positive but not evaluated (see `docs/GREEN_RUZSA.md`).
+So, given Green–Ruzsa, `1/k < θ_k` for every `k ≥ 3`.
+
+Without the hypothesis, the following (written before 30 Dec) still describes the unconditional state.
 This is the baseline `1/k`. Whether `θ_k > 1/k` for `k ≥ 4` is open here: Theorem W's gain has the
 factor `4μ − 1`, which vanishes at `μ = 1/4`, so for `k = 4` it gives nothing, and for `k ≥ 5` it does
 not apply in the range that matters. A gain needs a Kneser-type inequality without that factor, or a

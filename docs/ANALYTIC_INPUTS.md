@@ -253,3 +253,19 @@ the third, then Vinogradov's `∑_{n≤X} Λ(n)e(nα) ≪ (X q^{-1/2} + X^{4/5} 
 Step 2 is proved too (`TypeI.lean`): `‖∑_{m<M} e(mθ)‖ ≤ min(M, 1/(2‖θ‖))` (`norm_geom_eAdd_le_card`,
 `norm_geom_eAdd_le_dist`, via `‖e(θ) − 1‖ = 2|sin πθ| ≥ 4‖θ‖`). Next: `∑_{d≤U} min(X/d, 1/‖dα‖) ≪ (X/q + U + q) log(qX)`
 for `|α − a/q| ≤ 1/q²`, then the Type I and Type II sums.
+
+## A third named input, optional: Green–Ruzsa Prop. 6.1 (30 Dec 2026)
+
+The main theorems above need no hypothesis. The **larger gains** of `docs/GREEN_RUZSA.md` use one
+published theorem not yet in Lean, as an explicit hypothesis `hGR : GreenRuzsa61` (`GreenRuzsa.lean`;
+never an axiom): B. Green and I. Z. Ruzsa, *Sum-free sets in abelian groups*, Israel J. Math. 147
+(2005), Prop. 6.1: for a finite abelian group `G`, `A, B ⊆ G`, `1 ≤ t ≤ min(|A|, |B|)`,
+`∑_{i=1}^{t} |A +_i B| ≥ t·min(|G|, |A| + |B| − D − t)`, `D` the largest proper subgroup size.
+With it: `mainTheorem_GR : GreenRuzsa61 → MainTheorem (47/10⁶)` (`θ₃ ≥ 1/3 + 4.7·10⁻⁵`) and
+`mainTheoremK{4,…,12}_GR : GreenRuzsa61 → MainTheoremK k (1/k + c_k)` with
+`c_4 = 3.70·10⁻⁵` (`mainTheoremK4_GR'`), `c_5 = 1.437·10⁻⁵`, `c_6 = 8.39·10⁻⁶`, `c_7 = 5.03·10⁻⁶`, `c_8 = 2.51·10⁻⁶`,
+`c_9 = 2.03·10⁻⁶`, `c_10 = 1.35·10⁻⁶`, `c_11 = 1.01·10⁻⁶`, `c_12 = 6.7·10⁻⁷`; and
+`thetaK_gt_GR : GreenRuzsa61 → ∀ k ≥ 4, ∃ γ > 0, MainTheoremK k (1/k + γ)`.
+To make these unconditional one would formalize Prop. 6.1. Its proof rests on Kneser's theorem;
+Mathlib has Cauchy–Davenport for arbitrary groups (`Combinatorics/Additive/CauchyDavenport.lean`)
+but, as of this build, not Kneser's theorem, so this is a real but finite and elementary project.
