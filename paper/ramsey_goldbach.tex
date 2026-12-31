@@ -18,6 +18,7 @@
 \newcommand{\rmono}{r_{\mathrm{mono}}}
 \newcommand{\Var}{\operatorname{Var}}
 \newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\grade}[1]{\textsc{[#1]}}
 
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
@@ -25,50 +26,57 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\title[A three-colour Ramsey--Goldbach theorem]{Monochromatic sums of two primes:\\
-a three-colour Ramsey--Goldbach theorem\\ with a Lean proof}
+\title[Ramsey--Goldbach theorems for $k$ colours]{Monochromatic sums of two primes:\\
+Ramsey--Goldbach theorems for $k$ colours,\\ with Lean proofs}
 
 \author{Joseph S. Farland}
 \urladdr{https://orcid.org/0009-0007-6809-804X}
+\thanks{Author: Farland, Joseph S. (ORCID 0009-0007-6809-804X).}
 
-\date{28 December 2026. Preprint, not refereed}
+\date{Version 2, draft of 30 December 2026. Preprint, not refereed}
 
 \begin{document}
 
 \begin{abstract}
-Colour the primes with three colours. We prove that the even numbers that are a sum of two primes of the same
-colour have lower density at least $1/3+\gamma_R$ among the even numbers, where
-$\gamma_R=\tfrac{9}{20}\,\Pi(10^{16})\cdot 2.5\cdot 10^{-4}$ and
-$\Pi(L)=\prod_{3\le l\le L}(1-2/l)$ over primes $l$; numerically $\gamma_R\ge 6.889\cdot10^{-8}$. The bound is
-uniform in the colouring, and a share $1/3+\gamma_R-\delta'$ of the even $N\le Z$ have at least $cN/\log^2N$
-monochromatic representations. Colouring the primes by their residue mod $4$ shows that the best constant is at
-most $1/2$, and colouring by residue mod $3$ shows that no single colour class need have a sumset of density above
-$1/3$, so the statement is about the union. The result is a prime analogue of a theorem of Erd\H{o}s,
-S\'ark\"ozy and S\'os on the integers (as described in its review). The proof transfers a robust, popular form of a weak Kneser-type growth
-theorem for unit sets in $\Z/Q\Z$ to the primes, by Fourier transference with an energy-increment regularity
-step. Mathematically the analytic inputs are classical: a restriction estimate for the primes, the Siegel--Walfisz
-theorem and Vinogradov's estimate. The whole argument is also formalised in Lean~4, on top of Mathlib and the Tau
-Ceti library, and the main theorem is checked by Lean's kernel with only the standard axioms. In the formal proof,
-Siegel--Walfisz is derived from Tau Ceti's uniform prime number theorem for characters, which Tau Ceti proves from
-its own formalisation of the non-existence of Landau--Siegel zeros; that part of the trust base is described in
-Remark~\ref{rem:siegel}. This paper has not been refereed by a human mathematician.
+Colour the primes with $k$ colours and let $\theta_k$ be the largest $\theta$ such that, for every such colouring,
+the even numbers $N$ with $\gg N/\log^2N$ representations $N=p+q$ by two primes of the same colour have lower
+density at least $\theta$ among the even numbers. We prove, with proofs checked by Lean's kernel with only the
+standard axioms, that $\theta_2=1/2$, that $\theta_k\ge1/k$ for every $k$, that $\theta_3\ge1/3+1.017\cdot10^{-6}$,
+and the upper bounds $\theta_k\le1/2$ for all $k\ge2$, $\theta_k\le1/3$ for $k\ge4$, $\theta_k\le3/10$ for $k\ge6$,
+$\theta_k\le4/15$ for $k\ge8$ and $\theta_k\le26/105$ for $k\ge12$; the upper bounds hold even for the union of the
+monochromatic sumsets. On paper, assuming a sumset inequality of Green and Ruzsa (a Kneser--Pollard bound in finite
+abelian groups), we prove $\theta_3\ge1/3+3.615\cdot10^{-3}$ and $\theta_4\ge1/4+3.912\cdot10^{-3}$, and gains over $1/k$
+for $k=5,\dots,8$; these constants are not formalised. Weaker gains are checked in Lean with the Green--Ruzsa
+inequality as an explicit hypothesis, by a different local argument: $\theta_3\ge1/3+4.7\cdot10^{-5}$,
+$\theta_4\ge1/4+3.70\cdot10^{-5}$, explicit gains for $k\le12$, and $\theta_k>1/k$ for every $k\ge3$ (for $k=2$, $\theta_2=1/2$ exactly). Residue colourings give upper bounds of order $1/\log\log k$, and we
+conjecture that this order is correct. The lower bounds transfer a robust, popular statement about colourings of the
+units modulo $Q$ to the primes by Fourier transference with an energy-increment step; the analytic inputs are a
+restriction estimate for the primes, the Siegel--Walfisz theorem and Vinogradov's estimate. We also report on the
+finite residue problem for three colours, whose general solution would be one route to the conjecture
+$\theta_3=1/2$: we record what is proved, what is computer-assisted, which finite results do not affect
+$\theta_3$, and a reduction of $\theta_3=1/2$ to a single edge-deletion-robust residue statement. This paper has not
+been refereed by a human mathematician.
 \end{abstract}
 
 \maketitle
 
-\noindent\textbf{AI-assistance disclosure.} The mathematics, the Lean formalisation and this text were developed
-with the AI assistant Claude (Anthropic; Claude Opus 5.5) under the direction of the author, who is responsible for
-the content. Before release the text was read in two rounds by a separate AI reviewer of the same family (Claude
-Fable 5.2, a fresh instance in each round, which had not taken part in writing it and was given the text, the Lean
-source and the original note); the corrections are
-described in Section~\ref{sec:review}. No human mathematician has refereed the paper. The correctness of the main
-theorem rests on Lean's kernel together with the libraries it builds on; the correspondence between the Lean
-statement and the theorem as written here is shown in Section~\ref{sec:lean}.
+\noindent\textbf{AI-assistance disclosure.} This text was drafted by Claude (Anthropic) agents, reviewed in two
+rounds by independent Claude agents, and has not yet been reviewed by a human. The mathematics, the Lean formalisation and this text were developed
+with AI assistants (Anthropic's Claude models: Claude Opus 5.5 and Claude Fable 5.2) under the direction of the
+author, who is responsible for the content. Version~1 of this text (the three-colour theorem) was read in two rounds
+by a separate AI reviewer instance that had not taken part in writing it (Section~\ref{sec:review}). The results
+new in version~2 were produced by separate AI agent instances in December 2026; each result marked below as
+refereed was checked by a further, separate AI referee instance with no part in producing it. No human mathematician
+has refereed any part of this paper; the version~2 text was read by independent AI referee instances in two rounds
+(one instance per round). The results that are
+marked as checked in Lean rest on Lean's kernel together with the libraries it builds on; the other results are
+paper-level and graded as explained in Section~\ref{sec:grades}.
 
 \tableofcontents
 
@@ -82,46 +90,154 @@ $C_j=\mathrm{col}^{-1}(j)$. For an integer $N$ let
 \[
 \rmono(N):=\#\{p\le N:\ p \text{ and } N-p \text{ prime},\ \mathrm{col}(p)=\mathrm{col}(N-p)\},
 \]
-the number of ordered monochromatic representations of $N$ as a sum of two primes. For $L\ge 2$ put
+the number of ordered monochromatic representations of $N$ as a sum of two primes.
+
+\begin{definition}\label{def:theta}
+For $k\ge1$ and $\theta\in\R$ we say that \emph{$\theta$ holds for $k$ colours} if for every $\delta'>0$ there are
+$c>0$ and $Z_0$ such that for every $k$-colouring of the primes and every $Z\ge Z_0$
+\[
+\#\Big\{N\le Z:\ N \text{ even},\ \rmono(N)\ge c\,\frac{N}{\log^2N}\Big\}\ \ge\ (\theta-\delta')\frac Z2 .
+\]
+$\theta_k$ is the supremum of the $\theta$ that hold for $k$ colours. Similarly $\theta^\cup_k$ is the largest
+$\theta$ such that for every $k$-colouring the union $\bigcup_j(C_j+C_j)$ has lower density at least $\theta$ among
+the even numbers.
+\end{definition}
+
+The constants $c$ and $Z_0$ are chosen before the colouring. Clearly $\theta_k\le\theta_k^\cup$; all our lower
+bounds are for $\theta_k$ and all our upper bounds are for $\theta_k^\cup$, so each bound holds for both. Both are
+non-increasing in $k$, since a $k$-colouring is a $(k+1)$-colouring with an empty class.
+
+\subsection{Results}\label{sec:results}
+Put
 \[
 \Pi(L):=\prod_{\substack{3\le l\le L\\ l\ \text{prime}}}\Big(1-\frac 2l\Big),\qquad
 c':=2.5\cdot10^{-4},\qquad L_1:=10^{16},\qquad \gamma_R:=\tfrac{9}{20}\,\Pi(L_1)\,c'.
 \]
 
-\begin{theorem}[Main Theorem]\label{thm:main}
+\begin{theorem}[Three colours]\label{thm:main}
 For every $\delta'\in(0,3/100]$ there are $c=c(\delta')>0$ and $Z_0=Z_0(\delta')$ such that for every
 $3$-colouring of the primes and every integer $Z\ge Z_0$,
 \[
 \#\Big\{N\le Z:\ N \text{ even},\ \rmono(N)\ge c\,\frac{N}{\log^2N}\Big\}\ \ge\ \Big(\frac13+\gamma_R-\delta'\Big)\frac Z2 .
 \]
+The same holds with $\gamma_R$ replaced by $1.017\cdot10^{-6}$. Both statements are checked in Lean.
 \end{theorem}
 
 \begin{corollary}[Union form]\label{cor:union}
 For every $3$-colouring of the primes, the set $\bigcup_{i=1}^3(C_i+C_i)$ has lower density at least
-$1/3+\gamma_R$ among the even numbers: for every $\eps>0$ and all large $Z$, it contains at least
-$(1/3+\gamma_R-\eps)Z/2$ even numbers $N\le Z$.
+$1/3+1.017\cdot10^{-6}$ among the even numbers.
 \end{corollary}
 
-The constants $c(\delta')$ and $Z_0(\delta')$ do not depend on the colouring. The number $\gamma_R$ is defined
-exactly; the decimal bound
+The number $\gamma_R$ is defined exactly; the decimal bound
 \begin{equation}\label{eq:gammaR-num}
 \Pi(10^{16})\ \ge\ 6.1240\cdot10^{-4},\qquad \gamma_R\ \ge\ 6.889\cdot10^{-8},
 \end{equation}
-comes from Dusart's explicit Mertens bound \cite{Du} and is \emph{not} checked in Lean. What Lean checks is the
-cruder $\Pi(10^{16})\ge 1/(2\cdot10^8)$ (by Chebyshev's argument), hence $\gamma_R\ge 10^{-13}>0$
-(Section~\ref{sec:assembly}). The threshold $Z_0$ is astronomically large, beyond $e^{10^{15}}$ (and, by a heuristic count, the $Z_0$ produced by the proof is a tower
-of exponentials of height about $10^{21}/\delta'$; Section~\ref{sec:threshold}), so no part of the theorem can be
-checked by computation.
+comes from Dusart's explicit Mertens bound \cite{Du} (Section~\ref{sec:assembly}) and is not checked in Lean, where
+only $\gamma_R\ge10^{-13}$ is proved. The threshold $Z_0$ is astronomically large (Section~\ref{sec:threshold}), so no
+part of the theorems can be checked by computation. The explicit constant
+$1.017\cdot10^{-6}$ comes from the same proof with one change in the bookkeeping (Remark~\ref{rem:gammaS}) and is
+checked in Lean, including the numerical bound (\lean{mainTheorem\_explicit}).
+
+\begin{theorem}[Two colours]\label{thm:two}
+$\theta_2=\theta_2^\cup=1/2$: the constant $1/2$ holds for $2$ colours in the sense of Definition~\ref{def:theta},
+and colouring the odd primes by their residue mod $4$ gives a $2$-colouring whose monochromatic sums other than
+$2+2$ are all $\equiv2\pmod 4$. Checked in Lean (\lean{mainTheoremTwo}, \lean{theta2\_eq\_half}).
+\end{theorem}
+
+\begin{theorem}[All $k$]\label{thm:k}
+For every $k\ge1$, $\theta_k\ge1/k$. Checked in Lean (\lean{mainTheoremK}, \lean{thetaK\_ge}).
+\end{theorem}
+
+\begin{theorem}[Upper bounds]\label{thm:ceil}
+$\theta^\cup_k\le1/2$ for $k\ge2$; $\theta^\cup_k\le1/3$ for $k\ge4$; $\theta^\cup_k\le3/10$ for $k\ge6$;
+$\theta^\cup_k\le4/15$ for $k\ge8$; $\theta^\cup_k\le26/105$ for $k\ge12$. Each bound is given by an explicit
+colouring by residues (Section~\ref{sec:ceilings}) and is checked in Lean. Moreover $\theta_k^\cup\le
+(e^{-\gamma}+o(1))/\log\log k$ as $k\to\infty$, where $\gamma$ is Euler's constant.
+\end{theorem}
+
+\begin{theorem}[Gains, modulo Green--Ruzsa]\label{thm:gains}
+Assume Proposition~6.1 of Green and Ruzsa \cite{GR} (Theorem~\ref{thm:GR} below). Then
+\[
+\theta_3\ge\tfrac13+3.615\cdot10^{-3},\qquad \theta_4\ge\tfrac14+3.912\cdot10^{-3},
+\]
+and $\theta_k\ge1/k+\gamma_k$ with $\gamma_5=3.068\cdot10^{-3}$, $\gamma_6=2.451\cdot10^{-3}$,
+$\gamma_7=2.036\cdot10^{-3}$, $\gamma_8=1.721\cdot10^{-3}$.
+\grade{Proved mod \cite{GR} + CA. Local theorem and certificates refereed; the $k$-colour assembly
+(Section~\ref{sec:gainsproof}) is paper-level and not refereed for $k\ge4$.}
+\end{theorem}
+
+Theorem~\ref{thm:gains} is a paper-level result: its proof (Section~\ref{sec:gains}) combines the Lean-checked
+transference for $k$ colours with a local theorem that is proved here on paper and certified by exact rational
+computation. The local theorem and the certificates were checked by one AI referee and by no human; the
+$k$-colour assembly for $k\ge4$ was not refereed (Section~\ref{sec:review}). Its constants are not in Lean.
+What is in Lean is the following weaker statement, proved with the Green--Ruzsa inequality as a hypothesis by a
+different and weaker local argument (Section~\ref{sec:gainslean}).
+
+\begin{theorem}[Gains in Lean, modulo Green--Ruzsa]\label{thm:gainslean}
+Assume the Lean proposition \lean{GreenRuzsa61} (the statement of Theorem~\ref{thm:GR} below). Then
+$\theta_3\ge1/3+4.7\cdot10^{-5}$ and $\theta_4\ge1/4+3.70\cdot10^{-5}$; $\theta_k\ge1/k+c_k$ with
+$c_5,\dots,c_{12}=1.437\cdot10^{-5}$, $8.39\cdot10^{-6}$, $5.03\cdot10^{-6}$, $2.51\cdot10^{-6}$, $2.03\cdot10^{-6}$,
+$1.35\cdot10^{-6}$, $1.01\cdot10^{-6}$, $6.7\cdot10^{-7}$; and for every $k\ge4$ there is $\gamma>0$ with
+$\theta_k\ge1/k+\gamma$, also in the union form. Checked in Lean, with \lean{GreenRuzsa61} as a hypothesis
+argument, not an axiom (\lean{mainTheorem\_GR}, \lean{mainTheoremK4\_GR'}, \lean{mainTheoremK5\_GR}, \dots,
+\lean{mainTheoremK12\_GR}, \lean{thetaK\_gt\_GR}, \lean{thetaK\_gt\_union\_GR}; pull request~31 of \cite{RGrepo}).
+\end{theorem}
+
+So, given Green--Ruzsa, $\theta_k>1/k$ for every $k\ge3$ is checked in Lean. Whether the Lean proposition
+\lean{GreenRuzsa61} says exactly what \cite[Proposition~6.1]{GR} says was checked by an AI referee against the text
+of \cite[Proposition~6.1]{GR} (arXiv:math/0307142v4) and of \cite[Theorem~D]{Gry}, and by brute force on small
+groups; it matches. The journal version was not checked, and a check of the published version by a human is
+advised (see the remark after Theorem~\ref{thm:GR}). Table~\ref{tab:status} collects what is known.
+
+\begin{table}[ht]
+\begin{center}
+\small
+\begin{tabular}{@{}clllll@{}}
+\toprule
+ & \multicolumn{3}{c}{lower bound $1/k+\gamma$: value of $\gamma$} & & \\
+\cmidrule(lr){2-4}
+$k$ & Lean & Lean, mod GR & paper, mod GR & upper bound & conjectured\\
+\midrule
+$2$ & $0$ & --- & --- & $1/2$ & $1/2$ (Lean)\\
+$3$ & $1.017\cdot10^{-6}$ & $4.7\cdot10^{-5}$ & $3.615\cdot10^{-3}$ & $1/2$ & $1/2$\\
+$4$ & $0$ & $3.70\cdot10^{-5}$ & $3.912\cdot10^{-3}$ & $1/3$ & $1/3$\\
+$5$ & $0$ & $1.437\cdot10^{-5}$ & $3.068\cdot10^{-3}$ & $1/3$ & $1/3$\\
+$6$ & $0$ & $8.39\cdot10^{-6}$ & $2.451\cdot10^{-3}$ & $3/10$ & $3/10$\\
+$7$ & $0$ & $5.03\cdot10^{-6}$ & $2.036\cdot10^{-3}$ & $3/10$ & $3/10$\\
+$8$ & $0$ & $2.51\cdot10^{-6}$ & $1.721\cdot10^{-3}$ & $4/15$ & $4/15$\\
+$9$ & $0$ & $2.03\cdot10^{-6}$ & --- & $4/15$ & ---\\
+$10$ & $0$ & $1.35\cdot10^{-6}$ & --- & $4/15$ & ---\\
+$11$ & $0$ & $1.01\cdot10^{-6}$ & --- & $4/15$ & ---\\
+$12$ & $0$ & $6.7\cdot10^{-7}$ & --- & $26/105$ & ---\\
+$k\ge13$ & $0$ & some $\gamma>0$ & --- & $26/105$ & ---\\
+$k\to\infty$ & $0$ & some $\gamma>0$ & --- & $(e^{-\gamma}+o(1))/\log\log k$ & $\asymp1/\log\log k$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\caption{Bounds for $\theta_k$ (lower) and $\theta_k^\cup$ (upper). ``GR'' is the Green--Ruzsa inequality
+(Theorem~\ref{thm:GR}); ``Lean, mod GR'' means checked in Lean with \lean{GreenRuzsa61} as a hypothesis
+(Theorem~\ref{thm:gainslean}), ``paper, mod GR'' is Theorem~\ref{thm:gains}. For $k\ge13$ the $\gamma>0$ of
+\lean{thetaK\_gt\_GR} is explicit in the proof but tiny and not stated. The finite upper bounds are checked in
+Lean; the asymptotic upper bound is proved on paper (Proposition~\ref{prop:floor}) and is not in Lean. The
+conjectured values for $k=4,\dots,8$ are the exact minima of the residue problem at small moduli
+(Section~\ref{sec:ceilings}); they are supported only by computations.}\label{tab:status}
+\end{table}
+
+\subsection{Grades}\label{sec:grades}
+We grade every result that is not checked in Lean. \grade{Proved}: a complete proof is given here.
+\grade{Proved mod X}: proved given the published result X, cited exactly, with the caveat stated after
+Theorem~\ref{thm:GR} for \cite{GR}. \grade{CA}: proved here up to a finite
+exact computer check, whose code and ranges are stated in the project files. \grade{Tested}: exact computation
+only. \grade{Conjectured}. We also say whether a result has been checked by an AI referee (``refereed''); none has
+been refereed by a human. Lean-checked results are marked \grade{Lean}. A
+grade is never stronger than the weakest step of its proof; where one step of a proof was not refereed, we say so.
 
 \subsection{Two examples}
-The following two facts frame the theorem. We write $\theta_k$ for the largest constant $\theta$ such that for every
-$k$-colouring of the primes the union of the monochromatic sumsets has lower density at least $\theta$ among the
-even numbers.
+The following facts frame the theorems.
 
 \begin{proposition}[Ceiling]\label{prop:ceiling}
-Colour $p$ by its residue mod $4$, and give the prime $2$ the third colour. Then every monochromatic sum other than
-$2+2$ is $\equiv 2\pmod 4$. So the union of the monochromatic sumsets has density at most $1/2$ among the even
-numbers, and $\theta_3\le1/2$.
+Colour the odd primes $p$ by their residue mod $4$, and give the prime $2$ any colour. Then every monochromatic
+sum of two odd primes is $\equiv 2\pmod 4$, and the sums involving $2$ are odd except $2+2$. So $\theta^\cup_k\le1/2$ for every $k\ge2$.
 \end{proposition}
 
 \begin{proposition}[The single-class form is false]\label{prop:single}
@@ -130,81 +246,100 @@ $C_1+C_1\subset\{N\equiv2\}$, $C_2+C_2\subset\{N\equiv1\}$ (mod $3$) and $C_3+C_
 has a sumset of upper density at most $1/3$ among the even numbers (while the union has density at most $2/3$).
 \end{proposition}
 
-Both are formalised: Lean proves for Proposition~\ref{prop:ceiling} that no colouring statement with constant above
-$1/2$ holds, and for Proposition~\ref{prop:single} the containments and a count of the even numbers in each class
-sumset, from which no class sumset has lower even density above $1/3$. So $1/3+\gamma_R\le\theta_3\le 1/2$. A
-computer search (Section~\ref{sec:open}) found nothing below $1/2$. The only single-class statement that follows
-from Corollary~\ref{cor:union} is the pigeonhole one: some class has a sumset of \emph{upper} density at least
-$(1/3+\gamma_R)/3$ among the even numbers.
+Both are formalised. So for three colours the statement is about the union. The only single-class statement that
+follows from Corollary~\ref{cor:union} is the pigeonhole one: some class has a sumset of \emph{upper} density at
+least $1/9$ among the even numbers.
 
-The number $1/3$ is what the argument gives without its growth input: in the local problem
-(Section~\ref{sec:local}), Cauchy--Schwarz over the three colours, averaged over the box mixture of
-Lemma~\ref{lem:M}, already yields a share $1/3$ of popular classes; the diagonal classes are where the gain enters,
-and the excess $\gamma_R$ comes entirely from the weak Kneser theorem
-(Theorem~\ref{thm:W}).
+The number $1/k$ is what the argument gives without a growth input: in the local problem
+(Section~\ref{sec:local}), Cauchy--Schwarz over the $k$ colours, averaged over the box mixture of
+Lemma~\ref{lem:M}, already yields a share $1/k$ of popular classes (Proposition~\ref{prop:robk}). For $k=2$ this is
+sharp. For $k\ge3$ every gain over $1/k$ comes from the diagonal classes and the two-point boxes of the mixture;
+in Theorem~\ref{thm:main} the gain comes from a weak Kneser theorem (Theorem~\ref{thm:W}), and in
+Theorem~\ref{thm:gains} from a popular Kneser--Pollard theorem for unit sets (Theorem~\ref{thm:Q}) together with a
+finer count over two-point boxes (Proposition~\ref{prop:pair}).
 
 \subsection{Context}
 For the integers, Erd\H{o}s, S\'ark\"ozy and S\'os \cite{ESS} proved Roth's conjecture that if the positive
 integers are coloured with $k$ colours, the monochromatic sums $a+b$ with $a\ne b$ contain almost all even numbers,
 with an explicit bound on the exceptions (we know this paper through its zbMATH review, Zbl~689.10061, and have not
-read it). Theorem~\ref{thm:main} is a prime analogue with a different extremal behaviour: for the primes the local
-structure mod small moduli allows a colouring to miss half of the even numbers (Proposition~\ref{prop:ceiling}).
+read it). Our theorems are prime analogues with a different extremal behaviour: for the primes the local
+structure mod small moduli allows a colouring to miss half of the even numbers (Proposition~\ref{prop:ceiling}),
+and with many colours all but a share $O(1/\log\log k)$ of them (Theorem~\ref{thm:ceil}).
 
 For a single colour class of a $K$-colouring of the primes, Ramana and Ramar\'e \cite{RR} bound the size of
 $P_i+P_i$ from below for a largest class $P_i$ in a dyadic interval, by about $N/(CK\log\log4K)$
 \cite[(1.6)]{RR}, improving an earlier bound $N/(4K^3)$ which they quote from Hegyv\'ari and Hennecart
 \cite[(1.3)]{RR}, \cite{HH} (we have not read \cite{HH}). These are single-class, dyadic statements, intermediate
-steps toward bounds on the number of monochromatic summands, and of a different kind from
-Corollary~\ref{cor:union}; we claim no comparison with them.
+steps toward bounds on the number of monochromatic summands, and of a different kind from ours; we claim no
+comparison with them. Li and Pan \cite{LP} show that every finite colouring of the primes has a monochromatic
+solution of $p_1+p_2=p_3+1$, and Chapman and Chow \cite{CC} study partition regularity of equations in many prime
+variables; neither concerns the density of the $N=p+q$ with a monochromatic representation.
 
 The architecture of the proof, a transference from the primes to a local problem in $(\Z/W\Z)^\ast$ by Green's
 method \cite{G}, is the one used for density versions of the binary and ternary Goldbach problems by Matom\"aki
 \cite{M}, Shao \cite{S} and Alsetri and Shao \cite{AS}. Growth of sumsets of dense sets of units modulo $m$ is
-studied by Chipeniuk and Hamel \cite{CH}; the growth statement we need (Theorem~\ref{thm:W}) is close in spirit to
+studied by Chipeniuk and Hamel \cite{CH}; the growth statement of Theorem~\ref{thm:W} is close in spirit to
 theirs and to the covering criterion of \cite[Theorem 2.1]{AS}, and we do not claim it as new in substance. What
-we believe is new is the local problem for colourings (Proposition~\ref{prop:rob}) and the resulting theorem for the
-union; a literature search found no result bounding the density of the union of monochromatic two-prime sums for a
-finite colouring of the primes, but no human expert has confirmed this.
+we believe is new is the local problem for colourings and the resulting theorems for the union; literature searches
+(about forty queries, mostly reading abstracts) found no result bounding the density of the even numbers with a
+monochromatic two-prime representation under a finite colouring, nor on the residue problem of
+Section~\ref{sec:residue}, but no human expert has confirmed this.
 
 \subsection{What is checked by machine}
-The Lean development \cite{RGrepo} proves
-\[
-\lean{targetR\_unconditional : MainTheorem gammaR},
-\]
-where \lean{MainTheorem} is the statement of Theorem~\ref{thm:main} written in Lean
-(Section~\ref{sec:lean}), together with \lean{unionForm\_gammaR : UnionForm gammaR} and \lean{gammaR\_lower}
-($10^{-13}\le\gamma_R$). The axioms used are \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The
-development depends on Mathlib and on the Tau Ceti library \cite{TauCeti}, from which it takes Vinogradov's
-minor-arc estimate, the prime number theorem with de la Vall\'ee Poussin's error term, the expansion of
-$\psi(x;q,a)$ over Dirichlet characters, and a uniform prime number theorem for nonprincipal characters
-(Section~\ref{sec:analytic}). No statement is assumed as a hypothesis. The last of these Tau Ceti results rests, in
-Tau Ceti, on a formalised exclusion of Landau--Siegel zeros (Remark~\ref{rem:siegel}). The mathematical proof in this
-paper needs only the classical, ineffective Siegel--Walfisz theorem in its place; only the formal proof goes through
-Tau Ceti's route. So the formal proof is complete relative to Mathlib and Tau Ceti at the pinned commits. The full
-build, including those Tau Ceti modules, has been run at the pinned commits, locally and in the repository's
-continuous integration.
+The Lean development \cite{RGrepo} proves Theorems~\ref{thm:main}, \ref{thm:two}, \ref{thm:k} and the five
+explicit bounds of Theorem~\ref{thm:ceil}, in the forms listed in Section~\ref{sec:lean}. The axioms used are
+\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The development depends on Mathlib and on the Tau
+Ceti library \cite{TauCeti}, from which it takes Vinogradov's minor-arc estimate, the prime number theorem with de
+la Vall\'ee Poussin's error term, the expansion of $\psi(x;q,a)$ over Dirichlet characters, and a uniform prime
+number theorem for nonprincipal characters (Section~\ref{sec:analytic}). For these unconditional theorems no
+statement is assumed as a hypothesis.
+The last of these Tau Ceti results rests, in Tau Ceti, on a formalised exclusion of Landau--Siegel zeros
+(Remark~\ref{rem:siegel}). The mathematical proof in this paper needs only the classical, ineffective
+Siegel--Walfisz theorem in its place; only the formal proof goes through Tau Ceti's route. The asymptotic part of
+Theorem~\ref{thm:ceil} and the constants of Theorem~\ref{thm:gains} are not in Lean.
+
+Theorem~\ref{thm:gainslean} is checked in Lean in a conditional form: the Lean proposition \lean{GreenRuzsa61}, a
+\lean{def} of type \lean{Prop} that transcribes Theorem~\ref{thm:GR}, is taken as an argument of each theorem
+(\lean{GreenRuzsa61 -> MainTheorem (47/10\^{}6)} and so on). It is not declared as an axiom, and the axioms
+printed are again only the three standard ones. These results are in pull request~31 of \cite{RGrepo}
+(commit \lean{90dbfb2}), which was open, not merged, when this version was written. They use a different and
+weaker local route than Section~\ref{sec:gains}: a one-piece fibre theorem with Lean-quality error terms of order
+$L^{-1/2}$, which forces $L=2^{23},\dots,2^{40}$, and only the two-point boxes of Lemma~\ref{lem:M}. Theorem~Q,
+the box inequality and the pair-profile theorem of Section~\ref{sec:gains}, and hence the paper-level constants of
+Theorem~\ref{thm:gains}, are not in Lean. The Lean results were checked by Lean's kernel only; they have not been
+refereed as paper statements.
 
 \subsection{Plan}
-Section~\ref{sec:notation} fixes notation and the residue model. Section~\ref{sec:local} proves the local theorem
-(Proposition~\ref{prop:rob}), a robust popular form of a weak Kneser theorem for colourings of units.
-Section~\ref{sec:analytic} gives the two analytic inputs: restriction for the primes and Fourier uniformity of
-$\Lambda$ in classes. Section~\ref{sec:transfer} gives the transference and Section~\ref{sec:assembly} assembles
-the proof and discusses the constants. Section~\ref{sec:lean} maps the text to the Lean development,
-Section~\ref{sec:open} lists open problems, and Section~\ref{sec:review} records how the text was reviewed.
-Sections~\ref{sec:local}--\ref{sec:analytic} give proofs meant to be read; for the restriction estimate and for the
+Section~\ref{sec:notation} fixes notation and the residue model. Section~\ref{sec:local} proves the local theorems:
+the Cauchy--Schwarz baseline for $k$ colours and the three-colour robust popular theorem of version~1.
+Section~\ref{sec:analytic} gives the two analytic inputs and Section~\ref{sec:transfer} the transference;
+Section~\ref{sec:assembly} assembles the proofs of Theorems~\ref{thm:main}, \ref{thm:two} and~\ref{thm:k}.
+Section~\ref{sec:gains} proves Theorem~\ref{thm:gains}. Section~\ref{sec:ceilings} proves Theorem~\ref{thm:ceil}
+and discusses the residue problem for $k$ colours, and Section~\ref{sec:residue} the residue problem for three
+colours. Section~\ref{sec:lean} maps the text to the Lean development, Section~\ref{sec:open} lists open problems,
+and Section~\ref{sec:review} records how the text was reviewed. For the restriction estimate and for the
 transference (Theorem~\ref{thm:R}, Proposition~\ref{prop:TR}) we give the route and the choices that fix the
 constants, and the Lean development is the complete proof.
 
-\subsection{Origin and differences from the first write-up}
-The argument was first written as an unpublished research note \cite{Note} with gain
+\subsection{Changes from version~1}
+Version~1 (28 December 2026) proved Theorem~\ref{thm:main} with $\gamma_R$ and the ceilings $1/2$, $1/3$ ($k\ge4$)
+and $4/15$ ($k\ge8$), and stated that no lower bound above $1/k$ was known for $k\ge4$; that statement is now out of
+date. New in version~2: the explicit constant $1.017\cdot10^{-6}$ in Theorem~\ref{thm:main};
+Theorems~\ref{thm:two}, \ref{thm:k}, \ref{thm:gains}; the ceilings $3/10$ and $26/105$ and the asymptotic ceiling;
+Sections~\ref{sec:gains}--\ref{sec:residue}; the Lean results conditional on Green--Ruzsa
+(Theorem~\ref{thm:gainslean}, pull request~31, added after the first draft of version~2); and a new list of open
+problems.
+
+\subsection{Origin}
+The three-colour argument was first written as an unpublished research note \cite{Note} with gain
 $\gamma=\Pi(1.86\cdot10^{23})\cdot 1.5\cdot10^{-6}/4$, certified there as $\gamma\ge1.0866\cdot10^{-10}$. The
-present proof follows the same route with four changes, all made during the formalisation: a new step in the proof
-of the weak Kneser theorem (Lemma~\ref{lem:kneser3}), which needs only $\gcd(N,6)=1$ instead of large prime factors;
-a piecewise numerical check of that theorem, raising $c'$ from $1.5\cdot10^{-6}$ to $2.5\cdot10^{-4}$; the removal
-of the ``fill'' step in the robust local theorem, which lowers $L_1$ from $1.86\cdot10^{23}$ to $10^{16}$; and a
-kernel built as a convolution square, which makes its Fourier transform nonnegative without the Jacobi--Anger
-expansion. The gain $\gamma_R$ is about $634$ times the note's $\gamma$ (comparing $6.8895\cdot10^{-8}$ with
-$1.0866\cdot10^{-10}$), and the note's theorem is a corollary.
+proof of Theorem~\ref{thm:main} follows the same route with four changes, all made during the formalisation: a new
+step in the proof of the weak Kneser theorem (Lemma~\ref{lem:kneser3}), which needs only $\gcd(N,6)=1$ instead of
+large prime factors; a piecewise numerical check of that theorem, raising $c'$ from $1.5\cdot10^{-6}$ to
+$2.5\cdot10^{-4}$; the removal of the ``fill'' step in the robust local theorem, which lowers $L_1$ from
+$1.86\cdot10^{23}$ to $10^{16}$; and a kernel built as a convolution square, which makes its Fourier transform
+nonnegative without the Jacobi--Anger expansion.
+
 
 %======================================================================
 \section{Notation and the residue model}\label{sec:notation}
@@ -538,6 +673,68 @@ Apply Proposition~\ref{prop:rob} with $\Gamma=U_M$, $W_0$ the $L_1$-smooth part 
 has a monochromatic pair.
 \end{proof}
 
+\subsection{The Cauchy--Schwarz baseline for $k$ colours}\label{sec:baseline}
+The following proposition is the local input of Theorems~\ref{thm:two} and~\ref{thm:k}. It uses only Steps~1
+and~4 of the proof of Proposition~\ref{prop:rob}, with Cauchy--Schwarz over $k$ colours, and no Kneser-type
+input and no condition on the primes of $W_0$ other than $4\mid W_0$.
+
+\begin{proposition}[Baseline]\label{prop:robk}
+Let $k\ge1$, $Q=W_0Q_2$ with $\gcd(W_0,Q_2)=1$, $4\mid W_0\le D$, and every prime factor of $Q_2$ greater than
+$L_1\ge2$. Let $\eta=\E(\nu*\nu)^2-1$ for the units of $\Z/Q_2\Z$ (Lemma~\ref{lem:F}), $\eps\in[0,1]$, $K\ge0$,
+$\Gamma\subset U_Q$ with $|\Gamma|\ge(1-\eps)\phi(Q)$ and $g:\Gamma\to\{1,\dots,k\}$. Then at least
+\[
+\Big(\frac{1-2\eps}{k}-K-\sqrt\eta\Big)|E_Q|
+\]
+classes $c\in E_Q$ have at least $(K/D)\,r_Q(c)$ ordered pairs $(u,u')\in\Gamma^2$ with $u+u'=c$ and $g(u)=g(u')$.
+\end{proposition}
+
+\begin{proof}
+Write $U_Q=U_{W_0}\times U$, $E_Q=E_{W_0}\times G$ with $G=\Z/Q_2\Z$, and define the fibres $a^b_j=1_{A^b_j}\nu$,
+their densities $\alpha^b_j$ and the deficits $\beta^b=1-\sum_j\alpha^b_j$ as in the proof of
+Proposition~\ref{prop:rob}, so $\operatorname{avg}_b\beta^b\le\eps$. With
+$\Sigma(c,z)=\sum_j\sum_{b+b'=c}a^b_j*a^{b'}_j(z)$, the pair $(c,z)$ has at least $(K/D)r_Q(c,z)$ monochromatic pairs
+iff $\Sigma(c,z)\ge(K/D)\,r_{W_0}(c)\,\nu*\nu(z)$, and such pairs inject into the classes of $E_Q$ by the Chinese
+remainder theorem.
+
+\emph{One class.} Let $\rho$ be the law of Lemma~\ref{lem:M}, $\rho_c$ its conditioning on $x+y=c$,
+$\mathcal I_c=\sum\rho_c(b,b')\sum_ja^b_j*a^{b'}_j$ and $P_c=\E_z\mathcal I_c=\sum\rho_c(b,b')\sum_j\alpha^b_j\alpha^{b'}_j$.
+Pointwise $\mathcal I_c\le\Sigma(c,\cdot)$ and $\mathcal I_c\le\nu*\nu$, since the colour classes are disjoint and
+$\rho_c$ is a probability. Off the popular set $\mathrm{Pop}_c$ we have $\mathcal I_c<(K/D)r_{W_0}(c)\nu*\nu$, with
+$r_{W_0}(c)\le W_0\le D$. Hence $P_c\le K+\E(1_{\mathrm{Pop}_c}\nu*\nu)\le K+\mu(\mathrm{Pop}_c)+\sqrt\eta$, using
+$\E\nu*\nu=1$ and $\E|\nu*\nu-1|\le\sqrt\eta$.
+
+\emph{Average over $c$.} By (M1), $\E_cP_c=\E_B\,\mathrm{mono}(B)$ with
+$\mathrm{mono}(B)=|B|^{-2}\sum_jS_j^2$, $S_j=\sum_{u\in B}\alpha^u_j$. With $T=\sum_jS_j=|B|(1-\bar\beta_B)$,
+$\bar\beta_B=\operatorname{avg}_{u\in B}\beta^u$, Cauchy--Schwarz gives
+$\sum_jS_j^2\ge T^2/k\ge|B|^2(1-2\bar\beta_B)/k$. By (M2), $\E_B\bar\beta_B=\operatorname{avg}_b\beta^b\le\eps$, so
+$\E_cP_c\ge(1-2\eps)/k$, and $\E_c\mu(\mathrm{Pop}_c)\ge(1-2\eps)/k-K-\sqrt\eta$.
+\end{proof}
+
+\begin{remark}
+For $k=2$ the bound is sharp in the limit: $\eps,K\to0$ and $L_1\to\infty$ give $1/2$, which is attained by the
+colouring by residues mod $4$. For $k\ge3$ the proof cannot give more than $1/k$: it bounds the number of popular
+classes by the $\rho$-probability that a pair is monochromatic, and a colouring that looks random on every box has
+$P_c\approx1/k$ for every $c$ although every class is covered. Passing $1/k$ requires showing that the monochromatic
+share cannot be spread thinly over many classes; this is what the growth theorems of Section~\ref{sec:local}
+(Theorem~\ref{thm:W}) and Section~\ref{sec:gains} (Theorem~\ref{thm:Q}) do on the diagonal classes, and what the
+pair-profile inequality (Lemma~\ref{lem:box}) does on two-point boxes.
+\end{remark}
+
+\begin{corollary}[Residue form]\label{cor:Tk}
+For every $M$ with $4\mid M$ and every $k$-colouring of $U_M$, at least $|E_M|/k$ even classes are covered. For $k=2$
+this is sharp for every such $M$.
+\end{corollary}
+\begin{proof}
+Proposition~\ref{prop:robk} with $\Gamma=U_M$, $\eps=0$, $W_0$ the $L_1$-smooth part of $M$, $D=W_0$, and $K\to0$,
+$L_1\to\infty$ (for fixed $M$ eventually $Q_2=1$ and $\eta=0$). For $k=2$, colour $u$ by $u\bmod4$.
+\end{proof}
+
+The case $k=2$ of Corollary~\ref{cor:Tk} is \lean{theoremT\_two} in Lean. A second, independent proof of the
+two-colour local theorem, by triangle supersaturation (a triangle of units has a monochromatic edge) with a
+counting lemma for sparse unit groups, was found as well; it gives much worse constants and is not used here.
+
+
+
 %======================================================================
 \section{The two analytic inputs}\label{sec:analytic}
 %======================================================================
@@ -758,6 +955,25 @@ $|f_j\star f_j(N)-G_j\star G_j(N)|>c_iX$ for some $j$.
 Counting windows and classes gives the stated number of $N$.
 \end{proof}
 
+\subsection{$k$ colours}\label{sec:trk}
+Proposition~\ref{prop:TR} holds verbatim for $k$-colourings, with $g:\Gamma\to\{1,\dots,k\}$ in (H); this is Lean's
+\lean{tr\_fixedK}, a copy of \lean{tr\_fixed} over \lean{Fin k}. The colour count is absorbed into the constants,
+which are still fixed before $X$ and the colouring. The restriction hypothesis is stated in Lean (\lean{hR} in
+\lean{tr\_fixedK}) for each colour $j$ separately, with right-hand side $3C/k$ times the usual normalisation, where
+$C$ is a parameter of the transference; the application (\lean{KMain}) takes $C:=kC_3/3$, so that the bound for
+each colour is $C_3$, the constant of Theorem~\ref{thm:R} applied to $f_j$, which is dominated by the prime
+majorant. So nothing is lost per colour; only the bookkeeping parameter is rescaled. Further, the
+pigeonhole threshold of Step~5 becomes $(1-2\delta)\varpi/k$; the goodness threshold becomes $\eps_G/k^4$, with margin
+$3\varpi^2/(4k^2)$ in Step~6; (H) is required with deleted share $k^4\eps_0$ and popularity threshold
+$k^2(k+1)\tau/36$ in place of $\eps_0$ and $\tau$. Two facts are used for colourings that do not use every colour.
+In Step~5 a unit $u$ receives a colour $j$ with $s_j(p_u)\ge(1-2\delta)\varpi/k>0$, so a colour whose part $f_j$
+vanishes is never used; hence a $k$-colouring of the primes that avoids a colour needs (H) only for colourings of
+$\Gamma$ that avoid it. For two colours this is how Theorem~\ref{thm:two} was first formalised
+(\lean{tr\_fixed\_two}, the three-colour transference with an unused third colour); Theorem~\ref{thm:k} uses
+\lean{tr\_fixedK}.
+
+
+
 %======================================================================
 \section{Assembly and constants}\label{sec:assembly}
 %======================================================================
@@ -780,6 +996,29 @@ colouring, and the argument is rerun at every scale, which is why a lower densit
 Corollary~\ref{cor:union} follows by counting: $\rmono(N)>0$ means $N$ lies in the union, and only $N\le1$ need
 separate care.
 
+\begin{remark}[The constant $1.017\cdot10^{-6}$]\label{rem:gammaS}
+In Step~3 of the proof of Proposition~\ref{prop:rob} the factor $\sigma=\phi(W_0)/W_0$ was replaced by its lower
+bound $\Pi'/2$. When $W_0=W_{L_1}s$ contains every prime up to $L_1$, $\sigma=\sigma(L_1):=\tfrac12\prod_{3\le
+l\le L_1}(1-1/l)$ exactly, and keeping it the bracket of Step~5 becomes $\Pi'h/32+\sigma(1-h)c'$, whose minimum over
+$h\in[0,1]$ is $G_0:=\min(\Pi(L_1)/32,\ \sigma(L_1)c')$. With $\eps_0=G_0/80040$ and the popularity threshold
+rescaled accordingly, the share is at least $\gamma_S:=\tfrac9{10}G_0$ above $1/3$. Numerically
+$\sigma(10^{16})\approx0.01524$ and $\gamma_S\approx3.43\cdot10^{-6}$. Lean proves $\sigma(10^{16})\ge0.00452$ and
+$\Pi(10^{16})\ge5.365\cdot10^{-5}$, by an exact product over the primes up to $2^{17}$ (computed by \lean{decide})
+and a Chebyshev bound for the primes in $(2^{17},10^{16}]$, hence $\gamma_S\ge1.017\cdot10^{-6}$
+(\lean{gammaS\_ge}, \lean{mainTheorem\_explicit}). A sharper prime-counting tail in Lean would certify the true value.
+\end{remark}
+
+\subsection{Proofs of Theorems~\ref{thm:two} and~\ref{thm:k}}
+The assembly above goes through for $k$ colours with Proposition~\ref{prop:robk} in place of
+Proposition~\ref{prop:rob} and the $k$-colour transference of Section~\ref{sec:trk}. Given $\delta'$, choose
+$\eps$, $K$ of order $\delta'/k$ and $L_1$ so large that $\sqrt\eta\le\delta'/8$; then (H) holds with
+$\theta=1/k-\delta'/2$ for the moduli $Q=Wk_0$, split as before into the $L_1$-smooth part $W_0$ and the rough
+part, and with threshold $\tau(D)=K/D$, which depends only on the level. The rest is verbatim. For $k=2$ this gives
+$\theta_2\ge1/2$, and Proposition~\ref{prop:ceiling} gives $\theta_2^\cup\le1/2$. Note that Theorem~\ref{thm:two}
+gives, for each $\delta'>0$, a constant $c(\delta')$; it does not give one $c$ at density exactly $1/2$. \qed
+
+
+
 \subsection{The constants}
 
 \begin{lemma}\label{lem:Pi}
@@ -787,8 +1026,8 @@ $\Pi(10^{16})\ge1/(2\cdot10^8)$.
 \end{lemma}
 \begin{proof}
 The primes in $(n,2n]$ divide $\binom{2n}{n}\le4^n$, so for $n=2^k$ there are at most $2^{k+1}/k$ of them. With
-$1-2/l\ge\exp(-2/(l-2))$ and dyadic blocks up to $2^{54}>10^{16}$ this gives (the term $2$ is the prime $3$, the term $8/3$ the at most four primes in $(4,8]$, each
-contributing at most $2/(l-2)\le2/3$)
+$1-2/l\ge\exp(-2/(l-2))$ and dyadic blocks up to $2^{54}>10^{16}$ this gives (the term $2$ is the prime $3$; the term $8/3$ covers the primes in $(4,8]$, at most $2^{k+1}/k=4$ of them by the
+dyadic count with $k=2$, each contributing at most $2/(l-2)\le2/3$; in fact there are two, $5$ and $7$)
 $\Pi(10^{16})\ge\exp\big(-(2+\tfrac83+\tfrac{32}7\sum_{k=3}^{53}\tfrac1k)\big)\ge e^{-19}\ge5.6\cdot10^{-9}$.
 \end{proof}
 
@@ -809,7 +1048,7 @@ constant & value & role\\
 \midrule
 $c'=K_0$ & $2.5\cdot10^{-4}$ & weak Kneser theorem (Theorem~\ref{thm:W})\\
 $L_1$ & $10^{16}$ & primes $>L_1$ form the sparse part; $\sqrt\eta+e_6\le10^{-14}$\\
-$\Pi(L_1)$ & $\ge6.124\cdot10^{-4}$ (Lean: $\ge5\cdot10^{-9}$) & box mixtures, (M4)\\
+$\Pi(L_1)$ & $\ge6.124\cdot10^{-4}$ (Lean: $\ge5.365\cdot10^{-5}$, \lean{PiL\_L1\_ge'}) & box mixtures, (M4)\\
 $K_{\mathrm{pop}}=\Pi c'/16$, $\eps_0=\Pi c'K_0/128$ & & popularity level, deleted share\\
 $\gamma_R=\tfrac9{20}\Pi(L_1)c'$ & $\ge6.889\cdot10^{-8}$ (Lean: $\ge10^{-13}$) & Proposition~\ref{prop:rob}\\
 \bottomrule
@@ -828,6 +1067,682 @@ from level to level, so the $Z_0$ produced by the proof should be a tower of exp
 (a heuristic count from the recursion of \lean{exists\_TRPar}; not formalised). In the Lean development $Z_0$ is an explicit affine function
 of one number, Lemma~P's threshold $X_P(L)$ at one level $L$ (\lean{targetR\_uniform}); no numerical value is
 extracted.
+
+
+%======================================================================
+\section{Gains over $1/k$ modulo Green--Ruzsa}\label{sec:gains}
+%======================================================================
+
+This section proves Theorem~\ref{thm:gains}. The transference (Section~\ref{sec:transfer}, for $k$ colours
+Section~\ref{sec:trk}) is the Lean-checked one; what is new is a local theorem, Proposition~\ref{prop:pair}, which
+replaces Proposition~\ref{prop:rob}. It differs from Proposition~\ref{prop:rob} in two places: the weak Kneser
+theorem is replaced by a popular Kneser--Pollard bound for weights inside the units (Theorem~\ref{thm:Q}), which
+has no restriction to fibre densities above $1/4$, and the two-point boxes of Lemma~\ref{lem:M} are counted pair by
+pair (Lemma~\ref{lem:box}). \emph{Status.} Everything in this section is paper-level. The statements are graded
+individually; each local statement and certificate was checked by one AI referee instance (none by a human), and
+the $k$-colour assembly of Section~\ref{sec:gainsproof} was not refereed for $k\ge4$. This section is not in Lean.
+Weaker gains for every $k\ge3$ are in Lean modulo Green--Ruzsa, by a different local argument
+(Theorem~\ref{thm:gainslean}, Section~\ref{sec:gainslean}).
+
+Throughout, $G=\Z/N\Z$ with $N>1$ and every prime factor of $N$ greater than $L$, $U=G^\ast$,
+$\nu=(N/\phi(N))1_U$, $u_l=1/(l-1)\le1/L$ for $l\mid N$, $\eta=\prod_{l\mid N}(1+u_l^3)-1$ as in
+Lemma~\ref{lem:F}, and $0\le a,b\le\nu$ with means $\alpha=\E a$, $\beta=\E b$. Fourier coefficients are normalised,
+$\hat f(r)=\E_xf(x)e(-rx/N)$, and norms of $\hat f$ are $\ell^p$ norms over $r\in\Z/N\Z$.
+
+\subsection{Three tools}
+
+\begin{lemma}[Variance bound, $F^\ast$]\label{lem:Fstar}
+For $0\le a\le\nu$ with mean $m$,
+$\|a*\nu-m\|_2^2\le m^2\eta+(1+\eta)\,m(1-m)(L^{-2}+L^{-3})$. Consequently, for every $C\subset G$ with
+$\mu=\mu(C)$, $|\E1_C\,a*\nu-m\mu|\le e:=\big(\mu(1-\mu)[m^2\eta+(1+\eta)m(1-m)(L^{-2}+L^{-3})]\big)^{1/2}$.
+\grade{Proved; refereed.}
+\end{lemma}
+
+\begin{proof}
+Write $a=f\nu$ with $0\le f\le1$ on $U$, and let $\E^\nu$ be the mean over $U$. Then
+$\|a*\nu\|_2^2=\E^\nu_{x,x'}f(x)f(x')g(x-x')$ with $g=\nu\star\nu=\prod_lg_l$, where $g_l(s)=1+u_l$ if $l\mid s$ and
+$1-u_l^2$ otherwise. Under $\E^\nu$ the local coordinates $x_l$ are independent and uniform on the local units. The
+kernel operator is a product of commuting operators $G_l=(1-u_l^2)E_l+(u_l^2+u_l^3)R_l$, where $E_l$ averages out the
+coordinate at $l$ and $R_l$ is the conditional expectation given $x_l\bmod l$ (because $\Pr(x'_l\equiv x_l\bmod
+l)=u_l$). As $E_l\le R_l\le I$ are nested projections, $G_l$ has eigenvalue $1+u_l^3$ on $\operatorname{ran}E_l$,
+$u_l^2+u_l^3$ on $\operatorname{ran}(R_l-E_l)$ and $0$ on $\operatorname{ran}(I-R_l)$. Decompose $f$ in the joint
+eigenspaces: the component in $\bigcap_l\operatorname{ran}E_l$ is the constant $m$, with eigenvalue $1+\eta$; every
+other component has eigenvalue at most $(1+\eta)\max_l(u_l^2+u_l^3)\le(1+\eta)(L^{-2}+L^{-3})$, and the squared norms
+of the other components add up to $\E^\nu f^2-m^2\le m(1-m)$. Subtract $m^2$. The consequence follows by subtracting
+means and Cauchy--Schwarz.
+\end{proof}
+
+\begin{theorem}[Restriction for the units]\label{thm:RU}
+Let $2<q\le4$ and suppose that every prime $l\mid N$ satisfies
+$2^{q-1}(1+u_l)\big(2u_l/(q-2)\big)^{(q-2)/2}\le1$. Then for every $f:U\to\mathbb C$,
+\[
+\sum_{r}\big|\widehat{f\nu}(r)\big|^q\ \le\ (1+\eta_q)\,\big(\E^\nu|f|^2\big)^{q/2},\qquad
+1+\eta_q:=\prod_{l\mid N}\big(1+2^{q-1}u_l^{q-1}\big).
+\]
+In particular $\|\hat a\|_q^q\le(1+\eta_q)\alpha^{q/2}$ for $0\le a\le\nu$. \grade{Proved; refereed.}
+\end{theorem}
+
+The point is that the constant does not depend on $\phi(N)/N$; for $q=2$ the constant would be $N/\phi(N)$.
+
+\begin{proof}
+\emph{Tensorisation.} By the Chinese remainder theorem $G=\prod_lG_l$, $U=\prod_lU_l$, $\nu=\bigotimes_l\nu_l$, and
+the Fourier transform on $G$ is the tensor product of the local ones. So $T:f\mapsto\widehat{f\nu}$, from
+$L^2(U,\E^\nu)$ to $\ell^q$, is the tensor product of the local operators $T_l$. For $q\ge2$,
+$\|T_1\otimes T_2\|\le\|T_1\|\|T_2\|$: apply $T_1$ in the first variable, then Minkowski's inequality
+($\ell^q_{y_2}(L^2_{x_1})\le L^2_{x_1}(\ell^q_{y_2})$ for $q\ge2$), then $T_2$.
+
+\emph{Local bound.} Fix a prime power $l^j\,\|\,N$, $u=u_l$, $\E^\nu|f|^2=1$, and $c_r=\E^\nu_xf(x)e(-rx/l^j)$. By
+Parseval $\sum_r|c_r|^2=1+u$. Multiplying $f$ by a character permutes the $c_r$, so assume $t:=|c_0|=\max_r|c_r|$.
+If $t^{q-2}(1+u)\le1$ then $\sum|c_r|^q\le t^{q-2}\sum|c_r|^2\le1$. Otherwise $t^2>(1+u)^{-2/(q-2)}\ge1-2u/(q-2)$.
+Write $f=c_0+h$ with $\E^\nu h=0$ and $s^2:=\E^\nu|h|^2=1-t^2<2u/(q-2)$. For $r\ne0$,
+$c_r=c_0\hat\nu_l(r)+\widehat{h\nu_l}(r)$, where $\hat\nu_l(r)=-u$ for the $l-1$ nonzero multiples of $l^{j-1}$ and
+$0$ otherwise; so $\|c_0\hat\nu_l\|_{\ell^q(r\ne0)}\le u^{1-1/q}$, while $|\widehat{h\nu_l}(r)|\le s$ and
+$\sum_r|\widehat{h\nu_l}(r)|^2=(1+u)s^2$, so $\|\widehat{h\nu_l}\|_q^q\le(1+u)s^q$. Hence
+\[
+\sum_r|c_r|^q\le(1-s^2)^{q/2}+\big(u^{1-1/q}+(1+u)^{1/q}s\big)^q\le1-s^2+2^{q-1}u^{q-1}+2^{q-1}(1+u)s^q,
+\]
+and $s^q\le s^2(2u/(q-2))^{(q-2)/2}$, so the hypothesis makes the terms in $s$ nonpositive:
+$\sum_r|c_r|^q\le1+2^{q-1}u^{q-1}$.
+\end{proof}
+
+\begin{theorem}[Green--Ruzsa {\cite[Proposition~6.1]{GR}}]\label{thm:GR}
+Let $A,B$ be nonempty subsets of a finite abelian group $\Gamma$, let $D$ be the order of the largest proper
+subgroup of $\Gamma$, and let $A+_iB$ be the set of elements with at least $i$ representations $a+b$. Then for
+$1\le t\le\min(|A|,|B|)$,
+\[
+\sum_{i=1}^t|A+_iB|\ \ge\ t\min\big(|\Gamma|,\ |A|+|B|-D-t\big).
+\]
+\end{theorem}
+
+This is the only input in this section that is not proved here. Our statement was compared by an AI referee (round~2) with the text of
+\cite[Proposition~6.1]{GR} in arXiv:math/0307142v4 and with Theorem~D of Grynkiewicz's paper \cite{Gry}
+(arXiv:0803.2601v1), and matches both; the journal version was not checked, and a human check of the published
+version is advised. (For the trivial group, $D$ is undefined in \cite{GR}; the Lean convention for
+\lean{maxProperCard} covers this harmless edge case.) In $G=\Z/N\Z$ with every prime factor above $L$ we have $D\le N/(L+1)$.
+Theorem~\ref{thm:GR} is a Kneser--Pollard type bound: for $t=1$ it follows from Kneser's theorem \cite{Kn}, and the
+sum over $t$ levels generalises Pollard's theorem \cite{Po}.
+
+In Lean (file \lean{GreenRuzsa.lean} of pull request~31) the statement is, in ASCII notation,
+\begin{verbatim}
+def GreenRuzsa61 : Prop := forall (G : Type) [AddCommGroup G] [Fintype G]
+    [DecidableEq G] (A B : Finset G) (t : Nat),
+  1 <= t -> t <= A.card -> t <= B.card ->
+  t * min (card G) (A.card + B.card - maxProperCard G - t)
+    <= sum i in Icc 1 t, #{z | i <= repCount A B z}
+\end{verbatim}
+with \lean{maxProperCard G} the supremum of the orders of the proper subgroups of $G$ (the $D$ above; the
+arithmetic is in $\Z$, so the second argument of the minimum may be negative) and \lean{repCount A B z} the
+number of pairs $(a,b)\in A\times B$ with $a+b=z$. This matches Theorem~\ref{thm:GR}
+and the text of \cite[Proposition~6.1]{GR} (arXiv:math/0307142v4), where the sum is written as
+$\sum_x\min(t,r(A,B,x))$: the two sides agree by \lean{sum\_min\_eq\_sum\_levels}, and $t=0$ is trivial. This
+comparison was made by an AI referee from the arXiv text and from \cite[Theorem~D]{Gry}; the journal version was
+not checked, and a human check of the published version is advised. The proposition was also tested by brute force on $23{,}909$ instances ($\Z/n$ for $n\le12$ and
+the groups $\Z/2^2$, $\Z/2\times\Z/4$, $\Z/3^2$, $\Z/2^3$, $\Z/2\times\Z/6$, $\Z/4^2$, $\Z/3\times\Z/6$),
+with no failure \grade{tested}.
+
+\subsection{A popular Kneser--Pollard theorem for unit weights}
+
+\begin{theorem}[Popular Kneser--Pollard bound]\label{thm:Q}
+Let $\tau\ge0$, $C=\{z: a*b(z)\ge\tau\}$, $\mu=\mu(C)$, and suppose $\mu\ge\beta/2+1/N$ and $\beta/2\ge1/L$. Let $p\ge4$ and
+$q=2p/(p-1)$, and suppose that Theorem~\ref{thm:RU} applies at the exponent $q$. Then
+\[
+\mu\ \ge\ \alpha+\Big(\frac12-\frac1{2\beta N}\Big)\min\Big(1-\mu,\ \frac\beta2-\frac1L\Big)-\frac{2\tau}{\beta}
+-\frac\mu\beta\,\mathrm{ERR}-\frac{\mu\,e_b}{\beta^2}-\frac{\mu}{\beta N},\tag{Q}
+\]
+with $\mathrm{ERR}:=(1+\eta_q)^{2/q}\big(\prod_{l\mid N}(1+u_l^{p-1})-1\big)^{1/p}$ and
+$e_b:=\big(\beta^2\eta+(1+\eta)\beta(1-\beta)(L^{-2}+L^{-3})\big)^{1/2}$; and the same with $(a,\alpha)$ and $(b,\beta)$
+exchanged. \grade{Proved mod \cite[Prop.~6.1]{GR}; refereed.}
+\end{theorem}
+
+We refer to Theorem~\ref{thm:Q} as Theorem~Q. So $\mu\ge\max(\alpha,\beta)+\min(\alpha,\beta)/4-{}$errors when $\mu\le1-\beta/2$. For $a=b$ of mean $m$ this is a
+gain of $m/4$ over the trivial bound $\mu\gtrsim m$ at every density $m$, including $m=1/4$, where the weak Kneser
+theorem gives nothing.
+
+The hypothesis $\beta/2\ge1/L$ holds in every application below, where $\beta=m\ge m_{\mathrm{lo}}\ge0.12$ and
+$L\ge L_1\ge300$.
+
+\begin{proof}
+Put $\Phi(x):=\E_yb(y)1_C(x+y)\in[0,\beta]$ and $\Psi:=\Phi/\beta\in[0,1]$.
+
+(I) $\E_xa(x)(1-\Psi(x))=\beta^{-1}\E_z1_{G\setminus C}(z)\,a*b(z)\le\tau/\beta$; as $1-\Psi^2\le2(1-\Psi)$,
+$\E a\Psi^2\ge\alpha-2\tau/\beta$. Also $\E a\Psi^2\le\E\nu\Psi^2=\E\Psi^2+\E(\nu-1)\Psi^2$, and by Parseval and
+H\"older, with $p'=p/(p-1)$,
+$|\E(\nu-1)\Psi^2|\le\|\widehat{\Psi^2}\|_{p'}\,\|\hat\nu1_{r\ne0}\|_p$. Here $\widehat{\Psi^2}=\hat\Psi\star\hat\Psi$
+(convolution on the dual group), so by Young's inequality $\|\widehat{\Psi^2}\|_{p'}\le\|\hat\Psi\|_w^2$ with
+$1/w=1-1/(2p)=1/2+1/q$; and $|\hat\Psi(r)|=\beta^{-1}|\widehat{1_C}(r)||\hat b(r)|$, so by H\"older and
+Theorem~\ref{thm:RU}, $\|\hat\Psi\|_w\le\beta^{-1}\mu^{1/2}(1+\eta_q)^{1/q}\beta^{1/2}$. Finally
+$\sum_{r\ne0}|\hat\nu(r)|^p=\prod_l(1+u_l^{p-1})-1$. Hence $|\E(\nu-1)\Psi^2|\le(\mu/\beta)\,\mathrm{ERR}$ and
+\[
+\E\Phi^2\ \ge\ \beta^2\Big(\alpha-\frac{2\tau}\beta-\frac\mu\beta\,\mathrm{ERR}\Big).
+\]
+
+(II) $\E\Phi^2=\E_d\,k(d)R(d)$ with $k(d)=\E_yb(y)b(y+d)$ and $R(d)=\mu(C\cap(C-d))\le\mu$. Here $\E k=\beta^2$ and
+$k(d)\le\tilde b(d):=\E_yb(y)\nu(y+d)$, so $k\le\min(k,\beta)+(\tilde b-\beta)_+$ and
+$\E_d(\tilde b-\beta)_+R\le\mu\|\tilde b-\beta\|_2\le\mu e_b$ by Lemma~\ref{lem:Fstar}. The function $w=\min(k,\beta)$
+satisfies $0\le w\le\beta$ and $\E w\le\beta^2$, so $\E wR\le\beta T$ with
+$T:=\max\{\E_d1_S(d)R(d):\ |S|=\lceil\beta N\rceil\}$.
+
+(III) Fix such an $S$, $b':=|S|/N\in[\beta,\beta+1/N)$. Then $\E_d1_S(d)R(d)=\E_z1_C(z)g(z)$ with
+$g(z)=N^{-1}\#\{d\in S: z+d\in C\}$, the normalised representation function of $C+(-S)$. Let
+$T_0=\lfloor|S|/2\rfloor$ and $t=T_0/N\in[b'/2-1/(2N),b'/2]$; $T_0\le\min(|S|,|C|)$ because
+$\mu\ge\beta/2+1/N$. Then $\E1_Cg\le t\mu+\E(g-t)_+=t\mu+\mu b'-\E\min(g,t)$, and
+$\E\min(g,t)=N^{-2}\sum_{i\le T_0}|C+_i(-S)|\ge t\min(1,\mu+b'-1/L-t)$ by Theorem~\ref{thm:GR}, which
+applies since $T_0\ge1$: every prime factor of $N$ exceeds $L$, so $N>L$, and $\beta/2\ge1/L$ gives $\beta N>2$,
+hence $|S|\ge3$. Since
+$b'-1/L-t\ge b'/2-1/L\ge\beta/2-1/L\ge0$, the minimum below is nonnegative, so $t$ may be replaced by its lower
+bound $b'/2-1/(2N)\ge\beta/2-1/(2N)$ in front of it and by its upper bound $b'/2$ inside it. Hence
+\[
+T\ \le\ \mu b'-t\min(1-\mu,\ b'-1/L-t)\ \le\ \mu\beta+\frac\mu N-\Big(\frac\beta2-\frac1{2N}\Big)\min\Big(1-\mu,\ \frac\beta2-\frac1L\Big).
+\]
+
+(IV) Combining, $\beta^2(\alpha-2\tau/\beta-(\mu/\beta)\mathrm{ERR})\le\E\Phi^2\le\beta T+\mu e_b$; divide by $\beta^2$.
+\end{proof}
+
+In the applications $a=b$ is a fibre weight of mean $m$ and (Q) is checked on intervals of $m$ in exact rational
+arithmetic: for an interval $I=[m_0,m_1]$, $c_2(I)$ is the largest multiple of $10^{-6}$ such that the assumption
+$\mu<m+c_2(I)$, with each term of (Q) bounded by its worst value on $I$, contradicts (Q); the precondition
+$\mu\ge m/2+1/N$ is verified on $I$ from Lemma~\ref{lem:Epop} sharpened by Lemma~\ref{lem:Fstar}, and so is the
+hypothesis of Theorem~\ref{thm:RU} at the exponent used. We call the result, Proposition~\ref{prop:Qstar},
+Theorem~Q$^\ast$.
+
+\begin{proposition}\label{prop:Qstar}
+If $L\ge L_1$, $a=b$ is a fibre weight of mean $m\in I$ and $\tau$ is as in the certificate, then
+$\mu(C_\tau(a))\ge m+c_2(I)$. \grade{Proved mod \cite{GR} + CA;
+refereed for $k=3$, where the referee re-derived the error term and reran the cells; for $k\ge4$ the cells were
+rerun by a second referee, who did not re-derive the error term independently (it does not depend on $k$).}
+\end{proposition}
+
+\noindent The quantity $\mathrm{ERR}$ is a float rounded up by a relative $10^{-9}$ and then rationalised, and every
+cell keeps a further safety margin $10^{-4}$. For example, for $k=4$, $L_1=1200$, $\tau=1/32000$ and $p=6$, one has
+$\mathrm{ERR}\le0.00584$ and $c_2=0.0515$ at $m=1/4$ (the main term there is $m/4=0.0625$).
+
+\subsection{Two-point boxes}\label{sec:boxes}
+Fix $k\ge3$. Call a fibre $b$ \emph{bad} if $\beta^b>10^{-3}$. For non-bad $u\ne v$ in $U_{W_0}$ with colour
+vectors $\alpha^u,\alpha^v$, let $x=\max_j\alpha^u_j$ and $y=\max_j\alpha^v_j$ (attained at colours $i$, $i'$).
+Every colour of a non-bad fibre whose maximal density is $y$ has density at least
+\[
+\mathrm{fl}(y):=\max\big(0,\ 1-10^{-3}-(k-1)y\big)
+\]
+(the ``partner floor''): the colour densities are nonnegative and add up to $1-\beta\ge1-10^{-3}$, and the other
+$k-1$ colours have density at most $y$ each. The clipping at $0$ matters: without it $\mathrm{fl}(y)<0$ for
+$y>1/(k-1)$, and then $G(1,1)=0$; the certificate uses the clipped floor (\lean{floorc} in \lean{kcert2.py}). Put $A:=x+\mathrm{fl}(y)-2/k$, $B:=y+\mathrm{fl}(x)-2/k$,
+\[
+\mathrm{QP}_1(t):=\tfrac{k}{k-1}t_+^2,\qquad
+\mathrm{QP}_2(A,B):=\min\Big\{\textstyle\sum_jc_j^2:\ \sum_jc_j=0,\ c_1\ge A,\ c_2\ge B\Big\},
+\]
+and $G(x,y):=\tfrac14\min\big(\mathrm{QP}_2(A,B),\ \mathrm{QP}_1(x+y-2/k)\big)$. ($\mathrm{QP}_2$ is a convex
+quadratic programme; its value is the least of the feasible face minimisers $0$, $\frac k{k-1}A^2$,
+$\frac{k}{k-1}B^2$, $A^2+B^2+(A+B)^2/(k-2)$, and both $\mathrm{QP}_1$, $\mathrm{QP}_2$ are nondecreasing in their
+arguments. Since $\mathrm{fl}$ is nonincreasing, $A$ is nondecreasing in $x$ and nonincreasing in $y$, and $B$ the
+other way round; this is why the certificate takes $\mathrm{fl}$ at the upper ends of the cells.)
+
+\begin{lemma}[Box inequality]\label{lem:box}
+Let $u\ne v$ be non-bad, with maximal colour densities $m_u=x$, $m_v=y$ attained at colours $i$, $i'$. If
+$i\ne i'$ then $\mathrm{mono}(\{u,v\})\ge\frac1k-\frac{\beta^u+\beta^v}{k}+\frac14\mathrm{QP}_2(A,B)$; if $i=i'$ then
+$\mathrm{mono}(\{u,v\})\ge\frac1k-\frac{\beta^u+\beta^v}{k}+\frac14\mathrm{QP}_1(x+y-2/k)$. In both cases
+$\mathrm{mono}(\{u,v\})\ge\frac1k-\frac{\beta^u+\beta^v}{k}+G(m_u,m_v)$. The partner floor uses only
+$1-\beta^u,1-\beta^v\ge1-10^{-3}$. \grade{Proved; refereed. CA grid checks.}
+\end{lemma}
+
+\begin{proof}
+Put $s_j=\alpha^u_j+\alpha^v_j$, $T=\sum_js_j=2-\beta^u-\beta^v\le2$ and $c_j=s_j-T/k$, so $\sum_jc_j=0$ and
+$\mathrm{mono}(\{u,v\})=\frac14\sum_js_j^2=\frac{T^2}{4k}+\frac14\sum_jc_j^2$, with
+$T^2/(4k)\ge(1-\beta^u-\beta^v)/k$. Since $T\le2$, $c_j\ge s_j-2/k$. If $i\ne i'$ then
+$s_i\ge x+\mathrm{fl}(y)$ and $s_{i'}\ge y+\mathrm{fl}(x)$, so $c_i\ge A$, $c_{i'}\ge B$ and
+$\sum c_j^2\ge\mathrm{QP}_2(A,B)$. If $i=i'$ then $c_i\ge x+y-2/k$ and $\sum c_j^2\ge\mathrm{QP}_1(x+y-2/k)$.
+\end{proof}
+
+Examples for $k=4$: $G(1,1)=1/4$ (two pure fibres of different colours, $\mathrm{mono}=1/2$), $G(1,1/3)=1/12$,
+$G(1/4,1/4)=0$ (equality in Cauchy--Schwarz). The lemma was checked against independent brute-force and random
+searches for $k=3,\dots,6$ (minimum slack exactly $0$, never negative).
+
+\subsection{The pair-profile local theorem}
+Fix $k\ge3$, $L_1$, $\tau$, $r,s\in(0,1)$, the popularity level $K_{\mathrm{pop}}\in(0,\tau]$ and $\eps_0>0$
+(these values are fixed for the rest of the section), and put
+$m_{\mathrm{lo}}=(1-10^{-3})/k$, $\sigma=\sigma(L_1)$, $\Pi=\Pi(L_1)$. For $m\in[m_{\mathrm{lo}},1]$ let $f_3(m)$
+be the best of the following lower bounds, each valid for a non-bad fibre of maximal density $m$ (with $T_b$, $S_b$
+as in Step~2 of the proof of Proposition~\ref{prop:rob}, defined with the popularity level $K_{\mathrm{pop}}$):
+\begin{enumerate}[leftmargin=2em]
+\item for $m$ in a cell $I\subset[m_{\mathrm{lo}},3/5]$: $T_b-S_b\ge c_2(I)-\eta-10^{-4}$, by Theorem~Q$^\ast$, which gives $\mu(C_\tau)\ge m+c_2(I)-\eta-10^{-4}$; here
+$T_b$ is the measure of the $K_{\mathrm{pop}}$-popular set, $K_{\mathrm{pop}}\le\tau$ gives
+$C_{K_{\mathrm{pop}}}\supseteq C_\tau$, and $S_b\le m$;
+\item for $m\in(3/5,1]$: $T_b-S_b\ge(1-m)(2m-1)-(\tau+e_u)/(3/5)-\eta$, with
+$e_u=\big(\tfrac14(\eta+(1+\eta)(L_1^{-2}+L_1^{-3})/4)\big)^{1/2}$, by Lemma~\ref{lem:Epop} with the error of
+Lemma~\ref{lem:Fstar} and $S_b\le m^2+(1-m)^2$;
+\item if $1-r-2(1-m+s)\ge\tau$: $T_b-S_b\ge-e_6(m)-\eta$ with
+$e_6(m)=\eta/r^2+\big((1-m)^2\eta+(1+\eta)(1-m)(L_1^{-2}+L_1^{-3})\big)/s^2$, by the pure-fibre step: writing
+$a=\nu-d$, $a*a\ge\nu*\nu-2\,d*\nu\ge1-r-2(\E d+s)$ off sets of measure $\eta/r^2$ (Chebyshev) and
+$\|d*\nu-\E d\|_2^2/s^2$ (Lemma~\ref{lem:Fstar}).
+\end{enumerate}
+Let
+\[
+\lambda^\ast:=\inf_{x,y\in[m_{\mathrm{lo}},1]}\Big[\Pi\,G(x,y)+\frac\sigma2\big(f_3(x)+f_3(y)\big)\Big].
+\]
+
+\begin{proposition}[Pair-profile theorem]\label{prop:pair}
+Let $Q=W_0Q_2$ be as in Proposition~\ref{prop:rob}, with $W_0$ divisible by every prime up to $L_1$, $W_0\le D$, and
+suppose $2000\lambda^\ast+2/k\le10$. Let $\Gamma\subset U_Q$ with $|\Gamma|\ge(1-\eps_0)\phi(Q)$ and
+$g:\Gamma\to\{1,\dots,k\}$. Then at least
+\[
+\Big(\frac1k+\lambda^\ast-\frac{K_{\mathrm{pop}}}2-2010\,\eps_0-\frac{\sqrt\eta}2\Big)|E_Q|
+\]
+classes $c\in E_Q$ have at least $(K_{\mathrm{pop}}/(2D))\,r_Q(c)$ ordered monochromatic pairs in $\Gamma^2$.
+\grade{Proved mod \cite{GR} + CA; refereed. This grade is for the local statement; the $k$-colour assembly that
+uses it (Section~\ref{sec:gainsproof}) is not refereed for $k\ge4$.}
+\end{proposition}
+
+\begin{proof}
+Steps~1 and~2 of the proof of Proposition~\ref{prop:rob} hold for $k$ colours, with $\sqrt\eta$ improved to
+$\sqrt\eta/2$ (the mean of $\nu*\nu-1$ over a set is at most $\E(\nu*\nu-1)_+=\tfrac12\E|\nu*\nu-1|$):
+\[
+\text{share}\ \ge\ \E_cP_c-\frac{\sqrt\eta}2-\frac{K_{\mathrm{pop}}}2+\sigma\operatorname{avg}_{b\in U_{W_0}}(T_b-S_b),
+\qquad \E_cP_c=\E_\omega\,\mathrm{mono}(B_\omega).
+\]
+Since $W_0$ contains every prime up to $L_1$, $\sigma=\phi(W_0)/W_0=\sigma(L_1)$ and the event of (M4) has
+probability $\Pi'(W_0)=\Pi$.
+
+\emph{Fibres.} A bad $b$ (share at most $1000\eps_0$) has $T_b-S_b\ge-1-\eta$. A non-bad $b$ has
+$m_b\ge m_{\mathrm{lo}}$ and $T_b-S_b\ge f_3(m_b)$.
+
+\emph{Boxes.} Every box has $\mathrm{mono}(B)\ge\frac1k-\frac2k\bar\beta_B$ (proof of
+Proposition~\ref{prop:robk}). On the event of (M4), $B=\{u,v\}$ with $u\ne v$, and if both are non-bad
+Lemma~\ref{lem:box} adds $G(m_u,m_v)\ge0$. With (M2), $\E_cP_c\ge\frac1k-\frac2k\eps_0+\Pi\,\E_{\mathrm{M4}}[G(m_u,m_v)1_{\text{both non-bad}}]$.
+
+\emph{Coupling.} Under (M4) each of $u,v$ is uniform on $U_{W_0}$, so
+$\operatorname{avg}_b(T_b-S_b)=\E_{\mathrm{M4}}[(T_u-S_u+T_v-S_v)/2]$. Hence the gain over $1/k$ is at least
+$\E_{\mathrm{M4}}[\Phi]-\frac2k\eps_0$ with $\Phi:=\Pi\,G\,1_{\text{both non-bad}}+\frac\sigma2(T_u-S_u+T_v-S_v)$. If
+both points are non-bad, $\Phi\ge\lambda^\ast$; otherwise $\Phi\ge-\sigma(1+\eta)\ge-1$, and the probability that
+some point is bad is at most $2000\eps_0$. So the gain is at least
+$\lambda^\ast-2000\eps_0(1+\lambda^\ast)-\frac2k\eps_0\ge\lambda^\ast-2010\eps_0$ under the proviso. No independence
+of $u$ and $v$ is used (they share their odd coordinates): the infimum over pairs covers every coupling.
+
+\emph{No rough part.} Theorem~\ref{thm:Q} and the bounds behind $f_3$ assume $N>1$. In the transference $Q_2$ is
+divisible by every prime in $(L_1,L]$, so $N>1$. If $Q_2=1$ (possible in the residue form,
+Remark~\ref{rem:gainsrem}(d)), the fibre group is trivial, $\eta=0$, each fibre weight is constant and
+$T_b-S_b\ge1-m_b-\eta$; each of the three items defining $f_3(m)$ is at most $1-m-\eta$, so $T_b-S_b\ge f_3(m_b)$
+and the proposition still holds.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:gains}}\label{sec:gainsproof}
+\emph{The $k$-colour assembly.} This step is paper-level; for $k\ge4$ it has not been refereed (the referee of the
+local theorem checked only that the Lean statement \lean{tr\_fixedK} has free parameters $\theta$, $\eps_0$, $\tau$
+of the required form). Fix $k$ and the parameters of Proposition~\ref{prop:pair}, and put
+$\gamma_k:=\lambda^\ast-K_{\mathrm{pop}}/2-2010\eps_0-\sqrt\eta/2$. Given $\delta'\in(0,3/100]$, put
+$\delta=\delta'/10$ and apply the $k$-colour transference of Section~\ref{sec:trk} with
+$\theta=1/k+\gamma_k$, with deleted share $\eps_{0,TR}:=\eps_0/k^4$ and with the threshold
+$\tau_{TR}(Q_0(i)):=36K_{\mathrm{pop}}/\big(2k^2(k+1)D\big)$, $D=D_1(Q_0(i)+1)$, $D_1=W_{L_1}$, where $Q_0(i)$ is
+as in Section~\ref{sec:assembly}. As explained in Section~\ref{sec:trk}, (H) is then required with deleted share
+$k^4\eps_{0,TR}=\eps_0$ and popularity threshold $k^2(k+1)\tau_{TR}(Q_0(i))/36=K_{\mathrm{pop}}/(2D)$, which is what
+Proposition~\ref{prop:pair} gives. The level is any $L\ge\max(L_{TR},L_1)$ with $W_L\ge4/\delta'$, depending only on
+$\delta'$ and $k$. For a modulus $Q=Wk_0$ write $k_0=sr$ with $s$ the $L_1$-smooth part, $W_L=W_{L_1}R_L$, and put
+$W_0=W_{L_1}s$, $Q_2=R_Lr$; then $W_0$ is divisible by every prime up to $L_1$ and $W_0\le D_1Q_0(i)\le D$, so
+Proposition~\ref{prop:pair} applies and gives (H) with $\theta=1/k+\gamma_k$. The transference then gives, for
+$X=\lfloor Z/2\rfloor$ and each level $i<I$, at least $(1/k+\gamma_k)((1-3\delta)X-1)(1-2/W)-\delta X$ even $N<2X$
+with $\log^2N\cdot\rmono(N)\ge c_iX$, and with $c:=\min_{i<I}c_i/2$ this gives $\rmono(N)\ge cN/\log^2N$; as
+$1/W\le\delta'/4$, for $Z$ large the count is at least $(1/k+\gamma_k-\delta')Z/2$. The constants $c$, $Z_0$ do not
+depend on the colouring. For $k=3$ this is the assembly of Section~\ref{sec:assembly} with
+Proposition~\ref{prop:pair} in place of Proposition~\ref{prop:rob}; $L_1$ enters only through $L\ge L_1$ (checked
+by a referee for $k=3$). The Lean wrapper \lean{targetK\_uniform} is wired to the baseline $\theta=1/k$, so this
+assembly with the parameters above is not in Lean.
+
+\emph{The certificate.} It remains to bound $\lambda^\ast$. This is done in exact rational arithmetic:
+$[m_{\mathrm{lo}},3/5]$ is cut into $200$ cells and $(3/5,1]$ into $600$ cells for $k=4$ and $400$ for the other $k$;
+on a pair of cells $G$ is bounded below by its value at the lower ends with the partner floors taken at the upper
+ends (monotonicity), and $f_3$ by its worst value on the cell. Throughout $r=s=1/10$,
+$K_{\mathrm{pop}}=\min(\lambda^\ast/100,\tau)$ and $\eps_0=\lambda^\ast/(200\cdot2001)$. The bound for $\eta$ used is
+$\eta\le S(1+S)$, where $S\ge\sum_{l>L_1}(l-1)^{-3}$ is the sum over the primes in $(L_1,2\cdot10^6]$ (in floating
+point, rounded up by a relative $10^{-9}$) plus the tail bound of Lemma~\ref{lem:F}(i) with $j_0=10^6$. The
+parameters and results are:
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}ccccccccl@{}}
+\toprule
+$k$ & $L_1$ & $\tau$ & $\sigma(L_1)$ & $\Pi(L_1)$ & $\eta\le$ & $\lambda^\ast$ & $\gamma_k$ & binding pair\\
+\midrule
+$3$ & $300$ & $1/16000$ & $0.097459$ & $0.025094$ & $8.70\cdot10^{-7}$ & $4.1234\cdot10^{-3}$ & $3.615\cdot10^{-3}$ & two pure fibres\\
+$4$ & $1200$ & $1/32000$ & $0.078911$ & $0.016445$ & $4.57\cdot10^{-8}$ & $4.0549\cdot10^{-3}$ & $3.912\cdot10^{-3}$ & two balanced fibres\\
+$5$ & $2000$ & $1/16000$ & $0.073672$ & $0.014333$ & $1.54\cdot10^{-8}$ & $3.1619\cdot10^{-3}$ & $3.068\cdot10^{-3}$ & two balanced fibres\\
+$6$ & $4000$ & $1/16000$ & $0.067590$ & $0.012064$ & $3.56\cdot10^{-9}$ & $2.5067\cdot10^{-3}$ & $2.451\cdot10^{-3}$ & two balanced fibres\\
+$7$ & $4000$ & $1/16000$ & $0.067590$ & $0.012064$ & $3.56\cdot10^{-9}$ & $2.0873\cdot10^{-3}$ & $2.036\cdot10^{-3}$ & two balanced fibres\\
+$8$ & $4000$ & $1/16000$ & $0.067590$ & $0.012064$ & $3.56\cdot10^{-9}$ & $1.7685\cdot10^{-3}$ & $1.721\cdot10^{-3}$ & two balanced fibres\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here ``two pure fibres'' means $x,y\in[0.998,0.999]$, where the binding term is $\Pi\,G(1,1)\approx\Pi/6$, and
+``two balanced fibres'' means $x,y$ in the first cell above $m_{\mathrm{lo}}$, where $G=0$ and the binding term is
+$\sigma f_3(1/k)$. The largest single loss at $k=3$ is $\sqrt\eta/2\approx4.7\cdot10^{-4}$. For $k=4$:
+$K_{\mathrm{pop}}=\tau=1/32000$, $\eps_0\approx1.01\cdot10^{-8}$, $\lambda^\ast=4.054936\cdot10^{-3}$ and
+$\gamma_4\ge3.912161\cdot10^{-3}$. A referee reran the certificates and recomputed $\lambda^\ast$ and the box
+inequality with its own code, and found the values above; for $k=5,\dots,8$ the prover's first values ($3.08$,
+$2.46$, $2.04$, $1.73\cdot10^{-3}$) were slightly too high and the table gives the referee's certified values. For
+this revision all six certificates were rerun once more (exact rationals, the code \lean{kcert2.py} with the
+clipped partner floor of Section~\ref{sec:boxes}); they reproduce every value in the table. All lower bounds in the table and elsewhere in the paper are
+the certified values rounded down (e.g.\ $\gamma_3=3.615998\ldots\cdot10^{-3}$ is given as $3.615\cdot10^{-3}$). With the unclipped floor the same
+code gives $G(1,1)=0$ and $\lambda^\ast<0$ for $k=3$, $L_1=300$. \qed
+
+\begin{remark}\label{rem:gainsrem}
+(a) For $k=3$ this supersedes the earlier paper-level bounds $1/3+4.67\cdot10^{-4}$ (weak Kneser replaced by a
+Green--Ruzsa energy bound) and $1/3+1.4956\cdot10^{-3}$ (Theorem~\ref{thm:Q} with a threshold-type assembly), both
+refereed in the same way. (b) For $k=3$ at $L_1=300$ the bound is sensitive to the factor $\mu(1-\mu)\le1/4$ in
+$e_u$; a conservative variant without that factor gives $3.567\cdot10^{-3}$. The factor is correct
+(Lemma~\ref{lem:Fstar}), so this is not a correction. (c) The same argument gives $\theta_k>1/k$ for every $k$
+qualitatively (Theorem~Q$^\ast$ at $m\approx1/k$ has main term $1/(4k)$, and its errors tend to $0$ as
+$L_1\to\infty$ while $\sigma(L_1),\Pi(L_1)>0$); for this route it is a sketch, and no value has been certified
+beyond $k=8$. The qualitative statement itself, $\theta_k>1/k$ for every $k\ge3$ given Green--Ruzsa, is now checked
+in Lean by the weaker route of Section~\ref{sec:gainslean} (\lean{mainTheorem\_GR} for $k=3$, \lean{thetaK\_gt\_GR}
+for $k\ge4$).
+(d) \emph{Residue form.} Proposition~\ref{prop:pair} with $\Gamma$ a $(1-\eps_0)$-share of $U_M$ and $W_0$ the
+$L_1$-smooth part of $M$ (now $\sigma\le1/2$ varies; the certificate is unchanged when the negative terms use
+$\sigma=1/2$) gives, for $k=4$, $L_1=1200$: every $4$-colouring of a $(1-10^{-8})$-share of $U_M$ has
+$1.56\cdot10^{-5}r_M(c)/D$-popular monochromatic sums on at least $(1/4+3.91\cdot10^{-3})|E_M|$ even classes, uniformly
+in the rough part of $M$. \grade{Sketch.} Proposition~\ref{prop:pair} assumes that $W_0$ is divisible by every
+prime up to $L_1$, which fails here; the monotonicity needed (the positive terms use $\Pi'(W_0)\ge\Pi(L_1)$ and
+$\sigma(W_0)\ge\sigma(L_1)$, while $\lambda^\ast$ is defined with fixed $\sigma$, $\Pi$ and $f_3$ may be
+negative) has not been written out, so (d) is not covered by the proposition as stated.
+\end{remark}
+
+\begin{remark}[Limits of the route]
+With the same box mixture the two binding costs are $\sigma c_2(1/k)$, at most about $\sigma/(4k)$ since
+Theorem~\ref{thm:Q} gives main term $m/4$, and $\Pi\,G(1,1)$. With all errors removed, for $k=4$,
+$\min(\sigma/16,\Pi/4)$ is $4.33\cdot10^{-3}$ at $L_1=1000$ and $6.49\cdot10^{-3}$ at $L_1=200$ \grade{heuristic}.
+Going further needs a sparse Kneser bound better than $5m/4$ at $m=1/k$, and, for the pure fibres, a residue input
+weighted by more than $\Pi$: a deletion-robust lower bound for colourings of $U_{W_0}$, uniform in $W_0$
+(Section~\ref{sec:residue}).
+\end{remark}
+
+\subsection{The gains in Lean, modulo Green--Ruzsa}\label{sec:gainslean}
+Theorem~\ref{thm:gainslean} is proved in Lean by a route that is simpler and much weaker than the one above. The
+local step is a one-piece fibre theorem (\lean{TheoremWG}, \lean{theoremWGgen}), derived from \lean{GreenRuzsa61}
+in the form $P\ge\mu(\theta-1/L)\min(1-\mu,\mu-1/L-\theta)$ (\lean{chainP\_ge}), with Lean-quality error terms of
+order $L^{-1/2}$; these force the levels $L=2^{23}$ ($k=3$), $2^{28}$ ($k=4$), $2^{36}$ ($k=5,\dots,8$) and $2^{40}$
+($k=9,\dots,12$). The box step uses only the two-point boxes of Lemma~\ref{lem:M}; for $k\ge4$ a new two-point
+lemma (\lean{Box.two\_point\_gainK}: a two-point box containing a point of colour density above $23/24$ gains
+$1/16$) is used. For $k=3$ the constant is
+$\gamma_G=\frac{49}{50}\min\big(\Pi(2^{23})/32,\ \sigma(2^{23})/360\big)-6\cdot10^{-6}\ge4.7\cdot10^{-5}$
+(\lean{gammaG\_ge}). With the Lean-certified lower bound $\Pi(2^{23})\ge433/250000$ the term $\Pi(2^{23})/32$
+binds; with the true values $\Pi(2^{23})\approx3.2751\cdot10^{-3}$ and $\sigma(2^{23})\approx0.035217$ the
+$\sigma$-term binds ($\Pi/32\approx1.0235\cdot10^{-4}>\sigma/360\approx9.783\cdot10^{-5}$), and the true
+$\gamma_G$ is about $9.0\cdot10^{-5}$. For general $k\ge4$, \lean{thetaK\_gt\_GR} uses the one-piece
+theorem with gain $m_{\mathrm{lo}}^3/27648$ and the bounds $\Pi(16^j)\ge0.005e^{-j}$, $\sigma(16^j)\ge0.04e^{-j/2}$;
+its $\gamma$ is explicit in the proof but tiny ($L$ is doubly exponential in $k$), and uniform in the colouring. The
+transference is the Lean-checked one of Section~\ref{sec:trk}, with a new uniform wrapper
+(\lean{TR.targetGK\_uniform}). These results were checked by Lean's kernel and by the build and source checks of
+the repository; they have not been refereed as paper statements. \grade{Lean, with \lean{GreenRuzsa61} as a
+hypothesis.}
+
+
+
+%======================================================================
+\section{Upper bounds and the residue problem for $k$ colours}\label{sec:ceilings}
+%======================================================================
+
+\subsection{Residue colourings}
+For $4\mid M$ and $g:U_M\to\{1,\dots,k\}$ let $H(g)=\bigcup_j(C_j+C_j)\subset E_M$ be the set of covered classes
+($u=v$ allowed), and $m_k(M)=\min_g|H(g)|/|E_M|$ (Section~\ref{sec:notation}).
+
+\begin{lemma}[Lift]\label{lem:lift}
+$\theta^\cup_k\le m_k(M)$ for every $M$ with $4\mid M$. \grade{Proved.}
+\end{lemma}
+\begin{proof}
+Colour each prime $p\nmid M$ by $g(p\bmod M)$ and the finitely many $p\mid M$ arbitrarily. A monochromatic sum $p+q$
+with $p,q\nmid M$ lies in a class of $H(g)$; the sums involving a prime dividing $M$ form a set of density zero.
+Each even class mod $M$ has density $1/|E_M|$ among the even numbers.
+\end{proof}
+
+Write $\mathrm{half}_p(u)=1$ if $1\le u\bmod p\le(p-1)/2$ and $0$ otherwise. If $u,v$ lie in the same half mod
+$p$ then $u+v\not\equiv0\pmod p$, and every nonzero class mod $p$ is such a sum (for $p\ge5$; for $p=3$ the halves
+are single classes).
+
+\begin{proposition}[Explicit ceilings]\label{prop:rules}
+The following colourings of the units give the stated values of $|H|/|E_M|$, hence upper bounds for
+$\theta^\cup_k$:
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+rule & colour of $u$ & $k$ & share\\
+\midrule
+R2 & $u\bmod4$ & $2$ & $1/2$\\
+R4 & $(u\bmod4,\ u\bmod3)$ & $4$ & $\frac12\cdot\frac23=\frac13$\\
+R6 & $(u\bmod4,\ u\bmod3,\ \mathrm{half}_5(u)\text{ if }u\equiv1\ (3))$ & $6$ & $\frac12\cdot\frac13(1+\frac45)=\frac3{10}$\\
+R8 & $(u\bmod4,\ u\bmod3,\ \mathrm{half}_5(u))$ & $8$ & $\frac12\cdot\frac23\cdot\frac45=\frac4{15}$\\
+R12 & $(u\bmod4,\ u\bmod3,\ \mathrm{half}_5(u),\ \mathrm{half}_7(u)\text{ if }u\equiv1\ (3))$ & $12$ & $\frac12\cdot\frac45\cdot\frac13(1+\frac67)=\frac{26}{105}$\\
+R16 & $(u\bmod4,\ u\bmod3,\ \mathrm{half}_5(u),\ \mathrm{half}_7(u))$ & $16$ & $\frac8{35}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The bounds from R2, R4, R6, R8 and R12 are checked in Lean. \grade{R16: proved, exact check.}
+\end{proposition}
+
+\begin{proof}
+Within a rule, two units of the same colour lie in the same class mod $4$, so every covered class is $\equiv2\pmod
+4$, and in the same class mod $3$, so every covered class is $\not\equiv0\pmod3$. For R4 and R8 this and the half
+systems give the product counts. The new point in R6 and R12 is that the colours are spent unevenly between the two
+classes mod $3$: units $\equiv2\pmod3$ produce only sums $\equiv1\pmod3$, units $\equiv1\pmod3$ only sums
+$\equiv2\pmod3$, so the two branches cover disjoint slices. In R6 the branch $u\equiv2\pmod3$ uses one colour per
+class mod $4$ and covers its whole slice ($U_5+U_5=\Z/5$), while the branch $u\equiv1\pmod 3$ is split by
+$\mathrm{half}_5$ and covers only the classes $\not\equiv0\pmod5$ of its slice; this uses $2+4=6$ colours and covers
+$\frac12\cdot\frac13(1+\frac45)$ of the even classes. R12 is R8 with the same uneven split mod $7$ ($4+8=12$ colours).
+The counts were verified exactly at $M=420$, $840$ and $4620$.
+\end{proof}
+
+In Lean the bounds are stated as: for every $\delta$ above the bound there is a $k$-colouring of the primes whose
+union of monochromatic sumsets does not have lower even density $\ge\delta$ (\lean{theta2\_le\_half},
+\lean{theta3\_le\_half}, \lean{thetaK\_le\_third} ($k\ge4$), \lean{thetaK\_le\_three\_tenths} ($k\ge6$),
+\lean{thetaK\_le\_four\_fifteenths} ($k\ge8$), \lean{thetaK\_le\_twentysix\_over\_105} ($k\ge12$)); each is a
+finite check by \lean{decide} over pairs of residues mod $60$ (mod $420$ for R12), showing that the covered sums lie in
+a few classes, followed by a count of those classes mod $4$, $12$, $60$, $60$ and $420$ (for R2, R4, R6, R8, R12) and of the
+finitely many exceptional sums. A dynamic programme over the family of rules that, prime by prime, skip a prime, split by halves, or split by
+the full unit class mod $p$ gives the values $1/2,1/2,1/3,1/3,3/10,3/10,4/15$ for $k=2,\dots,8$, $4/15$ for
+$8\le k\le11$, $26/105$ for $12\le k\le15$, $8/35$ for $16\le k\le23$, $12/55$ for $24\le k\le31$ and $16/77$ for
+$32\le k\le40$
+\grade{tested; each value is an explicit colouring}.
+
+\subsection{Exact minima at small moduli}
+The minima $m_k(M)$ were computed exactly by a constraint solver (CP-SAT \cite{ORT}, optimal with matching bound) and confirmed
+by a SAT decision (CaDiCaL \cite{Cad}: unsatisfiable one below the construction); every model was rechecked by brute force.
+\grade{Tested.}
+\begin{center}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$M$ & $k=3$ & $4$ & $5$ & $6$ & $7$ & $8$\\
+\midrule
+$12$, $24$ & $1/2$ & $1/3$ & $1/3$ & $1/3$ & $1/3$ & $1/3$\\
+$60$ & $1/2$ & $1/3$ & $1/3$ & $3/10$ & $3/10$ & $4/15$\\
+$120$ & $1/2$ & $1/3$ & $1/3$ & $3/10$ & $3/10$ & $4/15$\\
+$420$ & $1/2$ & $1/3$ & $1/3$ & $3/10$ & $[4/15,3/10]$ & $4/15$\\
+$840$ & $1/2$ & $1/3$ & $\le1/3$ & $\le3/10$ & $\le3/10$ & $\le4/15$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For three colours $m_3(M)=1/2$ for all $4\mid M\le1000$ (Section~\ref{sec:residue}). So no residue colouring
+modulo $420$ beats the rules for $k\le8$, except possibly for $k=7$, where $m_7(420)$ is undecided; and for $k=4,5$ nothing beats $1/3$ modulo $840$ (for $k=4$) and $420$
+(for $k=5$).
+
+\subsection{Floor and asymptotics}
+\begin{proposition}\label{prop:floor}
+(a) For every $g$, $H(g)\supset2U_M$, so $m_k(M)\ge\phi(M)/M$; equality requires $k\ge2^{\omega(M)}$, and the product
+rule (classes mod $4$ and halves at every odd prime of $M$) attains it with $2^{\omega(M)}$ colours.
+(b) $\theta_k^\cup\le(e^{-\gamma}+o(1))/\log\log k$ as $k\to\infty$.
+\grade{Proved.}
+\end{proposition}
+\begin{proof}
+(a) If $C+C\subset2U_M$ then $C$ lies in one class mod $4$ (two units $1$ and $3$ mod $4$ sum to $0$ mod $4$), and for
+each odd $p\mid M$, $C\bmod p$ and $-C\bmod p$ are disjoint, so $|C\bmod p|\le(p-1)/2$; by the Chinese remainder
+theorem $|C|\le\phi(M)2^{-\omega(M)}$. (b) With the first $s$ odd primes and $k\ge2^{s+1}$ colours, the product rule
+covers a share $\frac12\prod_{3\le p\le p_s}(1-\frac1p)=\prod_{p\le p_s}(1-\frac1p)\sim e^{-\gamma}/\log p_s$ by
+Mertens' theorem \cite{Me}. Take $s=\lfloor\log_2k\rfloor-1$, so $\log p_s\sim\log s\sim\log\log k$, and use
+Lemma~\ref{lem:lift}.
+\end{proof}
+
+Prime by prime nothing beats the factor $1-1/p$: modulo a prime $p$ every colouring covers $2\mathbb F_p^\ast=\mathbb
+F_p^\ast$, and character colourings (cosets of a subgroup) do no better than half systems. Gains like R6 come only
+from coupling primes. Colouring by the full unit class mod $q$ ($\phi(q)$ colours) has the same first-order
+asymptotics.
+
+\subsection{Lower bounds for the residue problem}
+\begin{proposition}\label{prop:reslow}
+(a) For every $g$, $\sum_{c\in H(g)}r_M(c)\ge\frac1k\sum_cr_M(c)$ (Cauchy--Schwarz), i.e.\ the share of covered
+classes weighted by the singular series is at least $1/k$.
+(b) $m_k(M)\ge\sup_{q>1}(k^{-q}/E_q)^{1/(q-1)}$ for every $M$, where $E_q=\prod_{p\ge3}\E f_p^q<\infty$ and
+$f_p(c)=p/(p-1)$ if $p\mid c$, $p(p-2)/(p-1)^2$ otherwise (H\"older against the weights $r_M(c)/\E r_M$). Numerically
+this is at least $0.135$ for $k=4$ and $0.0624$ for $k=8$ (rounded down) and about $0.30/k$ for $k=10^9$.
+(c) If every colour class is a box (a product over the primes of $M=4\cdot{}$odd squarefree of a full or half-size set
+at each odd prime, and a class or all of $U_4$ at $4$), then the share is at least
+$\min\big(\prod_{j\le t}(1-2/p_j),\ \frac12\prod_{j<t}(1-2/p_j)\big)$ with $t=\lfloor\log_2k\rfloor$, which is
+$\gg1/(\log\log k)^2$ (by the Cauchy--Davenport theorem \cite{Ca,Dav35}).
+\grade{(a), (c): proved. (b): proved; numerical values computed in floating point.}
+\end{proposition}
+
+So the residue problem has lower bound of order $1/k$ for general colourings and upper bound of order
+$1/\log\log k$; closing the gap for general colourings would need a structure theorem for sets of units of density
+$1/k$ whose sumsets avoid the multiples of many primes.
+
+\begin{conjecture}\label{conj:k}
+(a) $\theta_4=\theta_5=1/3$; more boldly $\theta_6=\theta_7=3/10$ and $\theta_8=4/15$.
+(b) $\inf_Mm_k(M)\ge c/\log\log k$ for an absolute $c>0$; and the same for $\theta_k$.
+\end{conjecture}
+
+The evidence for (a) is the table above and the agreement of the exact optima with the rule family for $k\le8$,
+$M\le420$; for (b), Propositions~\ref{prop:floor} and~\ref{prop:reslow}(c). The lower bound in (a) for $k=4$ would need a gain
+of $1/12$ over $1/4$, against the $3.9\cdot10^{-3}$ of Theorem~\ref{thm:gains}.
+
+
+
+%======================================================================
+\section{The residue problem for three colours}\label{sec:residue}
+%======================================================================
+
+\begin{conjecture}[R3]\label{conj:R3}
+For every $M$ with $4\mid M$, every $3$-colouring of $U_M$ covers at least half of the even classes:
+$m_3(M)=1/2$.
+\end{conjecture}
+
+By Lemma~\ref{lem:lift}, Conjecture~\ref{conj:R3} is necessary for $\theta^\cup_3=1/2$. This section records what is
+known about it and, more importantly, which forms of it would matter for $\theta_3$.
+
+\subsection{What is proved}
+$m_3(12)=1/2$ (checked in Lean), and $m_3(M)=1/2$ for every $4\mid M\le1000$ and for $M=1020$, $1092$, $1152$,
+$1296$, $1536$ \grade{tested, SAT}. In the range tested, the extremal missed sets are periodic mod $12$; there are
+four of them, $\{0,4,8\}$, $\{0,4,6\}$, $\{0,6,8\}$, $\{4,6,8\}$ mod $12$ (only the first when $3\nmid M$)
+\grade{tested, $M\le180$}. A natural prime-by-prime induction is false (there is an explicit counterexample to its
+inductive step with two factors that behave like the prime $3$), so a proof must use that a prime $p\ge5$ has at
+least two pairs $\{t,-t\}$ of unit classes. The proofs below reduce the problem for $M=B\cdot N$ with a fixed base
+$B$ to inequalities between a few colourings of $U_B$ placed at related positions (``gadgets''), checked exhaustively.
+
+\begin{theorem}\label{thm:R3fam}
+Conjecture~\ref{conj:R3} holds in the following cases (all $s\ge0$).
+\begin{enumerate}[leftmargin=2em]
+\item $M=4\cdot3^sN$, $8\cdot3^sN$ or $16N$, with $\gcd(N,6)=1$ and $N/\phi(N)<3/2$ (chain gadgets $\pm3^i$, a
+telescoping potential argument, and finite tables at the bases $4,8,12,16,24$). \grade{CA; refereed, tables rerun by an
+independent implementation.}
+\item $M=4\cdot3^sN_1N_2$ with coprime $N_1,N_2$ prime to $6$, $N_1/\phi(N_1)\le9/7$ and $N_2/\phi(N_2)\le5/4$; in
+particular $M=4620=12\cdot5\cdot7\cdot11$, the first case not covered by (1). (A two-dimensional gadget on
+$\{\pm1,\pm3\}^2$ with non-product weights, which also charges the fibres over non-units; the finite input, on $1134$
+cubes, was checked by CP-SAT and independently by CaDiCaL with a separately built CNF.) \grade{CA; refereed.}
+\item $M=4\cdot3^sN$ for every $N$ prime to $6$ with at most $5$ distinct prime factors; with $6$ prime factors unless
+$385\mid N$ (and also then if the largest prime factor is at least $127$); with $7$ unless $35\mid N$; with up to $10$
+if $5\nmid N$. (Per-prime types and an exact linear-programming bookkeeping on top of (1) and (2); the finite
+gadget input was checked with two solvers.) \grade{CA; refereed.} The first $N$ not covered is
+$1616615=5\cdot7\cdot11\cdot13\cdot17\cdot19$.
+\item $M=4\cdot3^sN$ for every $N$ whose prime factors are all at least $q\ge7$ and
+$N/\phi(N)\le\max\{(27/20)^2\frac{q-1}q,\ (123/100)^3(\frac{q-1}q)^2,\ (139/119)^4(\frac{q-1}q)^3\}$ (up to about
+$1.861$ as $q\to\infty$). The three constants are caps on $N_i/\phi(N_i)$ under which R3 holds for products of
+two, three and four coprime parts $N_i$: $27/20$ from the two-dimensional gadget of (2) by an exact corner check
+of a bilinear form, $123/100$ and $139/119$ from exact type certificates in the bookkeeping of (3) for three and
+four parts; a greedy split of $N$ into at most two, three or four parts then gives the bound.
+\grade{CA from the inputs of (1)--(3); not refereed.}
+\end{enumerate}
+\end{theorem}
+
+A three-dimensional gadget proposed to go beyond (3) is false (an exact violator was found). The gadget method has a
+hard ceiling, proved by linear-programming duality: with the bookkeeping of (3) it cannot pass
+$N/\phi(N)\approx2.2$ with two-dimensional gadgets or about $5.5$ with three-dimensional ones. A spectral (Lov\'asz
+theta \cite{Lov}) approach certifies small cases but is marginal at $M=4620$ \grade{tested}. No proof for all $M$ is known.
+
+\subsection{Why these results do not move $\theta_3$}\label{sec:noeffect}
+None of the results of the previous subsection raises the lower bound for $\theta_3$, and further results of the same
+kind (hit form, finitely many primes, no robustness) would not either. The reason is the form of hypothesis (H)
+in Proposition~\ref{prop:TR}: the moduli there are $M=Wk_0$ with $4\mid M$, prime support exactly the primes up to
+$L$, and $M/W_L\le Q_0(i)$, where $L\ge L_{TR}$ is astronomically large; and (H) asks for \emph{popular}
+monochromatic sums in a $(1-\eps_0)$-share of the units, not for one monochromatic pair in all of them. The local
+proofs split $W_L$ at a free parameter $L_1$ into an $L_1$-smooth part, handled combinatorially, and a part with
+primes above $L_1$, handled analytically as a sparse group. That split costs at least about $1/p_{\min}$: if
+$p\equiv3\pmod4$ is a prime of the sparse part and two fibres both have colour class $\{x: x\bmod p\text{ is a
+quadratic residue}\}$ (density $1/2$), their sumset misses all $z\equiv0\pmod p$, while a Kneser--Pollard bound
+would predict everything \grade{proved}. So a residue input counts only if it holds on $U_{W_{L_1}s}$ for every
+$L_1$-smooth $s$, with $L_1$ above the scale of the sparse error (about $300$ to $4\cdot10^3$ with the present constants:
+$L_1=300$ for $k=3$, $1200$ for $k=4$, $2000$ for $k=5$ and $4000$ for $k\ge6$; that is, tens to a few hundred primes), and robustly. Precisely, the target statements are:
+\begin{itemize}[leftmargin=2em]
+\item[(T0)] hypothesis (H) itself, with $\theta=1/2-\eta$ (for $\theta_3=1/2$, for every $\eta$) or $\theta=1/3+g$ (for
+a fixed gain), the threshold depending on $\eta$ and $M/W_L$ but never on $L$. The pair-profile theorem
+(Proposition~\ref{prop:pair}, $k=3$) is a statement of this form with $\theta=1/3+3.6\cdot10^{-3}$;
+\item[(T1)] the edge-deletion-robust statement EDR$^\ast$ of Theorem~\ref{thm:RM} below;
+\item[(T2)] a fractional form of R3 (colour densities instead of colours on the fibres) on $U_{W_{L_1}s}$ for all
+$L_1$-smooth $s$, together with a sparse popular Pollard bound $\mu\{a*a'\ge\tau_0\nu*\nu\}\ge\min(1,\alpha+\alpha')-
+\lambda(L_1)$ for unit weights (open; the example above shows $\lambda\ge1/p_{\min}$);
+\item[(T3)] a pure-fibre hybrid, where a vertex-deletion-robust hit-form R3 on $U_{W_{L_1}s}$ enters; under a
+conjectured linear deletion profile this would give a gain of only about $2\cdot10^{-3}$ \grade{heuristic}.
+\end{itemize}
+In (T2) and (T3) a finite verification does count, provided it covers one initial segment $W_{L_1}$ with $L_1$ above
+the sparse-error scale, robustly and uniformly over the prime-power layers $s$. A lifting lemma from $L_1$ to all
+larger $L$ is needed only for $\theta_3=1/2$ exactly.
+
+\subsection{Popular R3 fails for large thresholds}
+For a $3$-colouring $g$ of $U_M$ let $f_c=\mathrm{mono}_c/r_M(c)$ be the monochromatic share of the class $c$, call
+$c$ \emph{$\tau$-popular} if $f_c\ge\tau$, and let $m_{\mathrm{pop}}(M,\tau)$ be the least share of $\tau$-popular
+classes. The pair-profile theorem gives $m_{\mathrm{pop}}(M,\tau)\ge1/3+3.6\cdot10^{-3}$ (with deletions allowed) for
+$\tau$ of order $10^{-5}/D$. Popular R3 would say $m_{\mathrm{pop}}(M,\tau)\ge1/2$ for some $\tau>0$ independent of
+$M$.
+
+\begin{proposition}\label{prop:popneg}
+(a) If $m\mid M$, $4\mid m$ and $\gcd(m,M/m)=1$ then $m_{\mathrm{pop}}(M,\tau)\le m_{\mathrm{pop}}(m,\tau)$; in
+particular $L\mapsto m_{\mathrm{pop}}(W_L,\tau)$ is non-increasing.
+(b) Let $p\equiv1\pmod3$ be prime with $p\,\|\,M$ and colour $u$ by the coset of the cubes in $U_p$ containing
+$u\bmod p$. Then the $\tau$-popular classes for $\tau>(p-4)/(3(p-2))$ are exactly those $\equiv0\pmod p$. For $p=7$:
+$m_{\mathrm{pop}}(W_L,\tau)\le1/7$ for all $L\ge7$ and $\tau>1/5$.
+(c) For every prime $p\ge7$ and $\tau>1/6+3/(p-2)$, $m_{\mathrm{pop}}(60p,\tau)\le2/5+3/(5p)$ (a two-type lift by the
+quadratic character mod $p$); hence $\limsup_Lm_{\mathrm{pop}}(W_L,\tau)\le2/5$ for every fixed $\tau>1/6$.
+(d) $\tau^\ast(M):=\max\{\tau: m_{\mathrm{pop}}(M,\tau)=1/2\}$ exists and equals the minimum over $g$ of the
+$(|E_M|/2)$-th largest $f_c$.
+\grade{(a)--(d) proved; not refereed.}
+\end{proposition}
+
+Exact values \grade{CA, CP-SAT optimal}: $\tau^\ast(12)=1/2$, $\tau^\ast(60)=1/4$, $\tau^\ast(84)=1/5$. At $420$:
+$\tau^\ast(420)\le3/20$ \grade{CA: exact check of an explicit colouring with $104$ of $210$ classes popular for every
+$\tau\in(3/20,1/3]$}, and $\tau^\ast(420)\ge1/48$ \grade{tested: it follows from hit-form R3 at $420$, which is
+itself only tested, by SAT}. By (c), a per-prime lifting lemma of the form
+``share $s$ at threshold $\tau$ on $U_M$ implies share $s$ at threshold $\tau(1-O(p^{-2}))$ on $U_{Mp}$'' is false for
+every constant; a correct lemma would need a hypothesis on mixed (fractional) colourings and a shift $O(1/p)$ in
+$\tau$. For $\tau\le1/8$ no colouring with fewer than half of the classes popular was found (exact optima within symmetric families at
+$M=420$, $\tau=1/8$, and $M=4620$, $\tau=1/10$; best found at $M=60060$) \grade{tested}. Whether $\inf_Mm_{\mathrm{pop}}(M,\tau)=1/2$ for some small
+$\tau>0$ is open.
+
+\subsection{A sufficient condition for $\theta_3=1/2$}
+For $4\mid W_0$ and odd $n$ prime to $W_0$ let $X=U_{W_0}\times\Z/n\Z\subset\Z/W_0n\Z$ and $E_X=E_{W_0}\times\Z/n\Z$.
+\emph{EDR$^\ast(X;\tau,\eta)$} is the statement: for every $3$-colouring of $X$ and every set $F$ of at most
+$\tau|X|^2$ ordered pairs, at least $(1/2-\eta)|E_X|$ classes of $E_X$ contain a monochromatic ordered pair not in $F$.
+Edge-deletion robustness of this kind is equivalent, with a loss in the parameters, to popularity: EDR$^\ast$ at
+$(\tau,\eta)$ implies the popular statement with deleted share $e$ and threshold $\tau'$ whenever $2e+\tau'\le\tau$, and
+conversely the popular statement at threshold $\tau'$ implies EDR$^\ast$ at $(\tau,\eta+1.52\tau/\tau')$
+\grade{proved; refereed}.
+
+\begin{theorem}\label{thm:RM}
+Suppose that for every $\eta>0$ there are $\tau>0$ and $L_1\ge L_{RM}(\eta\tau^2/600)$ such that
+EDR$^\ast(U_{W_{L_1}s}\times\Z/n\Z;\tau,\eta)$ holds for every $L_1$-smooth $s$ and every $n$ all of whose prime factors
+exceed $L_1$. Then $\theta_3=1/2$. Here $L_{RM}(x)=x^{-1}(93184x^{-7})^{1572864x^{-12}}$. \grade{Proved mod the
+transference of Section~\ref{sec:transfer} (Lean) and a paper-level three-colour assembly with general parameters;
+refereed.}
+\end{theorem}
+
+The proof is by a dense-model argument with the restriction estimate for the units (Theorem~\ref{thm:RU}) and does not
+use Green--Ruzsa. The threshold $\tau$ may even decay with $W_0/\phi(W_0)$, but no faster than about its
+$(-1/24)$-th power. The theorem is stated with edge deletions on purpose: the statement believed from the
+computations is vertex-deletion robustness (delete a small share of the units), and upgrading it to the edge form by
+the arithmetic removal lemma of Green \cite{GreenRem} (or Kr\'al', Serra and Vena \cite{KSV}) used as a black box
+would require an almost polynomial removal bound, which is not available in cyclic groups (Behrend-type examples \cite{Be}).
+For moduli with $M/\phi(M)$ bounded, deletion-robust and popular R3 are equivalent by the removal lemma
+\grade{proved mod \cite{GreenRem}; refereed}.
+
 
 %======================================================================
 \section{The formalisation}\label{sec:lean}
@@ -861,6 +1776,43 @@ independent kernel con-ron, that the library proves exactly that statement (conf
 \lean{verification/axioms.log}, all in \cite{RGrepo}). This check passes locally and in continuous integration;
 registration is pending.
 
+The other main statements are, in the same notation:
+\begin{verbatim}
+def MainTheoremK (k : Nat) (theta : Real) : Prop :=
+  forall d' : Real, 0 < d' -> d' <= 3 / 100 -> exists c : Real, 0 < c /\ exists Z0 : Nat,
+    forall col : PrimeColouring k, forall Z : Nat, Z0 <= Z ->
+      (theta - d') * ((Z : Real) / 2) <=
+        #((range (Z + 1)).filter (fun N : Nat =>
+            Even N /\ c * (N : Real) / Real.log (N : Real) ^ 2 <= (rMono col N : Real)))
+
+theorem mainTheoremK (k : Nat) : MainTheoremK k (1 / k)
+theorem mainTheoremTwo : MainTheoremTwo          -- same form as MainTheoremK 2 (1/2)
+theorem mainTheorem_explicit : MainTheorem (1017 / 1000000000)
+theorem theta2_eq_half :
+  (forall col : PrimeColouring 2, LowerEvenDensityGe (monoSums col) (1 / 2)) /\
+  (forall d : Real, 1 / 2 < d -> exists col : PrimeColouring 2,
+      Not (LowerEvenDensityGe (monoSums col) d))
+theorem thetaK_le_three_tenths {k : Nat} (hk : 6 <= k) {d : Real} (hd : 3 / 10 < d) :
+  Not (LowerEvenDensityGe (monoSums (liftCol hk col6)) d)
+\end{verbatim}
+The results conditional on Green--Ruzsa (pull request~31) read:
+\begin{verbatim}
+theorem mainTheorem_GR : GreenRuzsa61 -> MainTheorem (47 / 1000000)
+theorem mainTheoremK4_GR' : GreenRuzsa61 -> MainTheoremK 4 (1 / 4 + 370 / 10 ^ 7)
+theorem mainTheoremK5_GR : GreenRuzsa61 -> MainTheoremK 5 (1 / 5 + 1437 / 10 ^ 8)
+  -- likewise mainTheoremK6_GR ... mainTheoremK12_GR
+theorem thetaK_gt_GR : GreenRuzsa61 ->
+  forall k : Nat, 4 <= k -> exists g, 0 < g /\ MainTheoremK k (1 / k + g)
+theorem thetaK_gt_union_GR : GreenRuzsa61 ->
+  forall k : Nat, 4 <= k -> exists g, 0 < g /\
+    forall col : PrimeColouring k, LowerEvenDensityGe (monoSums col) (1 / k + g)
+\end{verbatim}
+with \lean{GreenRuzsa61} as displayed after Theorem~\ref{thm:GR}. An earlier
+\lean{mainTheoremK4\_GR} with $333/10^7$ is kept. Here \lean{LowerEvenDensityGe S d} says that for every $\eps>0$ and all large $Z$ the set $S$ contains at least
+$(d-\eps)Z/2$ even numbers $N\le Z$, \lean{monoSums col} is the union of the monochromatic sumsets, and
+\lean{liftCol} views a colouring with fewer colours as a $k$-colouring. The ceilings \lean{thetaK\_le\_third},
+\lean{thetaK\_le\_four\_fifteenths} and \lean{thetaK\_le\_twentysix\_over\_105} have the same form.
+
 \subsection{Map from the text to the Lean development}
 Some Lean names keep the numbering of the source note \cite{Note}: \lean{Prop36} and \lean{prop36} refer to its
 Proposition~3.6 (our Proposition~\ref{prop:rob}), \lean{LemmaP} to its Lemma~P (our Theorem~\ref{thm:P}), and
@@ -892,41 +1844,73 @@ Lemma~\ref{lem:K} & \lean{Kernel}\\
 Proposition~\ref{prop:TR} & \lean{RestrictionGrid}, \lean{TRSetup}, \lean{TRMajorant}, \lean{TRSpectrum}, \lean{TRCompare} to \lean{TRFixedX}: \lean{tr\_fixed}; \lean{TRParExists}: \lean{exists\_TRPar}\\
 Section~\ref{sec:assembly} & \lean{TRCore}, \lean{TRColour}, \lean{TRMain}: \lean{hcore\_of\_prop36}, \lean{targetR}; \lean{SiegelWalfisz}: \lean{targetR\_unconditional}\\
 Corollary~\ref{cor:union} & \lean{Statements}: \lean{unionForm\_of\_mainTheorem}\\
+Remark~\ref{rem:gammaS} & \lean{GammaSLocal}: \lean{prop36S}, \lean{gammaS}; \lean{GammaSMain}: \lean{mainTheorem\_gammaS}; \lean{GammaSBound}: \lean{gammaS\_ge}, \lean{mainTheorem\_explicit}\\
+Proposition~\ref{prop:robk}, $k=2$ & \lean{TwoLocal}: \lean{prop36\_two}; residue form \lean{TwoRes}: \lean{theoremT\_two}\\
+Theorem~\ref{thm:two} & \lean{TwoTR}: \lean{tr\_fixed\_two}; \lean{TwoMain}: \lean{mainTheoremTwo}, \lean{theta2\_eq\_half}\\
+Proposition~\ref{prop:robk} & \lean{KLocal}, \lean{KCore}: \lean{prop36\_K}\\
+Section~\ref{sec:trk} & \lean{KSpectrum}, \lean{KStep5}, \lean{KStep6}, \dots, \lean{KFixedX}: \lean{tr\_fixedK}\\
+Theorem~\ref{thm:k} & \lean{KMain}: \lean{targetK\_uniform}, \lean{mainTheoremK}, \lean{thetaK\_ge}\\
+Proposition~\ref{prop:rules} & \lean{KColours}: \lean{theta2\_le\_half}, \lean{thetaK\_le\_third}, \lean{thetaK\_le\_four\_fifteenths}; \lean{KColoursR6}: \lean{thetaK\_le\_three\_tenths}, \lean{thetaK\_le\_twentysix\_over\_105}\\
+Theorem~\ref{thm:GR} (as a hypothesis) & \lean{GreenRuzsa}: \lean{GreenRuzsa61}, \lean{maxProperCard}, \lean{maxProperCard\_le}\\
+Theorem~\ref{thm:gainslean}, Section~\ref{sec:gainslean} (PR~31) & \lean{TheoremWG}, \lean{GammaGLocal}, \lean{GammaGBound}, \lean{GammaGMain}: \lean{mainTheorem\_GR}; \lean{KGainLocal}, \lean{KGain4}, \lean{KGain4b}, \lean{KGainMain}: \lean{mainTheoremK4\_GR'}; \lean{KGainGen}; \lean{KGain58}, \lean{KGain912}: \lean{mainTheoremK5\_GR}--\lean{mainTheoremK12\_GR}; \lean{KGainAll}: \lean{thetaK\_gt\_GR}, \lean{thetaK\_gt\_union\_GR}\\
 \bottomrule
 \end{longtable}
 
 \subsection{Versions and checks}
-Lean~4 \lean{v4.38.0-rc2}, Mathlib \lean{3b556f8}, Tau Ceti \lean{28c6021}. The library has 89 Lean files in
-\lean{RamseyGoldbach/} (about 19,700 lines), plus the root file and the three Palomar files. A full build,
-including Tau Ceti and its share of Mathlib, is about 24,000 jobs. The axioms of every listed theorem are printed by
+Lean~4 \lean{v4.38.0-rc2}, Mathlib \lean{3b556f8}, Tau Ceti \lean{28c6021}. Version~2 cites two commits
+(\cite{RGrepo}). At \lean{07f1ef0} (the unconditional results) the library has 113 Lean files in
+\lean{RamseyGoldbach/} (about 25,500 lines), plus the root file and the three Palomar files; version~1 had 89 files.
+At \lean{90dbfb2} (pull request~31, the results conditional on Green--Ruzsa, open when this was written) it has 136
+files (about 31,900 lines), and a full build is 24,301 jobs; the new theorems again use only the three standard
+axioms, with \lean{GreenRuzsa61} as a hypothesis argument. Many of the newer files are mechanical copies of the three-colour
+transference for two and for $k$ colours, to be merged into one parametrised development. A full build, including
+Tau Ceti and its share of Mathlib, is 24,255 jobs at \lean{07f1ef0}. The axioms of every listed theorem are printed by
 \lean{scripts/print-axioms.sh} and recorded in \lean{verification/}; all are \lean{propext}, \lean{Classical.choice},
 \lean{Quot.sound}. There is no \lean{sorry}, no \lean{axiom} declaration and no \lean{native\_decide} in the
 library.
 
 \subsection{What the formalisation does not cover}
-The decimal value \eqref{eq:gammaR-num} is computed outside Lean. The prior-art discussion, the computer search of
-Section~\ref{sec:open}, and the correspondence between this text and the Lean proof (beyond the statement of
-Theorem~\ref{thm:main}) are not machine-checked.
+The decimal value \eqref{eq:gammaR-num} is computed outside Lean (the explicit $1.017\cdot10^{-6}$ is checked). Not in
+Lean: Theorem~\ref{thm:GR} itself (it is a hypothesis of Theorem~\ref{thm:gainslean}); the constants of
+Theorem~\ref{thm:gains} and everything in Section~\ref{sec:gains} except Section~\ref{sec:gainslean} (Theorem~Q, the box inequality, the
+pair-profile theorem and the $k$-colour assembly with its parameters); the asymptotic ceiling and Propositions~\ref{prop:floor}
+and~\ref{prop:reslow}; Section~\ref{sec:residue} apart from $m_3(12)=1/2$; the prior-art discussion; the computer
+searches; and the correspondence between this text and the Lean proof beyond the main statements.
 
 %======================================================================
-\section{Further results and open problems}\label{sec:open}
+\section{Open problems}\label{sec:open}
 %======================================================================
 
 \begin{enumerate}[leftmargin=2em]
-\item \textbf{The value of $\theta_3$.} $1/3+\gamma_R\le\theta_3\le1/2$. A simulated-annealing search over
-$3$-colourings of the primes up to $6000$ and $20000$ found no colouring covering less than about $1/2$ of the even
-numbers in $[N/2,N]$; the colouring by $p\bmod12$ is a local minimum. We conjecture $\theta_3=1/2$. Even
-$\inf_Mm_3(M)=1/2$ is open.
-\item \textbf{Linear rate in the Kneser step.} A bound $\mu(A+A)\ge\min(1,2m)-C/L$ for unit sets in sparse groups
-would raise $\gamma_R$ by several orders of magnitude \cite{Note}.
-\item \textbf{More colours.} By residue colourings (formalised): $\theta_2\le1/2$, $\theta_k\le1/3$ for $k\ge4$
-and $\theta_k\le4/15$ for $k\ge8$. A lower bound above $1/k$ for $k\ge4$ needs a new local input:
-Lemma~\ref{lem:kneser3} has the factor $4\mu-1$, which vanishes at $\mu=1/4$.
-\item \textbf{A Mertens-quality bound for $\Pi$ in Lean.} With the true value of $\Pi$, $L_1$ could be lowered to
-about $5\cdot10^{11}$, where the hypotheses on $e_\eta$ and $\Var\mathcal S$ in Theorem~\ref{thm:W} still hold; this
-would gain a factor of about $(\log10^{16}/\log(5\cdot10^{11}))^2\approx1.9$ in $\gamma_R$.
-\item \textbf{Parity (heuristic).} The argument uses the primes only through (R) and Lemma~P. We expect both to hold
-for suitable sieve weights that are not supported on primes (parity-fake weights), which would make the theorem
+\item \textbf{$\theta_3=1/2$?} Known: $1/3+1.017\cdot10^{-6}\le\theta_3\le1/2$ in Lean, and $\theta_3\ge1/3+3.615\cdot
+10^{-3}$ on paper modulo \cite{GR}. A simulated-annealing search over $3$-colourings of the primes up to $6000$ and
+$20000$ found no colouring covering less than about $1/2$ of the even numbers in $[N/2,N]$, and the colouring by
+$p\bmod12$ is a local minimum. We conjecture $\theta_3=1/2$. Necessary: Conjecture~\ref{conj:R3} for all $M$.
+Sufficient: the hypothesis of Theorem~\ref{thm:RM}, or (T2) of Section~\ref{sec:noeffect}. The route of
+Section~\ref{sec:gains} is capped near $4\cdot10^{-3}$--$6\cdot10^{-3}$ above $1/3$ \grade{heuristic}.
+\item \textbf{Popular R3 at small thresholds.} Is $\inf_Mm_{\mathrm{pop}}(M,\tau)=1/2$ for some $\tau>0$? It fails
+for $\tau>1/6$ (Proposition~\ref{prop:popneg}); nothing is known below $1/6$. A lifting lemma for mixed colourings
+with an $O(1/p)$ shift in $\tau$ would be one way.
+\item \textbf{A sparse popular Pollard theorem} $\mu\{a*a'\ge\tau_0\nu*\nu\}\ge\min(1,\alpha+\alpha')-\lambda$ for unit
+weights in groups with all prime factors above $L_1$, with $\lambda=O(1/p_{\min})$ (target (T2)). Qualitative
+versions with $\log L_0\approx\eps^{-4}$ are known to us (proved mod \cite{GR}, not used here); Theorem~\ref{thm:Q}
+gives only $\max(\alpha,\beta)+\min(\alpha,\beta)/4$.
+\item \textbf{$\theta_4=\theta_5=1/3$?} (Conjecture~\ref{conj:k}.) Known: $1/4+3.912\cdot10^{-3}\le\theta_4\le1/3$ (lower
+bound mod \cite{GR}; $1/4+3.70\cdot10^{-5}$ in Lean mod \cite{GR}). Also $\theta_6=\theta_7=3/10$ and $\theta_8=4/15$? The residue minimum $m_7(420)\in[4/15,3/10]$
+is undecided.
+\item \textbf{Many colours.} Is $\theta_k\ge c/\log\log k$? Even for the residue problem only bounds of order $1/k$ are
+proved for general colourings (Proposition~\ref{prop:reslow}); the order $1/(\log\log k)^2$ is proved for box
+colourings. A structure theorem for unit sets of density $1/k$ whose sumsets avoid the multiples of many primes is
+missing. A transference in popular form uniform in $k$ would then be needed.
+\item \textbf{Formalisation.} Theorem~\ref{thm:GR} in Lean, via Kneser's theorem (Mathlib has Cauchy--Davenport but
+not Kneser), which would make Theorem~\ref{thm:gainslean} unconditional; the constants of Theorem~\ref{thm:gains}
+in Lean, which needs Lean error bounds of paper quality and the pair-profile assembly (Lemma~\ref{lem:Fstar},
+Theorem~\ref{thm:Q}, Theorem~\ref{thm:RU}); the asymptotic ceiling; a cleanup that
+replaces the copied three-, two- and $k$-colour transference files by one parametrised development.
+\item \textbf{A Mertens-quality bound for $\Pi$ and $\sigma$ in Lean.} The Lean constant $1.017\cdot10^{-6}$ loses a
+factor about $3.4$ against the true $\gamma_S\approx3.43\cdot10^{-6}$, all in the Chebyshev tail.
+\item \textbf{Parity (heuristic).} The arguments use the primes only through (R) and Lemma~P. We expect both to hold
+for suitable sieve weights that are not supported on primes (parity-fake weights), which would make the lower bounds
 true for them too; if so, no argument of this kind can say anything about a single even number. We have not proved
 this.
 \end{enumerate}
@@ -935,37 +1919,68 @@ this.
 \section{How this text was reviewed}\label{sec:review}
 %======================================================================
 
-The Lean development was audited statement by statement against the source note \cite{Note}
-(\lean{docs/STATEMENT\_AUDIT.md} in \cite{RGrepo}). This paper was then read twice by a separate AI reviewer
+\emph{Version~1.} The Lean development was audited statement by statement against the source note \cite{Note}
+(\lean{docs/STATEMENT\_AUDIT.md} in \cite{RGrepo}). The version~1 text was then read twice by a separate AI reviewer
 (Claude Fable, not involved in writing it), with the paper, the Lean source, the Tau Ceti source and the note. The
 first report found three substantive errors in the first draft, all in the exposition rather than the Lean proof: an
 error constant copied from the note (the measure bound in Step~3 of Proposition~\ref{prop:rob}, where the Lean
 proof uses $64$ instead of $576$), a false justification in Lemma~\ref{lem:F}(iii), and an insufficiently prominent
 statement of the Tau Ceti dependency on the Landau--Siegel exclusion. It also found about thirty smaller
-discrepancies with the Lean statements, unsupported side claims and presentation problems. All but six of its forty
-findings were resolved in the first revision; the other six (the $L_1$ claim, stale repository documents, the
-review description, citation of the software release, notation clashes, and the level of detail on transference)
-were taken up again after the second round. The second report, by a fresh reviewer instance, found no substantive error; it confirmed the
-numerics independently and found twelve minor problems, among them that the hypothesis on $e_\eta$ needs
-$L\ge5\cdot10^{11}$ rather than $10^{11}$, a missing condition $W_L\ge4/\delta'$ in the assembly, two places where
-the transference proposition differed from its Lean form, and stale repository documents. These were corrected
-in the text and the repository. What remains: some notation is reused across sections, the exact Lean statement of
-the transference theorem is given only in the repository, and the Zenodo DOI of the software will be added on
-release. No human referee has read the paper or the note.
+discrepancies, all resolved. The second report, by a fresh reviewer instance, found no substantive error; it
+confirmed the numerics independently and found twelve minor problems, which were corrected.
+
+\emph{Version~2.} Each new result was produced by one AI agent instance and checked by a separate AI referee
+instance (``cold'' referee: given the claim, the sources and the code, not the producer's reasoning), as follows.
+Theorem~\ref{thm:two}: Lean statements checked token by token against the three-colour ones, recompiled from source,
+and a human-readable proof of the local step matched line by line to the Lean file. Theorem~\ref{thm:gains}: the
+box inequality, the pair-profile assembly and all certificates rerun or recomputed; the referee corrected the values
+of $\gamma_5,\dots,\gamma_8$ downwards (the table gives the corrected values). Its inputs Theorem~\ref{thm:RU},
+Lemma~\ref{lem:Fstar} and Theorem~\ref{thm:Q} were refereed earlier in the same way; the Green--Ruzsa statement was
+compared by the round-2 referee with the text of \cite[Proposition~6.1]{GR} (arXiv~v4) and \cite[Theorem~D]{Gry},
+and matches (journal version not checked; a human check of the published version is advised). That referee did not check the
+$k$-colour transference beyond reading the Lean statement of \lean{tr\_fixedK}, so the $k$-colour assembly of
+Section~\ref{sec:gainsproof} is not refereed for $k\ge4$; it also did not re-derive the error term of
+Theorem~Q$^\ast$ for $k\ge4$ (another referee did for $k=3$). Theorem~\ref{thm:gainslean} was checked by Lean's
+kernel only; it was not refereed as a paper statement, and the match of \lean{GreenRuzsa61} with \cite{GR} was checked against the arXiv text only (a human check of
+the published version is advised). Version~2 draft~0 was read by one further cold AI referee (round~1), and draft~1 by another (round~2); their
+reports led to this revision. The round-2 referee read the $k$-colour assembly of Section~\ref{sec:gainsproof} once
+against the Lean hypothesis of \lean{tr\_fixedK} and found it correct; this is one reading, not the
+producer/referee split used elsewhere, so the assembly remains marked as not refereed by an independent referee for
+$k\ge4$. Theorem~\ref{thm:R3fam}(1)--(3) and
+Theorem~\ref{thm:RM} (with the equivalence of edge deletion and popularity) were refereed, with the finite checks
+rerun by independent code or a second solver. Not refereed: Theorem~\ref{thm:R3fam}(4),
+Proposition~\ref{prop:popneg} and the exact values of $\tau^\ast$, and the paper-level parts of
+Section~\ref{sec:ceilings} (rule R16, the exact tables, Propositions~\ref{prop:floor} and~\ref{prop:reslow}); the
+ceilings R2--R12 are checked in Lean. One referee corrected the
+reason (not the conclusion) given by a producer for Section~\ref{sec:noeffect}. Apart from that one round of AI
+review, the version~2 text has not been reviewed, and no human referee has read either version.
+
 
 %======================================================================
 \begin{thebibliography}{99}
 
-\bibitem{AS} A.~Alsetri and X.~Shao, \emph{Density versions of the binary Goldbach problem}, arXiv:2405.18576;
-to appear in Acta Arith.
+\bibitem{AS} A.~Alsetri and X.~Shao, \emph{Density versions of the binary Goldbach problem}, arXiv:2405.18576.
+
+\bibitem{Be} F.~A.~Behrend, \emph{On sets of integers which contain no three terms in arithmetical progression},
+Proc. Nat. Acad. Sci. U.S.A. \textbf{32} (1946), 331--332.
+
+\bibitem{Cad} A.~Biere, T.~Faller, K.~Fazekas, M.~Fleury, N.~Froleyks and F.~Pollitt, \emph{CaDiCaL 2.0}, in:
+Computer Aided Verification (CAV 2024), Lecture Notes in Comput. Sci. \textbf{14681}, Springer, 2024, 133--152.
+
+\bibitem{Ca} A.-L.~Cauchy, \emph{Recherches sur les nombres}, J. \'Ecole Polytech. \textbf{9} (1813), 99--116.
 
 \bibitem{B} J.~Bourgain, \emph{On $\Lambda(p)$-subsets of squares}, Israel J. Math. \textbf{67} (1989), 291--311.
 
+\bibitem{CC} J.~Chapman and S.~Chow, \emph{Arithmetic Ramsey theory over the primes}, arXiv:2401.09404.
+
 \bibitem{CH} K.~Chipeniuk and M.~Hamel, \emph{On sums of sets of primes with positive relative density}, J.
-London Math. Soc. (2011); arXiv:0912.4910.
+London Math. Soc. (2011), doi:10.1112/jlms/jdq095; arXiv:0912.4910.
 
 \bibitem{Da} H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., Graduate Texts in Math. \textbf{74},
 Springer, 2000.
+
+\bibitem{Dav35} H.~Davenport, \emph{On the addition of residue classes}, J. London Math. Soc. \textbf{10} (1935),
+30--32.
 
 \bibitem{Du} P.~Dusart, \emph{Estimates of some functions over primes without R.H.}, arXiv:1002.0442.
 
@@ -976,17 +1991,41 @@ problems I}, in: Irregularities of Partitions (Fert\H{o}d, 1986), Algorithms Com
 \bibitem{G} B.~Green, \emph{Roth's theorem in the primes}, Ann. of Math. \textbf{161} (2005), 1609--1636;
 arXiv:math/0302311.
 
+\bibitem{GreenRem} B.~Green, \emph{A Szemer\'edi-type regularity lemma in abelian groups, with applications},
+Geom. Funct. Anal. \textbf{15} (2005), 340--376; arXiv:math/0310476.
+
+\bibitem{GR} B.~Green and I.~Z.~Ruzsa, \emph{Sum-free sets in abelian groups}, Israel J. Math. \textbf{147} (2005),
+157--188; arXiv:math/0307142.
+
 \bibitem{GreenLS} B.~Green, \emph{On Landau--Siegel zeros}, 2026. Cited as in the Tau Ceti source
 (\lean{TauCeti/NumberTheory/LSeries/Quadratic/LandauSiegel.lean}); not seen by us.
 
 \bibitem{GT} B.~Green and T.~Tao, \emph{Restriction theory of the Selberg sieve, with applications}, J. Th\'eor.
 Nombres Bordeaux \textbf{18} (2006), 147--182; arXiv:math/0405581.
 
+\bibitem{Gry} D.~J.~Grynkiewicz, \emph{On extending Pollard's theorem for $t$-representable sums}, arXiv:0803.2601,
+Theorem~D (a restatement of \cite[Proposition~6.1]{GR}).
+
 \bibitem{HH} N.~Hegyv\'ari and F.~Hennecart, \emph{On monochromatic sums of squares and primes}, J. Number Theory
 \textbf{124} (2007), 314--324. Not read by us; known through \cite{RR}.
 
+\bibitem{KSV} D.~Kr\'al', O.~Serra and L.~Vena, \emph{A combinatorial proof of the removal lemma for groups},
+J. Combin. Theory Ser. A \textbf{116} (2009), 971--978; arXiv:0804.4847.
+
+\bibitem{Kn} M.~Kneser, \emph{Absch\"atzung der asymptotischen Dichte von Summenmengen}, Math. Z. \textbf{58}
+(1953), 459--484.
+
+\bibitem{Lov} L.~Lov\'asz, \emph{On the Shannon capacity of a graph}, IEEE Trans. Inform. Theory \textbf{25}
+(1979), 1--7.
+
+\bibitem{LP} H.~Li and H.~Pan, \emph{A Schur-type addition theorem for primes}, arXiv:0804.0840 (abstract read
+only).
+
 \bibitem{M} K.~Matom\"aki, \emph{Sums of positive density subsets of the primes}, Acta Arith. \textbf{159} (2013),
 201--225.
+
+\bibitem{Me} F.~Mertens, \emph{Ein Beitrag zur analytischen Zahlentheorie}, J. Reine Angew. Math. \textbf{78}
+(1874), 46--62.
 
 \bibitem{Note} J.~S.~Farland, \emph{Monochromatic sums of two primes under a 3-colouring: the union of the sumsets
 has lower density at least $1/3+\gamma$}, research note v1.1, 25 December 2026 (unpublished; produced with AI
@@ -995,15 +2034,23 @@ assistance).
 \bibitem{OpenAILS} OpenAI, \emph{Uniform exclusion of Landau--Siegel zeros}, mathematics release of 1 October 2026.
 Cited as in the Tau Ceti source; not seen by us.
 
+\bibitem{ORT} L.~Perron and F.~Didier, \emph{CP-SAT}, Google OR-Tools,
+\url{https://developers.google.com/optimization/}.
+
+\bibitem{Po} J.~M.~Pollard, \emph{A generalisation of the theorem of Cauchy and Davenport}, J. London Math. Soc.
+(2) \textbf{8} (1974), 460--462.
+
 \bibitem{RR} D.~S.~Ramana and O.~Ramar\'e, \emph{Additive energy of dense sets of primes and monochromatic sums},
 Israel J. Math. \textbf{199} (2014), 955--974.
 
-\bibitem{RGrepo} J.~S.~Farland, \emph{RamseyGoldbach: a Lean 4 proof of the 3-colour Ramsey--Goldbach theorem},
-software, version 1.0.0, 2026, \url{https://github.com/jkfarland-bot/RamseyGoldbach}, commit \texttt{46589ce} (Zenodo DOI to be added on
-release).
+\bibitem{RGrepo} J.~S.~Farland, \emph{RamseyGoldbach: Lean 4 proofs of Ramsey--Goldbach theorems},
+software, 2026, \url{https://github.com/jkfarland-bot/RamseyGoldbach}; version~1 of this paper refers to commit
+\texttt{46589ce}, version~2 to commit \texttt{07f1ef0} (merge of pull request 30) for the unconditional results and to commit
+\texttt{90dbfb2} (pull request 31, open when this version was written) for the results conditional on
+Green--Ruzsa. Zenodo DOI to be added on release.
 
 \bibitem{S} X.~Shao, \emph{A density version of the Vinogradov three primes theorem}, Duke Math. J. \textbf{163}
-(2014), 489--512.
+(2014), 489--512; arXiv:1206.6139.
 
 \bibitem{TauCeti} The Tau Ceti contributors, \emph{Tau Ceti}, Lean library, commit
 \texttt{28c6021624fd8a34249cc749e8da87bafa2424b2}, \url{https://github.com/TauCetiProject/TauCeti}.
