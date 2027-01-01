@@ -14,7 +14,8 @@ number of prime factors, splitting `Z/q = Z/p^e × Z/Q` at `p = p_min(q)` (CRT) 
 Katona-type Lemma S (Claim 2) for the fibres over the non-units mod `p^e`. This file formalises that
 induction with **Lemma S as an explicit hypothesis** (`LemmaS`, stated exactly as A2 Claim 2:
 for odd `Q > 1`, `z ∈ Z/Q` and `X ⊆ Z/Q` with `(a, b, z) ∉ B(Q)` for all `a, b ∈ X`, `a = b` allowed,
-`|X| (p_min(Q) - 1) ≤ 2Q`). Lemma S itself is **not** proved here.
+`|X| (p_min(Q) - 1) ≤ 2Q`). Lemma S itself is proved in `LemmaSProof.lean` (`lemmaS`), which
+gives the unconditional `oddHit_two`.
 
 * `card_triFree_le`: under `LemmaS`, every `M ⊆ Z/q` (odd `q > 1`) with no `A, B, C ∈ M` such that
   `A+B-C, A-B+C, -A+B+C` are all units has `|M| · p_min(q) ≤ q` (A2 Claim 3, triangle-only relaxation).

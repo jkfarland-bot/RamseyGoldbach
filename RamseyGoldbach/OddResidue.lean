@@ -30,7 +30,8 @@ Theorem A of `att/A2` says `g(q, 2) = 1 - 1/p_min(q)` for every odd `q > 1`. Thi
   prime factors**.
 
 The lower bound of Theorem A for `q` with three or more distinct prime factors (the induction at
-`p_min` with the Katona-type Lemma S of `att/A2`) is **not** formalised here.
+`p_min` with the Katona-type Lemma S of `att/A2`) is in `OddResidueGeneral.lean` (induction, assuming
+Lemma S) and `LemmaSProof.lean` (Lemma S; `oddHit_two`: Theorem A for every odd `q > 1`).
 -/
 
 namespace RamseyGoldbach

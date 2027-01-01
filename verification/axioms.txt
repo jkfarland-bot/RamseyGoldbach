@@ -173,6 +173,10 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.triFree_step
 #print axioms RamseyGoldbach.card_triFree_le
 #print axioms RamseyGoldbach.oddHit_two_of_lemmaS
+#print axioms RamseyGoldbach.katona_bound
+#print axioms RamseyGoldbach.kfam_prime
+#print axioms RamseyGoldbach.lemmaS
+#print axioms RamseyGoldbach.oddHit_two
 #print axioms RamseyGoldbach.exists_class_upper
 #print axioms RamseyGoldbach.exists_class_upper_of_target
 #print axioms RamseyGoldbach.gyNu_prime

@@ -408,4 +408,102 @@ theorem kfam_prime {s : ℕ} (hs2 : 2 ≤ s) (hs : 2 * s + 1 ≤ l) (z : ZMod l)
 
 end Local
 
+/-- Katona families on `Z/P` for `P` a product of distinct primes `≥ 2s + 1`. -/
+theorem kfam_prod {s : ℕ} (hs2 : 2 ≤ s) (S : Finset ℕ) (hS : ∀ p ∈ S, p.Prime ∧ 2 * s + 1 ≤ p) :
+    ∀ P : ℕ, P = ∏ p ∈ S, p → ∀ z : ZMod P, KFam P s z := by
+  induction S using Finset.induction_on with
+  | empty =>
+    intro P hP z
+    simp only [Finset.prod_empty] at hP
+    subst hP
+    refine ⟨Unit, inferInstance, fun _ _ => 0, by simp, ?_, ?_⟩
+    · intro _ _ _ _
+      exact ⟨isUnit_of_subsingleton _, isUnit_of_subsingleton _, isUnit_of_subsingleton _⟩
+    · intro i x
+      have : (0 : ZMod 1) = x := Subsingleton.elim _ _
+      simp [this]
+  | insert l S hlS IH =>
+    intro P hP z
+    have hl := hS l (mem_insert_self l S)
+    have IH' := IH (fun p hp => hS p (mem_insert_of_mem hp))
+    rw [Finset.prod_insert hlS] at hP
+    have hcop : Nat.Coprime l (∏ p ∈ S, p) := by
+      refine Nat.Coprime.prod_right (fun p hpS => ?_)
+      have hp := hS p (mem_insert_of_mem hpS)
+      exact (Nat.coprime_primes hl.1 hp.1).mpr (fun h => hlS (h ▸ hpS))
+    subst hP
+    have : Fact l.Prime := ⟨hl.1⟩
+    exact kfam_mul hcop z (kfam_prime hs2 hl.2 _) (IH' _ rfl _)
+
+/-- Reduction mod the radical preserves and reflects units. -/
+theorem isUnit_of_redMod_rad {Q : ℕ} [NeZero Q] (c : ZMod Q)
+    (h : IsUnit (redMod (∏ p ∈ Q.primeFactors, p) (Nat.prod_primeFactors_dvd Q) c)) : IsUnit c := by
+  set rad := ∏ p ∈ Q.primeFactors, p
+  have hrad0 : rad ≠ 0 := Finset.prod_ne_zero_iff.mpr (fun p hp => (Nat.prime_of_mem_primeFactors hp).ne_zero)
+  have : NeZero rad := ⟨hrad0⟩
+  rw [redMod, ZMod.castHom_apply, ZMod.cast_eq_val, ZMod.isUnit_iff_coprime] at h
+  rw [← ZMod.natCast_zmod_val c, ZMod.isUnit_iff_coprime]
+  refine Nat.coprime_of_dvd (fun k hk hkc hkQ => ?_)
+  have hkmem : k ∈ Q.primeFactors := Nat.mem_primeFactors.mpr ⟨hk, hkQ, NeZero.ne Q⟩
+  have hkrad : k ∣ rad := Finset.dvd_prod_of_mem _ hkmem
+  have := Nat.dvd_gcd hkc hkrad
+  rw [h] at this
+  exact hk.one_lt.ne' (Nat.dvd_one.mp this)
+
+/-- **Lemma S** (`att/A2` Claim 2). -/
+theorem lemmaS : LemmaS := by
+  intro Q _ hQ hQ1 z X hX
+  have hl0 : Q.minFac.Prime := Nat.minFac_prime hQ1.ne'
+  have hl0odd : Q.minFac % 2 = 1 := Nat.odd_iff.mp (Odd.of_dvd_nat hQ (Nat.minFac_dvd Q))
+  by_cases h3 : Q.minFac = 3
+  · rw [h3]
+    have : X.card ≤ Q := (card_le_univ X).trans (ZMod.card Q).le
+    omega
+  have hl5 : 5 ≤ Q.minFac := by have := hl0.two_le; omega
+  set s := (Q.minFac - 1) / 2 with hsdef
+  have hs2 : 2 ≤ s := by omega
+  have hsl : Q.minFac - 1 = 2 * s := by omega
+  set rad := ∏ p ∈ Q.primeFactors, p with hraddef
+  have hraddvd : rad ∣ Q := Nat.prod_primeFactors_dvd Q
+  have hrad0 : rad ≠ 0 := Finset.prod_ne_zero_iff.mpr (fun p hp => (Nat.prime_of_mem_primeFactors hp).ne_zero)
+  have : NeZero rad := ⟨hrad0⟩
+  have hS : ∀ p ∈ Q.primeFactors, p.Prime ∧ 2 * s + 1 ≤ p := by
+    intro p hp
+    have hpp := Nat.prime_of_mem_primeFactors hp
+    refine ⟨hpp, ?_⟩
+    have := Nat.minFac_le_of_dvd hpp.two_le (Nat.dvd_of_mem_primeFactors hp)
+    omega
+  set π := redMod rad hraddvd
+  have hF := kfam_prod hs2 Q.primeFactors hS rad rfl (π z)
+  -- the image of `X` has the pair property mod `rad`
+  have hXπ : ∀ a ∈ X.image π, ∀ b ∈ X.image π, PairRel (π z) a b := by
+    intro a' ha' b' hb' hrel
+    obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp ha'
+    obtain ⟨b, hb, rfl⟩ := Finset.mem_image.mp hb'
+    apply hX a ha b hb
+    obtain ⟨u1, u2, u3⟩ := hrel
+    refine ⟨isUnit_of_redMod_rad _ ?_, isUnit_of_redMod_rad _ ?_, isUnit_of_redMod_rad _ ?_⟩
+    · simpa only [map_add, map_sub] using u1
+    · simpa only [map_add, map_sub] using u2
+    · simpa only [map_add, map_neg] using u3
+  have hK := katona_bound hF (X.image π) hXπ
+  have hfib : X.card ≤ (Q / rad) * (X.image π).card := by
+    refine Finset.card_le_mul_card_image X (Q / rad) (fun y _ => ?_)
+    refine le_trans (card_le_card ?_) (card_redMod_fibre_le hraddvd (Nat.pos_of_ne_zero hrad0) y)
+    intro c hc
+    simp only [mem_filter] at hc
+    simp only [mem_filter, mem_univ, true_and]
+    exact hc.2
+  have hQr : Q / rad * rad = Q := Nat.div_mul_cancel hraddvd
+  rw [hsl]
+  calc X.card * (2 * s) ≤ (Q / rad) * (X.image π).card * (2 * s) := Nat.mul_le_mul_right _ hfib
+    _ = 2 * ((Q / rad) * ((X.image π).card * s)) := by ring
+    _ ≤ 2 * ((Q / rad) * rad) := Nat.mul_le_mul_left 2 (Nat.mul_le_mul_left _ hK)
+    _ = 2 * Q := by rw [hQr]
+
+/-- **Theorem A** (`att/A2` Claim 3): for every odd `q > 1`, `g(q, 2) = 1 - 1/p_min(q)`. -/
+theorem oddHit_two {q : ℕ} [NeZero q] (hq : Odd q) (hq1 : 1 < q) :
+    oddHit q 2 = 1 - 1 / (q.minFac : ℚ) :=
+  oddHit_two_of_lemmaS lemmaS hq hq1
+
 end RamseyGoldbach
