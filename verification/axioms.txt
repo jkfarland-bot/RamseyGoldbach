@@ -367,3 +367,9 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.thetaK_gt_union_GR
 #print axioms RamseyGoldbach.Sparse.theoremWG4b_L
 #print axioms RamseyGoldbach.mainTheoremK4_GR'
+#print axioms RamseyGoldbach.missed_no_clique
+#print axioms RamseyGoldbach.missed_no_clique'
+#print axioms RamseyGoldbach.two_unit_not_missed
+#print axioms RamseyGoldbach.theoremB_one_prime
+#print axioms RamseyGoldbach.coverCount_theoremB_one_prime
+#print axioms RamseyGoldbach.coverCount_third_one_prime
