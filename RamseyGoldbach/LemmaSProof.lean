@@ -250,6 +250,162 @@ theorem kfam_prime_zero {s : ℕ} (hs1 : 1 ≤ s) (hs : 2 * s + 1 ≤ l) : KFam 
       zify [hsl, h1, hs1, show s ≤ l - 1 by omega]
       ring
 
+/-- The local family at `z = w ≠ 0` (`h = w/2`): `l - s - 2` copies of the constant rows `h + v`
+(`v ≠ 0`), the rows `(h + u, …, h at j, …, h + u)` (`u ∉ {0, ±w}`), and `s - 1` copies of the constant
+rows `h ± w`. -/
+theorem kfam_prime_ne {s : ℕ} (hs2 : 2 ≤ s) (hs : 2 * s + 1 ≤ l) (w : ZMod l) (hw : w ≠ 0) :
+    KFam l s w := by
+  have hs1 : 1 ≤ s := by omega
+  have hl3 : 3 ≤ l := by omega
+  have hl2 : l ≠ 2 := by omega
+  have h2 : (2 : ZMod l) ≠ 0 := two_ne_zero_zmod hl2
+  set h : ZMod l := w * 2⁻¹ with hhdef
+  have hh : h + h = w := by rw [hhdef]; field_simp; ring
+  have hwneg : w ≠ -w := by
+    intro hc
+    have : (2 : ZMod l) * w = 0 := by linear_combination hc
+    exact (mul_ne_zero h2 hw) this
+  have hnegw : -w ≠ 0 := neg_ne_zero.mpr hw
+  -- the relation in shifted coordinates
+  have rel : ∀ α β : ZMod l, α + β ≠ 0 → α - β + w ≠ 0 → -α + β + w ≠ 0 → BRel w (h + α) (h + β) := by
+    intro α β h1 h2' h3
+    refine ⟨?_, ?_, ?_⟩ <;> rw [isUnit_iff_ne_zero]
+    · have : h + α + (h + β) - w = α + β := by linear_combination hh
+      rw [this]; exact h1
+    · have : h + α - (h + β) + w = α - β + w := by ring
+      rw [this]; exact h2'
+    · have : -(h + α) + (h + β) + w = -α + β + w := by ring
+      rw [this]; exact h3
+  have relc : ∀ c : ZMod l, c ≠ 0 → BRel w (h + c) (h + c) := by
+    intro c hc
+    refine rel c c ?_ (by simp [hw]) (by simp [hw])
+    have : c + c = 2 * c := by ring
+    rw [this]; exact mul_ne_zero h2 hc
+  set P : ZMod l → Prop := fun u => u ≠ 0 ∧ u ≠ w ∧ u ≠ -w
+  have rel0u : ∀ u : ZMod l, P u → BRel w (h + 0) (h + u) := by
+    intro u hu
+    refine rel 0 u (by simpa using hu.1) ?_ ?_
+    · intro hc; apply hu.2.1; linear_combination -hc
+    · intro hc; apply hu.2.2; linear_combination hc
+  have relu0 : ∀ u : ZMod l, P u → BRel w (h + u) (h + 0) := by
+    intro u hu
+    refine rel u 0 (by simpa using hu.1) ?_ ?_
+    · intro hc; apply hu.2.2; linear_combination hc
+    · intro hc; apply hu.2.1; linear_combination -hc
+  let R : (Fin (l - s - 2) × (ZMod l)ˣ) ⊕ ((Fin s × {u : ZMod l // P u}) ⊕ (Fin (s - 1) × Bool)) →
+      Fin s → ZMod l := fun ι i =>
+    match ι with
+    | .inl (_, v) => h + v
+    | .inr (.inl (j, u)) => if i = j then h else h + u
+    | .inr (.inr (_, b)) => h + (if b then w else -w)
+  -- the number of admissible `u`
+  have hcardP : Fintype.card {u : ZMod l // P u} = l - 3 := by
+    rw [Fintype.card_subtype]
+    have hset : (univ.filter P) = univ \ ({0, w, -w} : Finset (ZMod l)) := by
+      ext u; simp only [P, mem_filter, mem_univ, true_and, mem_sdiff, mem_insert, mem_singleton]
+      tauto
+    have h3 : ({0, w, -w} : Finset (ZMod l)).card = 3 := by
+      rw [card_insert_of_notMem, card_insert_of_notMem, card_singleton]
+      · simpa using hwneg
+      · simp only [mem_insert, mem_singleton, not_or]; exact ⟨Ne.symm hw, Ne.symm hnegw⟩
+    rw [hset, card_sdiff_of_subset (subset_univ _), card_univ, ZMod.card, h3]
+  refine ⟨_, inferInstance, R, ?_, ?_, ?_⟩
+  · simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_fin, ZMod.card_units]
+    exact Nat.add_pos_left (Nat.mul_pos (by omega) (by omega)) _
+  · intro ι i k hik
+    rcases ι with ⟨_, v⟩ | ⟨j, u⟩ | ⟨_, b⟩
+    · exact relc v v.ne_zero
+    · simp only [R]
+      by_cases hi : i = j
+      · subst hi
+        rw [if_pos rfl, if_neg (Ne.symm hik)]
+        simpa using rel0u u u.2
+      · rw [if_neg hi]
+        by_cases hk : k = j
+        · subst hk
+          rw [if_pos rfl]
+          simpa using relu0 u u.2
+        · rw [if_neg hk]; exact relc u u.2.1
+    · simp only [R]
+      cases b
+      · exact relc _ hnegw
+      · exact relc _ hw
+  · intro i x
+    set α := x - h with hα
+    have hxh : ∀ c : ZMod l, (h + c = x ↔ c = α) := by
+      intro c; rw [hα]; constructor
+      · intro hc; rw [← hc]; ring
+      · intro hc; rw [hc]; ring
+    have hA : (∑ v : (ZMod l)ˣ, if h + (v : ZMod l) = x then 1 else 0) = if α = 0 then 0 else 1 := by
+      simp only [hxh]; exact sum_units_ite_eq α
+    have hB : ∀ j : Fin s, (∑ u : {u : ZMod l // P u},
+        if (if i = j then h else h + (u : ZMod l)) = x then 1 else 0) =
+        if i = j then (if α = 0 then l - 3 else 0) else (if P α then 1 else 0) := by
+      intro j
+      by_cases hij : i = j
+      · simp only [if_pos hij]
+        have : (h = x) ↔ α = 0 := by rw [hα]; constructor <;> intro hc
+                                     · rw [← hc]; ring
+                                     · linear_combination -hc
+        by_cases h0 : α = 0
+        · simp [this.mpr h0, h0, hcardP]
+        · simp [show ¬ h = x from fun hc => h0 (this.mp hc), h0]
+      · simp only [if_neg hij, hxh]; exact sum_subtype_ite_eq P α
+    have hC : (∑ b : Bool, if h + (if b then w else -w) = x then 1 else 0) =
+        (if α = w then 1 else 0) + (if α = -w then 1 else 0) := by
+      rw [Fintype.sum_bool]
+      simp only [if_true, Bool.false_eq_true, if_false, hxh]
+      by_cases h1 : α = w <;> by_cases h2' : α = -w <;> simp [h1, h2', eq_comm] <;>
+        exact ⟨fun hc => h1 hc.symm, fun hc => h2' hc.symm⟩
+    rw [Fintype.sum_sum_type, Fintype.sum_sum_type]
+    simp only [R, Fintype.sum_prod_type]
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul, hA, hC]
+    rw [Finset.sum_congr rfl (fun j _ => hB j)]
+    rw [Finset.sum_ite, Finset.sum_const, Finset.sum_const, smul_eq_mul, smul_eq_mul]
+    have hc1 : (univ.filter (fun j : Fin s => i = j)).card = 1 := by
+      rw [Finset.card_eq_one]; exact ⟨i, by ext j; simp [eq_comm]⟩
+    have hc2 : (univ.filter (fun j : Fin s => ¬ i = j)).card = s - 1 := by
+      have := Finset.card_filter_add_card_filter_not (s := (univ : Finset (Fin s))) (fun j => i = j)
+      rw [card_univ, Fintype.card_fin, hc1] at this
+      omega
+    rw [hc1, hc2]
+    simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_fin, ZMod.card_units,
+      Nat.totient_prime hl.out, hcardP, Fintype.card_bool]
+    have hls : s + 2 ≤ l := by omega
+    have key : (l - s - 2) * (l - 1) + (s * (l - 3) + (s - 1) * 2) = (l - 3) * l := by
+      zify [hls, show 3 ≤ l by omega, show 1 ≤ l by omega, hs1, show 2 ≤ l - s by omega,
+        show s ≤ l by omega]
+      ring
+    rw [key]
+    by_cases h0 : α = 0
+    · have h1 : ¬ α = w := by rw [h0]; exact Ne.symm hw
+      have h2' : ¬ α = -w := by rw [h0]; exact Ne.symm hnegw
+      have hP : ¬ P α := fun hp => hp.1 h0
+      rw [if_pos h0, if_pos h0, if_neg h1, if_neg h2', if_neg hP]
+      simp only [mul_zero, mul_one, zero_add, add_zero, one_mul]
+    · rw [if_neg h0, if_neg h0]
+      by_cases h1 : α = w
+      · have h2' : ¬ α = -w := by rw [h1]; exact hwneg
+        have hP : ¬ P α := fun hp => hp.2.1 h1
+        rw [if_pos h1, if_neg h2', if_neg hP]
+        simp only [mul_zero, mul_one, zero_add, add_zero, one_mul]
+        congr 1; omega
+      · by_cases h2' : α = -w
+        · have hP : ¬ P α := fun hp => hp.2.2 h2'
+          rw [if_neg h1, if_pos h2', if_neg hP]
+          simp only [mul_zero, mul_one, zero_add, add_zero, one_mul]
+          congr 1; omega
+        · have hP : P α := ⟨h0, h1, h2'⟩
+          rw [if_neg h1, if_neg h2', if_pos hP]
+          simp only [mul_zero, mul_one, zero_add, add_zero, one_mul]
+          congr 1; omega
+
+/-- A Katona family of width `s` at every prime `l ≥ 2s + 1`, for every `z`. -/
+theorem kfam_prime {s : ℕ} (hs2 : 2 ≤ s) (hs : 2 * s + 1 ≤ l) (z : ZMod l) : KFam l s z := by
+  by_cases hz : z = 0
+  · subst hz; exact kfam_prime_zero (by omega) hs
+  · exact kfam_prime_ne hs2 hs z hz
+
 end Local
 
 end RamseyGoldbach
