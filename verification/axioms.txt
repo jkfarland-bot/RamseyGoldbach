@@ -382,3 +382,8 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.theoremB_two_crt
 #print axioms RamseyGoldbach.theoremB_two_primes
 #print axioms RamseyGoldbach.coverCount_theoremB_two_primes
+#print axioms RamseyGoldbach.card_AB_le_pow
+#print axioms RamseyGoldbach.noK5_pow
+#print axioms RamseyGoldbach.theoremB_pow_crt
+#print axioms RamseyGoldbach.theoremB_prime_pow
+#print axioms RamseyGoldbach.coverCount_theoremB_prime_pow

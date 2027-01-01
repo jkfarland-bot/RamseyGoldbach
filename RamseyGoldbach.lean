@@ -139,5 +139,6 @@ public import RamseyGoldbach.KGain4b
 public import RamseyGoldbach.CliqueRelax
 public import RamseyGoldbach.CliqueK4
 public import RamseyGoldbach.CliqueTwoPrimes
+public import RamseyGoldbach.CliquePrimePow
 
 @[expose] public section
