@@ -373,3 +373,7 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.theoremB_one_prime
 #print axioms RamseyGoldbach.coverCount_theoremB_one_prime
 #print axioms RamseyGoldbach.coverCount_third_one_prime
+#print axioms RamseyGoldbach.core_K4
+#print axioms RamseyGoldbach.K4_crt
+#print axioms RamseyGoldbach.K4_one_prime
+#print axioms RamseyGoldbach.coverCount_K4_one_prime

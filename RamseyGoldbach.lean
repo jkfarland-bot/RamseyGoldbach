@@ -137,5 +137,6 @@ public import RamseyGoldbach.KGainAll
 public import RamseyGoldbach.TheoremWG4b
 public import RamseyGoldbach.KGain4b
 public import RamseyGoldbach.CliqueRelax
+public import RamseyGoldbach.CliqueK4
 
 @[expose] public section
