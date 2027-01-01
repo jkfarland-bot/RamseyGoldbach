@@ -156,6 +156,8 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.thetaK_le_twentysix_over_105
 #print axioms RamseyGoldbach.thetaK_le_eleven_over_42
 #print axioms RamseyGoldbach.thetaK_le_seventeen_over_70
+#print axioms RamseyGoldbach.thetaK_le_eightyseven_over_385
+#print axioms RamseyGoldbach.thetaK_le_eightythree_over_385
 #print axioms RamseyGoldbach.oddHit_two_le
 #print axioms RamseyGoldbach.oddHit_ge_totient
 #print axioms RamseyGoldbach.oddHit_two_primePow

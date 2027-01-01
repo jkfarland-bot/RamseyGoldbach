@@ -138,5 +138,6 @@ public import RamseyGoldbach.TheoremWG4b
 public import RamseyGoldbach.KGain4b
 public import RamseyGoldbach.OddResidue
 public import RamseyGoldbach.KColoursR10
+public import RamseyGoldbach.KColours4620
 
 @[expose] public section
