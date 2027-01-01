@@ -36,7 +36,7 @@ variable {q : ℕ}
 abbrev red4 (q : ℕ) : ZMod (4 * q) →+* ZMod 4 := ZMod.castHom (dvd_mul_right 4 q) (ZMod 4)
 abbrev redq (q : ℕ) : ZMod (4 * q) →+* ZMod q := ZMod.castHom (dvd_mul_left q 4) (ZMod q)
 
-theorem crt_fst (h : Nat.Coprime 4 q) (x : ZMod (4 * q)) : (ZMod.chineseRemainder h x).1 = red4 q x := by
+theorem oddMod4_crt_fst (h : Nat.Coprime 4 q) (x : ZMod (4 * q)) : (ZMod.chineseRemainder h x).1 = red4 q x := by
   have : (RingHom.fst (ZMod 4) (ZMod q)).comp (ZMod.chineseRemainder h : ZMod (4 * q) →+* _) = red4 q :=
     Subsingleton.elim _ _
   exact congrArg (fun φ : ZMod (4 * q) →+* ZMod 4 => φ x) this
@@ -51,7 +51,7 @@ noncomputable def crtLift (h : Nat.Coprime 4 q) (a : ZMod 4) (b : ZMod q) : ZMod
   (ZMod.chineseRemainder h).symm (a, b)
 
 theorem red4_crtLift (h : Nat.Coprime 4 q) (a : ZMod 4) (b : ZMod q) : red4 q (crtLift h a b) = a := by
-  rw [← crt_fst h, crtLift, RingEquiv.apply_symm_apply]
+  rw [← oddMod4_crt_fst h, crtLift, RingEquiv.apply_symm_apply]
 
 theorem redq_crtLift (h : Nat.Coprime 4 q) (a : ZMod 4) (b : ZMod q) : redq q (crtLift h a b) = b := by
   rw [← crt_snd h, crtLift, RingEquiv.apply_symm_apply]
@@ -59,7 +59,7 @@ theorem redq_crtLift (h : Nat.Coprime 4 q) (a : ZMod 4) (b : ZMod q) : redq q (c
 theorem crt_ext (h : Nat.Coprime 4 q) {x y : ZMod (4 * q)} (h4 : red4 q x = red4 q y)
     (hq : redq q x = redq q y) : x = y := by
   apply (ZMod.chineseRemainder h).injective
-  exact Prod.ext (by rw [crt_fst, crt_fst, h4]) (by rw [crt_snd, crt_snd, hq])
+  exact Prod.ext (by rw [oddMod4_crt_fst, oddMod4_crt_fst, h4]) (by rw [crt_snd, crt_snd, hq])
 
 theorem even_of_red4_eq_two [NeZero q] {c : ZMod (4 * q)} (hc : red4 q c = 2) : Even c.val := by
   have hq0 : (4 * q) ≠ 0 := NeZero.ne _
