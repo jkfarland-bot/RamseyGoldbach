@@ -161,6 +161,10 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.oddHit_two_le
 #print axioms RamseyGoldbach.oddHit_ge_totient
 #print axioms RamseyGoldbach.oddHit_two_primePow
+#print axioms RamseyGoldbach.missed_triangle
+#print axioms RamseyGoldbach.hitCount_two_twoPrimes
+#print axioms RamseyGoldbach.oddHit_two_twoPrimes
+#print axioms RamseyGoldbach.oddHit_two_of_card_primeFactors_le_two
 #print axioms RamseyGoldbach.exists_class_upper
 #print axioms RamseyGoldbach.exists_class_upper_of_target
 #print axioms RamseyGoldbach.gyNu_prime
