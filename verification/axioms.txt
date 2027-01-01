@@ -170,6 +170,9 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.coverCount_mod4Col_le
 #print axioms RamseyGoldbach.exists_coverCount_le_hitCount
 #print axioms RamseyGoldbach.two_colours_mod4q
+#print axioms RamseyGoldbach.triFree_step
+#print axioms RamseyGoldbach.card_triFree_le
+#print axioms RamseyGoldbach.oddHit_two_of_lemmaS
 #print axioms RamseyGoldbach.exists_class_upper
 #print axioms RamseyGoldbach.exists_class_upper_of_target
 #print axioms RamseyGoldbach.gyNu_prime
