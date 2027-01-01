@@ -29,7 +29,8 @@ and `N_x ⊆ ZMod (4r)` for the fibre over `x ∈ ZMod p^e`.
   `y ≡ 0 mod p` is `s₀ + (y - s₀)`, so `≤ r + 2`, and the bound is `(P - P/p)(r + 1) + (P/p)(r + 2)`, which is
   `≤ r P (1 + 1/p)` as `p + 1 ≤ r`.
 
-The case `r^f`, `f ≥ 2` (P3 §2.3b) and `8 ∣ M` are NOT covered here. Residue form only; nothing about `θ₄`.
+The case `r^f`, `f ≥ 2` (P3 §2.3b) is in `CliquePrimePow.lean`; `8 ∣ M` is NOT covered. Residue form only;
+nothing about `θ₄`.
 -/
 
 namespace RamseyGoldbach
