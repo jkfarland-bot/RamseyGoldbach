@@ -1,6 +1,6 @@
 module
 
-public import RamseyGoldbach.OddResidue
+public import RamseyGoldbach.LemmaSProof
 
 @[expose] public section
 
@@ -20,9 +20,10 @@ AI disclosure: written by Claude (Anthropic).
 * `exists_coverCount_le_hitCount` (b): every `j`-colouring `F` of `U_q` gives a `2j`-colouring `g` of
   `U_{4q}` (`u ↦ (u mod 4, F(u mod q))`) with `coverCount g ≤ |H(F)|`.
 
-With Theorem A (`OddResidue.lean`, odd `q` with at most two distinct prime factors):
-`two_colours_mod4q` — every `2`-colouring of `U_{4q}` covers at least `q(1 - 1/p_min(q))` even classes,
-and some `4`-colouring covers at most that many.
+With Theorem A: `two_colours_mod4q` (odd `q` with at most two distinct prime factors, from
+`OddResidue.lean`) and `two_colours_mod4q_all` (every odd `q > 1`, from `LemmaSProof.lean`) — every
+`2`-colouring of `U_{4q}` covers at least `q(1 - 1/p_min(q))` even classes, and some `4`-colouring
+covers at most `q - q/p_min(q)`.
 -/
 
 namespace RamseyGoldbach
@@ -173,6 +174,22 @@ theorem two_colours_mod4q [NeZero q] (hq : Odd q) (hq1 : 1 < q) (h2 : q.primeFac
     ∃ g : ResColouring 4 (4 * q), coverCount g ≤ q - q / q.minFac := by
   refine ⟨fun g => ?_, ?_⟩
   · rw [← oddHit_two_of_card_primeFactors_le_two hq hq1 h2]
+    exact oddHit_mul_le_coverCount hq g
+  · have hp : q.minFac.Prime := Nat.minFac_prime hq1.ne'
+    have hp2 : q.minFac ≠ 2 := by
+      intro h
+      have := Nat.minFac_dvd q
+      rw [h] at this
+      exact (Nat.not_even_iff_odd.mpr hq) (even_iff_two_dvd.mpr this)
+    exact ⟨mod4Col (halfCol q q.minFac),
+      (coverCount_mod4Col_le hq _).trans (hitCount_halfCol_le hp hp2 (Nat.minFac_dvd q))⟩
+
+/-- **Two colours mod `4q`, every odd `q > 1`** (Theorem A `oddHit_two` + the reduction). -/
+theorem two_colours_mod4q_all [NeZero q] (hq : Odd q) (hq1 : 1 < q) :
+    (∀ g : ResColouring 2 (4 * q), (q : ℚ) * (1 - 1 / (q.minFac : ℚ)) ≤ coverCount g) ∧
+    ∃ g : ResColouring 4 (4 * q), coverCount g ≤ q - q / q.minFac := by
+  refine ⟨fun g => ?_, ?_⟩
+  · rw [← oddHit_two hq hq1]
     exact oddHit_mul_le_coverCount hq g
   · have hp : q.minFac.Prime := Nat.minFac_prime hq1.ne'
     have hp2 : q.minFac ≠ 2 := by

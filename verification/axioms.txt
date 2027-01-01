@@ -177,6 +177,7 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.kfam_prime
 #print axioms RamseyGoldbach.lemmaS
 #print axioms RamseyGoldbach.oddHit_two
+#print axioms RamseyGoldbach.two_colours_mod4q_all
 #print axioms RamseyGoldbach.exists_class_upper
 #print axioms RamseyGoldbach.exists_class_upper_of_target
 #print axioms RamseyGoldbach.gyNu_prime
