@@ -142,5 +142,9 @@ public import RamseyGoldbach.OddResidueGeneral
 public import RamseyGoldbach.LemmaSProof
 public import RamseyGoldbach.KColoursR10
 public import RamseyGoldbach.KColours4620
+public import RamseyGoldbach.CliqueRelax
+public import RamseyGoldbach.CliqueK4
+public import RamseyGoldbach.CliqueTwoPrimes
+public import RamseyGoldbach.CliquePrimePow
 
 @[expose] public section
