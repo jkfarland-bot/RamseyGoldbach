@@ -137,6 +137,7 @@ public import RamseyGoldbach.KGainAll
 public import RamseyGoldbach.TheoremWG4b
 public import RamseyGoldbach.KGain4b
 public import RamseyGoldbach.OddResidue
+public import RamseyGoldbach.OddResidueMod4
 public import RamseyGoldbach.KColoursR10
 public import RamseyGoldbach.KColours4620
 

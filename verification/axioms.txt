@@ -165,6 +165,11 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.hitCount_two_twoPrimes
 #print axioms RamseyGoldbach.oddHit_two_twoPrimes
 #print axioms RamseyGoldbach.oddHit_two_of_card_primeFactors_le_two
+#print axioms RamseyGoldbach.exists_hitCount_le_coverCount
+#print axioms RamseyGoldbach.oddHit_mul_le_coverCount
+#print axioms RamseyGoldbach.coverCount_mod4Col_le
+#print axioms RamseyGoldbach.exists_coverCount_le_hitCount
+#print axioms RamseyGoldbach.two_colours_mod4q
 #print axioms RamseyGoldbach.exists_class_upper
 #print axioms RamseyGoldbach.exists_class_upper_of_target
 #print axioms RamseyGoldbach.gyNu_prime
