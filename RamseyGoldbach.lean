@@ -136,5 +136,19 @@ public import RamseyGoldbach.KGain912
 public import RamseyGoldbach.KGainAll
 public import RamseyGoldbach.TheoremWG4b
 public import RamseyGoldbach.KGain4b
+public import RamseyGoldbach.OddResidue
+public import RamseyGoldbach.OddResidueMod4
+public import RamseyGoldbach.OddResidueGeneral
+public import RamseyGoldbach.LemmaSProof
+public import RamseyGoldbach.KColoursR10
+public import RamseyGoldbach.KColours4620
+public import RamseyGoldbach.CliqueRelax
+public import RamseyGoldbach.CliqueK4
+public import RamseyGoldbach.CliqueTwoPrimes
+public import RamseyGoldbach.CliquePrimePow
+public import RamseyGoldbach.R3LemmaP
+public import RamseyGoldbach.R3LemmaPCyclic
+public import RamseyGoldbach.R3Smooth
+public import RamseyGoldbach.R3Theorems
 
 @[expose] public section
