@@ -136,5 +136,8 @@ public import RamseyGoldbach.KGain912
 public import RamseyGoldbach.KGainAll
 public import RamseyGoldbach.TheoremWG4b
 public import RamseyGoldbach.KGain4b
+public import RamseyGoldbach.R3LemmaP
+public import RamseyGoldbach.R3Smooth
+public import RamseyGoldbach.R3Theorems
 
 @[expose] public section
