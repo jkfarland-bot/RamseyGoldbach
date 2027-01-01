@@ -138,5 +138,6 @@ public import RamseyGoldbach.TheoremWG4b
 public import RamseyGoldbach.KGain4b
 public import RamseyGoldbach.CliqueRelax
 public import RamseyGoldbach.CliqueK4
+public import RamseyGoldbach.CliqueTwoPrimes
 
 @[expose] public section
