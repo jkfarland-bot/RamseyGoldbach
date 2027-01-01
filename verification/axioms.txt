@@ -368,6 +368,7 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.Sparse.theoremWG4b_L
 #print axioms RamseyGoldbach.mainTheoremK4_GR'
 #print axioms RamseyGoldbach.R3.lemmaP
+#print axioms RamseyGoldbach.R3.lemmaP_cyclic
 #print axioms RamseyGoldbach.R3.exists_unit_add_unit
 #print axioms RamseyGoldbach.R3.fibre_bound
 #print axioms RamseyGoldbach.R3.r3_two_pow_mul
