@@ -411,3 +411,12 @@ open RamseyGoldbach
 #print axioms RamseyGoldbach.theoremB_pow_crt
 #print axioms RamseyGoldbach.theoremB_prime_pow
 #print axioms RamseyGoldbach.coverCount_theoremB_prime_pow
+#print axioms RamseyGoldbach.R3.lemmaP
+#print axioms RamseyGoldbach.R3.lemmaP_cyclic
+#print axioms RamseyGoldbach.R3.exists_unit_add_unit
+#print axioms RamseyGoldbach.R3.fibre_bound
+#print axioms RamseyGoldbach.R3.r3_two_pow_mul
+#print axioms RamseyGoldbach.R3.coverCount_two_pow_mul
+#print axioms RamseyGoldbach.R3.r3_three_mul_two_pow
+#print axioms RamseyGoldbach.R3.r3_two_pow
+#print axioms RamseyGoldbach.R3.r3_two_pow_mul_three_pow

@@ -146,5 +146,9 @@ public import RamseyGoldbach.CliqueRelax
 public import RamseyGoldbach.CliqueK4
 public import RamseyGoldbach.CliqueTwoPrimes
 public import RamseyGoldbach.CliquePrimePow
+public import RamseyGoldbach.R3LemmaP
+public import RamseyGoldbach.R3LemmaPCyclic
+public import RamseyGoldbach.R3Smooth
+public import RamseyGoldbach.R3Theorems
 
 @[expose] public section
