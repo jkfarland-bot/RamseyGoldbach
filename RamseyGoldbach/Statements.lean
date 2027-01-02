@@ -33,19 +33,6 @@ open Finset Real
 
 /-! ## Statements about the primes -/
 
-/-- **Main Theorem** (`NOTE_THETA3_v1_1` §1) with gain `γ`: for every `δ' ∈ (0, 3/100]` there are `c > 0` and `Z₀`
-such that for every 3-colouring of the primes and every `Z ≥ Z₀`, at least `(1/3 + γ - δ') · Z/2` even `N ≤ Z` have
-`r_mono(N) ≥ c N / log² N`. -/
-def MainTheorem (γ : ℝ) : Prop :=
-  ∀ δ' : ℝ, 0 < δ' → δ' ≤ 3 / 100 → ∃ c : ℝ, 0 < c ∧ ∃ Z₀ : ℕ, ∀ col : PrimeColouring 3, ∀ Z : ℕ, Z₀ ≤ Z →
-    (1 / 3 + γ - δ') * ((Z : ℝ) / 2) ≤
-      (#((range (Z + 1)).filter (fun N : ℕ => Even N ∧ c * (N : ℝ) / Real.log (N : ℝ) ^ 2 ≤ (rMono col N : ℝ))) : ℝ)
-
-/-- **Union form** (Corollary 1): for every 3-colouring of the primes, `⋃ (Cᵢ + Cᵢ)` has lower density at least
-`1/3 + γ` among the even numbers. -/
-def UnionForm (γ : ℝ) : Prop :=
-  ∀ col : PrimeColouring 3, LowerEvenDensityGe (monoSums col) (1 / 3 + γ)
-
 /-- The headline `θ₃ > 1/3`. -/
 def ThetaThreeAboveThird : Prop := ∃ γ > 0, UnionForm γ
 
@@ -60,23 +47,9 @@ def TheoremT (c : ℝ) : Prop :=
 
 /-! ## The constants of the note -/
 
-/-- `Π(L) = ∏_{3 ≤ l ≤ L, l prime} (1 - 2/l)`. -/
-noncomputable def PiL (L : ℕ) : ℝ := ∏ l ∈ (Finset.Icc 3 L).filter Nat.Prime, (1 - 2 / (l : ℝ))
-
 /-- `γ = Π(1.86·10²³) · 1.5·10⁻⁶ / 4`, the gain of `NOTE_THETA3_v1_1` (certified there as `≥ 1.086599 · 10⁻¹⁰`;
 not checked in Lean). The formalization now proves the larger gain `gammaR` (`gammaNote_le_gammaR`). -/
 noncomputable def gammaNote : ℝ := PiL 186000000000000000000000 * 1.5e-6 / 4
-
-/-- `c' = 2.5 · 10⁻⁴`, the gain of the weak sparse Kneser theorem (Theorem W) as proved in Lean.
-(The note used `1.5 · 10⁻⁶`; the Lean proof of Theorem W checks the gain piecewise in `μ`.) -/
-noncomputable def cPrime : ℝ := 2.5e-4
-
-/-- `L₁ = 10¹⁶`: the primes `≤ L₁` go into `W`, the primes `> L₁` are "large". (The note used
-`1.86 · 10²³`, forced by its fill step, which the Lean proof does not use.) -/
-def L1 : ℕ := 10000000000000000
-
-/-- `γ_R = (9/20) Π(L₁) c'`, the gain proved in Lean (about `6.9 · 10⁻⁸`, see `docs/GAIN.md`). -/
-noncomputable def gammaR : ℝ := PiL L1 * cPrime * 9 / 20
 
 /-! ## The two analytic inputs -/
 

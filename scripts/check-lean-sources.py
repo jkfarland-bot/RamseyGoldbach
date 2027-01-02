@@ -78,9 +78,29 @@ def lean_source_files(root: Path) -> list[Path]:
     return files
 
 
+CHALLENGE_IMPORT = re.compile(r"^(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?(\S+)", re.MULTILINE)
+CHALLENGE_DEPENDENCIES = {"Init", "Std", "Lean", "Mathlib", "TauCeti", "Cslib"}
+
+
+def challenge_project_imports(root: Path) -> list[str]:
+    """Imports of Challenge.lean that Palomar does not allow.
+
+    Palomar compiles Challenge.lean on its own, so no other file of this
+    project may be imported, although `lake comparator` accepts one.
+    """
+    text = (root / "Challenge.lean").read_text(encoding="utf-8")
+    return [
+        name for name in CHALLENGE_IMPORT.findall(text)
+        if name.split(".")[0] not in CHALLENGE_DEPENDENCIES
+    ]
+
+
 def main() -> int:
     root = Path(__file__).resolve().parents[1]
     failed = False
+    for name in challenge_project_imports(root):
+        print(f"Challenge.lean: may not import {name}; Palomar compiles this file on its own")
+        failed = True
     for path in lean_source_files(root):
         relative = path.relative_to(root)
         if path.is_symlink():
