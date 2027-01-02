@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import RamseyGoldbach.Defs
 
 @[expose] public section
 
@@ -22,18 +22,7 @@ namespace RamseyGoldbach
 
 open Finset
 
-/-- A `k`-colouring of the primes (values at non-primes are ignored). -/
-abbrev PrimeColouring (k : ℕ) := ℕ → Fin k
-
 variable {k : ℕ}
-
-/-- The union of the monochromatic sumsets, `⋃ᵢ (Cᵢ + Cᵢ)`. -/
-def monoSums (col : PrimeColouring k) : Set ℕ :=
-  {N | ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p + q = N ∧ col p = col q}
-
-/-- The sumset `Cᵢ + Cᵢ` of one colour class. -/
-def classSums (col : PrimeColouring k) (i : Fin k) : Set ℕ :=
-  {N | ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p + q = N ∧ col p = i ∧ col q = i}
 
 theorem monoSums_eq_iUnion (col : PrimeColouring k) : monoSums col = ⋃ i, classSums col i := by
   ext N
@@ -41,10 +30,6 @@ theorem monoSums_eq_iUnion (col : PrimeColouring k) : monoSums col = ⋃ i, clas
   constructor
   · rintro ⟨p, q, hp, hq, h, hc⟩; exact ⟨col p, p, q, hp, hq, h, rfl, hc.symm⟩
   · rintro ⟨i, p, q, hp, hq, h, h1, h2⟩; exact ⟨p, q, hp, hq, h, h1.trans h2.symm⟩
-
-/-- Number of ordered pairs of primes `(p, N - p)` of the same colour. -/
-def rMono (col : PrimeColouring k) (N : ℕ) : ℕ :=
-  #{p ∈ range (N + 1) | p.Prime ∧ (N - p).Prime ∧ col p = col (N - p)}
 
 theorem mem_monoSums_iff_rMono_pos (col : PrimeColouring k) (N : ℕ) :
     N ∈ monoSums col ↔ 0 < rMono col N := by
@@ -55,14 +40,6 @@ theorem mem_monoSums_iff_rMono_pos (col : PrimeColouring k) (N : ℕ) :
   · rintro ⟨p, hp⟩
     simp only [mem_filter, mem_range] at hp
     exact ⟨p, N - p, hp.2.1, hp.2.2.1, by omega, hp.2.2.2⟩
-
-/-- The number of even `N ≤ Z` that lie in `S`. -/
-noncomputable def evenCount (S : Set ℕ) (Z : ℕ) : ℕ :=
-  open Classical in #{N ∈ range (Z + 1) | Even N ∧ N ∈ S}
-
-/-- `S` has lower density at least `δ` *among the even numbers*. -/
-def LowerEvenDensityGe (S : Set ℕ) (δ : ℝ) : Prop :=
-  ∀ ε > 0, ∃ Z₀ : ℕ, ∀ Z ≥ Z₀, (δ - ε) * ((Z : ℝ) / 2) ≤ evenCount S Z
 
 /-- `S` has upper density at most `δ` among the even numbers. -/
 def UpperEvenDensityLe (S : Set ℕ) (δ : ℝ) : Prop :=

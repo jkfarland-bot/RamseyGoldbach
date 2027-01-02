@@ -1,5 +1,6 @@
 module
 
+public import RamseyGoldbach.Defs
 public import RamseyGoldbach.Basic
 public import RamseyGoldbach.Ceiling
 public import RamseyGoldbach.SingleClass
