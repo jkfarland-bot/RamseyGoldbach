@@ -108,7 +108,7 @@ limit first (`sudo sysctl -w vm.max_map_count=1048576`): the default 65,530 is t
 
 ## Palomar
 
-`Challenge.lean` (with `Challenge/Basic.lean`) states the theorem using Mathlib alone, with `sorry`; `Solution.lean`
+`Challenge.lean` is one file that states the theorem using Mathlib alone, with `sorry`; `Solution.lean`
 proves the same statements from the library; `comparator.json` and `formalization.yaml` describe the entry. Every
 `.lean` file uses the `module` header, as Palomar requires. `lake comparator` accepts the solution locally with the
 Lean kernel and con-ron (`scripts/verify-comparator.sh`).
